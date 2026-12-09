@@ -1,6 +1,8 @@
 # ArcAssist derived position data and numerical reproduction
 
-This dataset accompanies “From Software Sources to Test Rationales: The Architecture of ArcAssist for Technical Communication in Testing”. The collection cut is 29 November 2026, 23:28:22 UTC. Investigator assessments were completed on 1 December 2026. The package reproduces numerical summaries from the derived position data for the eight case episodes.
+This dataset accompanies “Tracing Evidence in AI-Generated Explanations of Software Tests”. The collection cut is 29 November 2026, 23:28:22 UTC. Investigator assessments were completed on 1 December 2026. The package reproduces numerical summaries from the derived position data for the eight case episodes.
+
+For the archived numerical reproduction package, use [release v1.0.0](https://github.com/californi/arcassist-emse-reproduction/releases/tag/v1.0.0) at commit [172ed6b7](https://github.com/californi/arcassist-emse-reproduction/commit/172ed6b76845737c4f657c630608ecb51e4f5848). The tagged README and the ZIP retain the title used at the time of release.
 
 Run the reproduction script with Python 3.10 or later. It uses the standard library.
 

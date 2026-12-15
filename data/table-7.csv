@@ -1,0 +1,13 @@
+contrast,items_compared,total,both,gained,lost,neither
+C0 / C1-T,All focal items,63,7,18,2,36
+C0 / C1-T,Written expectations (M5),20,4,6,0,10
+C0 / C1-T,Code (M6),24,1,6,2,15
+C0 / C1-T,Remaining items,19,2,6,0,11
+C1-T / C1-V,All focal items,63,19,1,6,37
+C1-T / C1-V,Written expectations (M5),20,9,0,1,10
+C1-T / C1-V,Code (M6),24,4,0,3,17
+C1-T / C1-V,Remaining items,19,6,1,2,10
+C0 / C2,All focal items,32,2,3,1,26
+C0 / C2,Written expectations (M5),9,1,0,0,8
+C0 / C2,Code (M6),10,1,1,0,8
+C0 / C2,Remaining items,13,0,2,1,10

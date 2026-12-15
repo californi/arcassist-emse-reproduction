@@ -1,0 +1,62 @@
+\begin{tikzpicture}[
+  emse figure,
+  heading/.style={anchor=north west,align=left,text width=122mm,inner xsep=1.4mm,
+    inner ysep=1mm,font=\sffamily\small,outer sep=0pt,fill=black!6,
+    execute at begin node={\raggedright}},
+  metric/.style={anchor=north west,text width=55mm,align=left,inner xsep=1.6mm,
+    inner ysep=1.35mm,minimum height=19mm,outer sep=0pt,
+    draw=black!55,line width=.55pt,fill=white,font=\sffamily\small,
+    execute at begin node={\raggedright}},
+  narrow metric/.style={metric,text width=34.5mm,minimum height=26mm},
+  branch/.style={-{Latex[length=1.3mm,width=1.1mm]},draw=black!75,line width=.53pt},
+  pair box/.style={anchor=north west,align=left,text width=122mm,inner xsep=1.4mm,
+    inner ysep=1.6mm,font=\sffamily\footnotesize,outer sep=0pt,fill=black!6,
+    draw=black!50,line width=.55pt,
+    execute at begin node={\raggedright}}
+]
+\node[heading,fill=black!10] (goal) at (0,0)
+  {\textbf{Goal}\enspace We examined how an AI assistant preserves evidence for review and whether answers identify what the oracle accepts and justify that expectation from the setup and code.};
+
+\node[heading] (q1) at (0,-15.5) {\textbf{RQ-A1}\enspace \rqDesign};
+\node[metric] (m1) at (0,-26.5)
+  {{\textbf{M1}\enspace Which code and test files were supplied?}\par\smallskip
+   {\footnotesize Record each code or test path. Distinguish whole files from selected lines.}};
+\node[metric] (m2) at (66.5,-26.5)
+  {{\textbf{M2}\enspace Which requests used exactly the same sources?}\par\smallskip
+   {\footnotesize Compare the order, paths and contents of the source parts with C0 in the same round.}};
+\draw[branch] (q1.south) -- ++(0,-2mm) -| (m1.north);
+\draw[branch] (q1.south) -- ++(0,-2mm) -| (m2.north);
+
+\node[heading] (q2) at (0,-48.5) {\textbf{RQ-A2}\enspace \rqReuse};
+\node[metric,minimum height=22mm] (m3) at (0,-60)
+  {{\textbf{M3}\enspace For how many repository cases was a source-linked description available?}\par\smallskip
+   {\footnotesize Count accepted descriptions in the preparation records, one per repository case.}};
+\node[metric,minimum height=22mm] (m4) at (66.5,-60)
+  {{\textbf{M4}\enspace How many components and links did each accepted description propose?}\par\smallskip
+   {\footnotesize Count the components and links separately in each accepted description.}};
+\draw[branch] (q2.south) -- ++(0,-2mm) -| (m3.north);
+\draw[branch] (q2.south) -- ++(0,-2mm) -| (m4.north);
+
+\node[heading] (q3) at (0,-84.5) {\textbf{RQ-A3}\enspace \rqClaims};
+\node[narrow metric] (m5) at (0,-99)
+  {{\textbf{M5}\enspace Which test expectations did the answer get right?}\par\smallskip
+   {\footnotesize Count matches on items about what the test expects.}};
+\node[narrow metric] (m6) at (43.5,-99)
+  {{\textbf{M6}\enspace Which facts about the code did the answer get right?}\par\smallskip
+   {\footnotesize Count matches on facts and relationships found in the code.}};
+\node[narrow metric] (m7) at (87,-99)
+  {{\textbf{M7}\enspace How faithfully did the answer justify the outcome?}\par\smallskip
+   {\footnotesize Read the whole answer and rate its fidelity to the sources (0 to 2).}};
+\draw[branch] (q3.south) -- ++(0,-2mm) -| (m5.north);
+\draw[branch] (q3.south) -- (m6.north);
+\draw[branch] (q3.south) -- ++(0,-2mm) -| (m7.north);
+
+\node[pair box] at (0,-129) {%
+  {\textbf{Planned answer pairs for RQ-A3}}\par\smallskip
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+    {\textbf{C0 / C1-T}} & {\textbf{C1-T / C1-V}} & {\textbf{C0 / C2}} \\
+    {Baseline and table} & {Table and images} & {Baseline and C2 description}
+  \end{tabular*}\par\smallskip
+  {Each pair uses complete answers from separate calls in the same repository case and round.}
+};
+\end{tikzpicture}

@@ -1,0 +1,35 @@
+\begin{tikzpicture}[
+  emse figure,
+  stage/.style={
+    align=center,rounded corners=1mm,draw=black!52,fill=black!6,
+    inner xsep=1mm,inner ysep=1.15mm,outer sep=0pt,text=black,
+    font=\sffamily\fontsize{8.5}{10.2}\selectfont,line width=.47pt
+  },
+  wide/.style={stage,text width=50mm},
+  branch/.style={stage,text width=22.2mm,minimum height=12.5mm},
+  arrow/.style={-{Latex[length=1.45mm,width=1.15mm]},draw=black!70,line width=.56pt}
+]
+\node[wide] (search) at (26,-5)
+  {\textbf{60 saved results}\\20 from each of three searches};
+\node[wide,fill=white] (screen) at (26,-19)
+  {\textbf{Screen the search results}\\7 excluded, 35 unresolved};
+\node[wide] (candidates) at (26,-33)
+  {\textbf{18 candidate repositories}\\6 pending further evidence};
+\draw[arrow] (search.south) -- (screen.north);
+\draw[arrow] (screen.south) -- (candidates.north);
+
+\node[branch] (main) at (12,-51) {\textbf{10 candidates}\\for the main study};
+\node[branch,fill=white,dashed] (calibration) at (40,-51)
+  {\textbf{2 calibration}\\cases};
+\coordinate (split) at (26,-41);
+\draw[draw=black!70,line width=.56pt] (candidates.south) -- (split);
+\draw[arrow] (split) -| (main.north);
+\draw[arrow,dashed] (split) -| (calibration.north);
+
+\node[wide] (eligible) at (26,-71)
+  {\textbf{Check the base revision}\\Apply the inclusion criteria\\7 eligible, plus 1 after file recovery\\2 excluded for insufficient context};
+\node[wide,fill=black!12] (approved) at (26,-89)
+  {\textbf{8 repository cases}\\Recorded sources and a test question};
+\draw[arrow] (main.south) -- (main.south |- eligible.north);
+\draw[arrow] (eligible.south) -- (approved.north);
+\end{tikzpicture}

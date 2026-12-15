@@ -1,0 +1,58 @@
+\begin{tikzpicture}[
+  emse figure,
+  position text/.style={anchor=west,inner sep=0pt,font=\sffamily\footnotesize,text=black},
+  number/.style={position text,anchor=center},
+  loop step/.style={number,draw=black!56,rounded corners=.6mm,fill=black!5,
+    minimum width=34mm,minimum height=6.2mm,outer sep=0pt},
+  loop arrow/.style={-{Latex[length=1.2mm,width=.9mm]},draw=black!72,line width=.55pt}
+]
+\path[draw=black!48,rounded corners=.8mm,line width=.52pt]
+  (0,0) rectangle (48.7,-41.5);
+\path[fill=black!7,rounded corners=.8mm]
+  (.3,-.3) rectangle (48.4,-8.2);
+\node[position text] at (2.2,-4.3) {{\textbf{DAEMON, first round}}};
+
+\node[number] at (5.2,-11.6) {{\textbf{Order}}};
+\node[position text] at (12,-11.6) {{\textbf{Condition}}};
+\node[position text] at (29,-11.6) {{\textbf{Addition}}};
+
+\path[fill=black!10,draw=black!67,line width=.5pt,rounded corners=.5mm]
+  (1.1,-15) rectangle (47.6,-20.7);
+\node[number] at (5.2,-17.9) {{1}};
+\node[position text] at (12,-17.9) {{\textbf{C1-T}}};
+\node[position text] at (29,-17.9) {{Table}};
+\draw[black!23] (1.1,-26.7) -- (47.6,-26.7);
+\node[number] at (5.2,-23.8) {{2}};
+\node[position text] at (12,-23.8) {{C1-V}};
+\node[position text] at (29,-23.8) {{Images}};
+\draw[black!23] (1.1,-33.8) -- (47.6,-33.8);
+\node[number] at (5.2,-30.1) {{3}};
+\node[position text] at (12,-30.1) {{C2}};
+\node[position text] at (29,-30.1)
+  {\shortstack[l]{{Description}\\{if accepted}}};
+\node[number] at (5.2,-37.5) {{4}};
+\node[position text] at (12,-37.5) {{C0}};
+\node[position text] at (29,-37.5) {{None}};
+\node[position text] at (1.5,-46.8)
+  {{\textbf{Main schedule of 24 rounds}}};
+\node[position text] at (1.5,-50.8)
+  {{8 repository cases \(\times\) 3 rounds}};
+\node[loop step] (next-round) at (19.1,-57.9)
+  {{Next scheduled round}};
+\node[loop step] (count-positions) at (19.1,-67.8)
+  {{Add 4 positions}};
+\draw[loop arrow] (next-round.south) -- (count-positions.north);
+\draw[loop arrow] (count-positions.east) -- (43.5,-67.8)
+  -- (43.5,-57.9) -- (next-round.east);
+\node[position text] at (1.5,-73.6)
+  {{Repeat while rounds remain}};
+
+\path[fill=black!7,draw=black!48,rounded corners=.7mm,line width=.5pt]
+  (0,-77.1) rectangle (48.7,-89.4);
+\node[position text] at (2.2,-80.6) {{Rounds counted}};
+\node[position text] at (2.2,-85.8) {{Positions counted}};
+\foreach \x/\roundcount/\positioncount in {25/1/4,31/2/8,37/\ldots/\ldots,44/\mathbf{24}/\mathbf{96}} {
+  \node[number] at (\x,-80.6) {{\(\roundcount\)}};
+  \node[number] at (\x,-85.8) {{\(\positioncount\)}};
+}
+\end{tikzpicture}

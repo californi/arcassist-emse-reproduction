@@ -1,0 +1,42 @@
+measurement,scope,numerator,denominator,value,unit,provenance
+saved_requests,complete main-study answers,85,85,100.0,percent,Saved request audit
+c2_available,repository evidence packages,5,8,62.5,percent,Preparation outcomes and paired ledger
+c2_fact_paths,distinct fact entries from five accepted descriptions,15,30,50.0,percent,Preparation fact audit
+matching_variants,runnable variants compared with C0 in the same case and round,63,63,100.0,percent,Source audit (M2)
+source_paths,"M1 main-study baseline source inventory, including four excerpted paths",,,25.0,count,source-record-summary.csv
+proposed_components,M4 audit of accepted descriptions,,,30.0,count,source-record-summary.csv
+proposed_relationships,M4 audit of accepted descriptions,,,24.0,count,source-record-summary.csv
+c2_citations,distinct C2 texts,3,5,60.0,percent,positions.csv
+c2_fidelity_zero,distinct C2 texts,5,5,100.0,percent,positions.csv
+higher_fidelity,C0 / C1-T,2,8,25.0,percent,positions.csv (M7)
+first agreement,"C0 / C1-T, 8 repository cases, 24 complete pairs",,,17.32456140350877,percent,positions.csv
+second agreement,"C0 / C1-T, 8 repository cases, 24 complete pairs",,,43.46804511278196,percent,positions.csv
+agreement change,"C0 / C1-T, 8 repository cases, 24 complete pairs",,,26.143483709273184,percentage points,positions.csv
+higher_fidelity,C1-T / C1-V,1,8,12.5,percent,positions.csv (M7)
+first agreement,"C1-T / C1-V, 8 repository cases, 23 complete pairs",,,43.46804511278196,percent,positions.csv
+second agreement,"C1-T / C1-V, 8 repository cases, 23 complete pairs",,,36.19987468671679,percent,positions.csv
+agreement change,"C1-T / C1-V, 8 repository cases, 23 complete pairs",,,-7.268170426065163,percentage points,positions.csv
+higher_fidelity,C0 / C2,0,5,0.0,percent,positions.csv (M7)
+first agreement,"C0 / C2, 5 repository cases, 14 complete pairs",,,10.0,percent,positions.csv
+second agreement,"C0 / C2, 5 repository cases, 14 complete pairs",,,16.666666666666668,percent,positions.csv
+agreement change,"C0 / C2, 5 repository cases, 14 complete pairs",,,6.666666666666667,percentage points,positions.csv
+contained_coverage,C0 on the five C2-eligible cases,,,0.0,percent,positions.csv
+exact_coverage,C0 on the five C2-eligible cases,,,0.0,percent,positions.csv
+item_agreement,C0 on the five C2-eligible cases,,,10.0,percent,positions.csv
+contained_coverage,C1-T on the five C2-eligible cases,,,30.0,percent,positions.csv
+exact_coverage,C1-T on the five C2-eligible cases,,,20.0,percent,positions.csv
+item_agreement,C1-T on the five C2-eligible cases,,,44.285714285714285,percent,positions.csv
+contained_coverage,C1-V on the five C2-eligible cases,,,28.0,percent,positions.csv
+exact_coverage,C1-V on the five C2-eligible cases,,,24.0,percent,positions.csv
+item_agreement,C1-V on the five C2-eligible cases,,,41.42857142857143,percent,positions.csv
+contained_coverage,C2 on the five C2-eligible cases,,,19.0,percent,positions.csv
+exact_coverage,C2 on the five C2-eligible cases,,,4.0,percent,positions.csv
+item_agreement,C2 on the five C2-eligible cases,,,16.666666666666668,percent,positions.csv
+item_agreement,C0 on the other three cases,,,29.53216374269006,percent,positions.csv
+contained_coverage,C0 on the other three cases,,,25.0,percent,positions.csv
+table_items,repository cases with a gain in item matches,7,8,87.5,percent,positions.csv
+table_fidelity,repository cases with a gain in fidelity,2,8,25.0,percent,positions.csv
+gamers_c0,"CASE15, C0, round 1 representative of identical answers",3,6,50.0,percent,positions.csv
+gamers_table,"CASE15, C1-T, round 1 representative of identical answers",3,6,50.0,percent,positions.csv
+aiven_c2,"CASE14, C2, round 1 representative of identical answers",3,6,50.0,percent,positions.csv
+turnex_exact,"CASE03, C1-T, round 1 representative of identical answers",4,4,100.0,percent,positions.csv

@@ -1,0 +1,53 @@
+\lstdefinestyle{study-source}{%
+  basicstyle=\ttfamily\small,
+  keywordstyle=\bfseries,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  upquote=true,
+  breaklines=true,
+  literate={°}{{\textdegree}}1,
+  aboveskip=2pt,
+  belowskip=0pt
+}
+\lstdefinelanguage{Kotlin}{%
+  morekeywords={class,fun,if,lateinit,null,object,private,return,suspend,val},
+  sensitive=true,
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]"
+}
+\lstdefinelanguage{TypeScript}{%
+  morekeywords={const,let,if,else,return,undefined,null},
+  sensitive=true,
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]"
+}
+\lstdefinelanguage{Rust}{%
+  morekeywords={let,for,if,else,break,return,mut,match},
+  sensitive=true,
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]"
+}
+\lstdefinestyle{study-source-numbered}{%
+  numbers=left,
+  numberblanklines=true,
+  numberstyle=\sffamily\scriptsize\color{black!65},
+  numbersep=.6em,
+  xleftmargin=2.6em
+}
+\newsavebox{\StudySourceBox}
+\newenvironment{studycode}[2][]{%
+  \par\smallskip
+  \setlength{\fboxsep}{6pt}%
+  \begin{lrbox}{\StudySourceBox}%
+  \begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}%
+  \noindent\hfill{\sffamily\footnotesize\bfseries #2}\par
+  \lstset{style=study-source,#1}%
+}{%
+  \end{minipage}%
+  \end{lrbox}%
+  \noindent\colorbox{black!7}{\usebox{\StudySourceBox}}\par
+}

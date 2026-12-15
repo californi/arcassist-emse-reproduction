@@ -1,0 +1,78 @@
+\begin{tikzpicture}[
+  emse figure,
+  panel title/.style={emse left,text=black!88,font=\sffamily\bfseries\small},
+  task/.style={draw=black!60,fill=black!5,rounded corners=1.5mm,
+    font=\sffamily\footnotesize,align=center,text width=27mm,
+    minimum height=9.5mm,inner xsep=1mm,inner ysep=.8mm,outer sep=0pt},
+  artefact/.style={font=\sffamily\scriptsize,text=black!85,align=left,anchor=west,inner sep=0pt},
+  path arrow/.style={draw=black!72,line width=.56pt,-{Latex[length=1.5mm,width=1mm]}},
+  association/.style={draw=black!52,line width=.52pt,densely dashed},
+  event/.style={circle,draw=black!70,inner sep=0pt,minimum size=3.6mm,outer sep=0pt},
+  branch label/.style={font=\sffamily\scriptsize,inner sep=1pt,text=black!82}
+]
+\node[panel title] at (1,0) {(a) What the engineer can use during a test review};
+\node[event] (start) at (4,-12) {};
+\node[task] (extract) at (25,-12) {Open project and\\extract structure};
+\node[task] (propose) at (63,-12) {Request a component\\view when useful};
+\node[task] (review) at (101,-12) {Ask about the retry\\and check the answer};
+\node[event,line width=.9pt] (end) at (124,-12) {};
+\draw[path arrow] (start) -- (extract);
+\draw[path arrow] (extract) -- (propose);
+\draw[path arrow] (propose) -- (review);
+\draw[path arrow] (review) -- (end);
+
+\foreach \x/\activity in {25/extract,63/propose,101/review} {
+  \draw[association] (\activity.south) -- (\x,-22);
+  \draw[draw=black!36,rounded corners=.9mm,fill=black!2,line width=.45pt]
+    (\x-18,-22) rectangle (\x+18,-41);
+}
+\begin{scope}[draw=black!64,line width=.55pt]
+  \begin{scope}[shift={(12.4,-30.8)},scale=.65]\emseicondocument\end{scope}
+  \begin{scope}[shift={(50.4,-30.8)},scale=.65]\emseicondocument\end{scope}
+  \begin{scope}[shift={(88.4,-30.8)},scale=.65]\emseiconchecklist\end{scope}
+\end{scope}
+\node[artefact] at (17,-31.3)
+  {\textbf{Structure view}\\\texttt{test\_orders.py}\\$\rightarrow$ \texttt{orders.py}};
+\node[artefact] at (55,-31.3)
+  {{\color{black}\textbf{Candidate view}}\\{\color{black}Components and}\\{\color{black}proposed relations}};
+\node[artefact] at (93,-31.3)
+  {\textbf{Retry review}\\Answer for review\\Optional decision};
+
+\draw[draw=black!36,line width=.48pt] (1,-45)--(126,-45);
+\node[panel title] at (1,-50) {(b) What the study carries into C2};
+\node[branch label,anchor=west] at (1,-56.3) {Brief, code and tests};
+\node[event] (c2start) at (4,-65) {};
+\node[task,text width=24mm] (prepare) at (23,-65)
+  {{\color{black}Prepare abstraction}\\with ArcAssist};
+\node[inner sep=0pt,font=\sffamily\footnotesize] at (50,-65) {$\times$};
+\draw[draw=black!62,fill=none,line width=.63pt]
+  (44.2,-65)--(50,-59.2)--(55.8,-65)--(50,-70.8)--cycle;
+\node[branch label] at (52,-56.3) {Usable description?};
+\node[task,text width=29mm] (request) at (78,-65)
+  {Add saved JSON to\\the baseline prompt};
+\node[task,text width=23mm] (answer) at (113,-65)
+  {Answer the\\test question};
+\draw[path arrow] (c2start) -- (prepare);
+\draw[path arrow] (prepare.east) -- (44.2,-65);
+\draw[path arrow] (55.8,-65) -- (request.west);
+\node[branch label] at (59,-62.5) {Yes};
+\draw[path arrow] (request) -- (answer);
+
+\node[task,text width=24mm,minimum height=7.5mm,fill=white] (stop) at (44,-82)
+  {No C2 request};
+\draw[path arrow] (50,-70.8) -- (50,-76) -| (stop.north);
+\node[branch label,anchor=west] at (50.6,-74) {No};
+
+\draw[association] (request.south) -- (78,-75);
+\draw[association] (answer.south) -- (113,-75);
+\foreach \x in {78,113} {
+  \draw[draw=black!36,rounded corners=.9mm,fill=black!2,line width=.45pt]
+    (\x-16,-75) rectangle (\x+15,-89);
+}
+\begin{scope}[draw=black!64,line width=.55pt]
+  \begin{scope}[shift={(66.8,-82)},scale=.65]\emseicondocument\end{scope}
+  \begin{scope}[shift={(101.8,-82)},scale=.65]\emseicondocument\end{scope}
+\end{scope}
+\node[artefact] at (71,-82) {\textbf{Saved JSON}\\{\color{black}Candidate and}\\source links};
+\node[artefact] at (106,-82) {\textbf{Test answer}\\Read against\\the case reference};
+\end{tikzpicture}

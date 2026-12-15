@@ -1,0 +1,45 @@
+\begingroup
+\colorlet{emseInk}{black!86}
+\colorlet{emseViolet}{black!65}
+\colorlet{emseLavender}{black!9}
+\begin{tikzpicture}[
+  emse figure,
+  package heading/.style={emse left,font=\sffamily\bfseries\small},
+  case label/.style={emse label,font=\sffamily\fontsize{8.2}{9.5}\selectfont},
+  brief column/.style={anchor=north west,align=left,inner sep=0pt,
+    font=\sffamily\fontsize{8.2}{9.7}\selectfont},
+  item card/.style={draw=black!48,fill=white,rounded corners=.75mm,
+    align=center,inner sep=.75mm,outer sep=0pt,text width=28.4mm,
+    minimum height=13mm,font=\sffamily\fontsize{8.2}{9.7}\selectfont}
+]
+\node[package heading] at (0,0) {One evidence package per repository case};
+\foreach \x/\repo in {8/Turnex,24/DAEMON,40/Checkbox,56/Railbench,72/Aiven,88/Gamers,104/NOMAD,120/Sambee}{
+  \emseicon{package}{\x,-8}
+  \node[case label] at (\x,-14) {\repo};
+}
+\draw[emse flow,draw=black!65,line width=.62pt] (24,-17) -- (24,-22);
+
+\path[fill=black!6,draw=black!50,rounded corners=.9mm,line width=.55pt]
+  (0,-73)--(0,-23)--(46,-23)--(49,-26)--(128,-26)--(128,-73)--cycle;
+\node[package heading] at (3,-26.2) {DAEMON evidence package};
+\node[emse left,font=\sffamily\footnotesize] at (89,-29.5) {BASE \texttt{f18aec3b}};
+\draw[rounded corners=.75mm,draw=black!50,fill=white,line width=.55pt]
+  (3,-33) rectangle (125,-54.7);
+\node[emse left,font=\sffamily\footnotesize] at (5,-35.8)
+  {\textbf{Case brief} \enspace Study instruction};
+\draw[black!25] (46,-39) -- (46,-52.8);
+\draw[black!25] (88,-39) -- (88,-52.8);
+\node[brief column,text width=39mm] at (5,-38.4)
+  {\textbf{Test question}\\When is anonymous\\sign-in requested? Which\\user state is expected?};
+\node[brief column,text width=39mm] at (48,-38.4)
+  {\textbf{Scope}\\Follow \texttt{init()} to \texttt{create()}.\\A run record is needed to\\confirm sign-in.};
+\node[brief column,text width=34mm] at (90,-38.4)
+  {\textbf{Answer instructions}\\Cite files and lines. Identify gaps in the evidence.};
+
+\node[emse left,font=\sffamily\footnotesize] at (3,-57.4) {\textbf{Selected evidence items}};
+\node[item card] at (16.6,-65.9) {\textbf{Test setup}\\\texttt{DatabaseTests.kt}\\Lines 18--25};
+\node[item card] at (48.2,-65.9) {\textbf{Written checks}\\\texttt{DatabaseTests.kt}\\Lines 25--29};
+\node[item card] at (79.8,-65.9) {\textbf{Initialisation}\\\texttt{Database.kt}\\Lines 1050--1055};
+\node[item card] at (111.4,-65.9) {\textbf{Sign-in guard}\\\texttt{Database.kt}\\Lines 131--139};
+\end{tikzpicture}
+\endgroup

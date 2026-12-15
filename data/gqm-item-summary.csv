@@ -1,0 +1,7 @@
+metric,first_condition,second_condition,applicable_cases,applicable_items,first_matches,second_matches
+M5,C0,C1-T,7,20,4,10
+M5,C1-T,C1-V,7,20,10,9
+M5,C0,C2,4,9,1,1
+M6,C0,C1-T,8,24,3,7
+M6,C1-T,C1-V,8,24,7,4
+M6,C0,C2,5,10,1,2

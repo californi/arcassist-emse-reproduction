@@ -1,0 +1,7 @@
+metric,numerator,denominator,source
+saved_requests,85,85,RQ-A1 saved request audit of complete main responses
+source_paths,25,,"M1 main-study baseline source inventory, including four excerpted paths"
+matching_variants,63,63,M2 audit of runnable variants against their corresponding C0 request
+proposed_components,30,,M4 audit of accepted descriptions
+proposed_relationships,24,,M4 audit of accepted descriptions
+c2_fact_paths,15,30,RQ-A2 fact-entry audit of the accepted descriptions

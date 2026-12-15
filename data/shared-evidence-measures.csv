@@ -1,0 +1,5 @@
+condition,cases,contained_mean_pct,exact_mean_pct,item_mean_pct,M5_cases,M5_matched,M5_items,M6_cases,M6_matched,M6_items,traceability_0,traceability_1,traceability_2,fidelity_0,fidelity_1,fidelity_2
+C0,5,0.0,0.0,10.0,4,1,9,5,1,10,3,2,0,4,1,0
+C1-T,5,30.0,20.0,44.3,4,3,9,5,5,10,0,5,0,4,1,0
+C1-V,5,28.0,24.0,41.4,4,3,9,5,3,10,0,5,0,3,2,0
+C2,5,19.0,4.0,16.7,4,1,9,5,2,10,1,4,0,5,0,0

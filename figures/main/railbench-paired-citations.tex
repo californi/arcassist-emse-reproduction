@@ -1,0 +1,39 @@
+\begin{tikzpicture}[
+  x=1mm,y=.82mm,text=black,line cap=round,line join=round,
+  heading/.style={anchor=west,inner sep=0pt,font=\sffamily\bfseries\fontsize{9}{10.5}\selectfont},
+  detail/.style={anchor=west,inner sep=0pt,font=\sffamily\fontsize{8.25}{10}\selectfont},
+  rule/.style={draw=black!55,line width=.45pt},
+  flow/.style={draw=black,line width=.55pt},
+  arrow/.style={flow,-{Latex[length=1.5mm,width=1.04mm]}},
+  citation dot/.style={draw=black,line width=.65pt}
+]
+\fill[black!7] (0,0) rectangle (133,-6.5);
+\node[heading] at (2,-3.25) {{Railbench, round 1}};
+\node[detail] at (38,-3.25) {Same test question and versioned sources};
+\draw[arrow] (32,-6.5) -- (32,-9.8);
+\draw[arrow] (101,-6.5) -- (101,-9.8);
+
+\draw[rule] (0,-10.1) rectangle (64,-25.3);
+\draw[rule] (69,-10.1) rectangle (133,-25.3);
+\node[heading] at (2,-14.1) {C0\enspace Baseline};
+\node[detail] at (38,-14.1) {Complete answer};
+\node[heading] at (71,-14.1) {C1-T\enspace Table added};
+\node[detail] at (107,-14.1) {Complete answer};
+\foreach \rangeX in {7.6,14.8,18.4,22,25.6,29.2}{\draw[citation dot] (\rangeX,-20.7) circle[radius=1.13mm];}
+\foreach \rangeX in {4,11.2}{\filldraw[citation dot,fill=black!75] (\rangeX,-20.7) circle[radius=1.13mm];}
+\begin{scope}[xshift=69mm]
+  \foreach \rangeX in {7.6,14.8,18.4,22,25.6}{\draw[citation dot] (\rangeX,-20.7) circle[radius=1.13mm];}
+  \foreach \rangeX in {4,11.2,29.2}{\filldraw[citation dot,fill=black!75] (\rangeX,-20.7) circle[radius=1.13mm];}
+\end{scope}
+\node[detail] at (34,-20.7) {2 of 8 (25\%)};
+\node[detail] at (103,-20.7) {3 of 8 (37.5\%)};
+
+\draw[flow] (32,-25.3) -- (32,-28.2) -- (101,-28.2) -- (101,-25.3);
+\draw[arrow] (66.5,-28.2) -- (66.5,-31.2);
+\fill[black!7] (0,-31.5) rectangle (133,-39.4);
+\node[heading] at (2,-35.4) {C0/C1-T pair};
+\node[heading] at (34,-35.4) {{$37.5\% - 25\% = +12.5$ percentage points}};
+\node[detail] at (0,-44) {Each circle is one selected range. Filled circles mark ranges located under containment.};
+\pgfresetboundingbox
+\path[use as bounding box] (0,1.0) rectangle (133,-46.1);
+\end{tikzpicture}

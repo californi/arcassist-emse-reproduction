@@ -1,28 +1,53 @@
-# ArcAssist derived position data and numerical reproduction
+# Why Should This Test Pass?
 
-This dataset accompanies “Tracing Evidence in AI-Generated Explanations of Software Tests”. The collection cut is 29 November 2026, 23:28:22 UTC. Investigator assessments were completed on 1 December 2026. The package reproduces numerical summaries from the derived position data for the eight case episodes.
+**An Empirical Study of AI-Assisted Test Oracle Interpretation**
 
-For the archived numerical reproduction package, use [release v1.0.0](https://github.com/californi/arcassist-emse-reproduction/releases/tag/v1.0.0) at commit [172ed6b7](https://github.com/californi/arcassist-emse-reproduction/commit/172ed6b76845737c4f657c630608ecb51e4f5848). The tagged README and the ZIP retain the title used at the time of release.
+Bento Rafael Siqueira, Vanusa Rodrigues de Oliveira, Samira Santos da Silva, Diego Saqui, Gustavo Andrade do Vale and Heitor Augustus Xavier Costa
 
-Run the reproduction script with Python 3.10 or later. It uses the standard library.
+Federal University of Lavras, Brazil
+
+This package recalculates the numerical results of a study of AI-assisted answers about existing tests. It covers eight repository cases, four conditions and three rounds. The two calibration cases were kept separate. The [citation metadata](CITATION.cff) identify the authors of this revision. For a stable citation, include the commit you used.
+
+## Check the results
+
+Download the repository at the commit cited by the article or clone it and check out that commit. From the directory containing `positions.csv`, run the following command with Python 3.10 or later. No model, network connection, TeX installation or third-party Python package is required for the numerical checks.
+
+    python3 -I -B verify.py
+
+The verifier checks the input digests, copies the inputs and scripts into a fresh temporary directory, and recalculates the results without access to precomputed outputs there. It compares the original JSON, 14 CSV files and five LaTeX sources with the archived values. A failed check returns a nonzero exit status. A successful run reports 96 positions, 85 complete answers and 24, 23 and 14 pairs in the order shown below.
+
+| Comparison | What changed between two separate requests | Complete pairs | Repository cases |
+|---|---|---:|---:|
+| C0 / C1-T | Add a table of statements about the code and tests to the baseline | 24 | 8 |
+| C1-T / C1-V | Present the same statements in images instead of the table | 23 | 8 |
+| C0 / C2 | Add an accepted architectural description with source links to the baseline | 14 | 5 |
+
+Each baseline included the test question, instructions and versioned sources. The runner paired complete answers from the same repository case and round. Nine scheduled C2 positions had no accepted input. Two calls ended without a recoverable answer.
+
+## Follow a result back to its inputs
+
+| In the article | Reproduction files |
+|---|---|
+| Tables 3, 4, 5 and 6 | [Preparation](data/table-3.csv), [paired comparisons](data/table-4.csv), [citation coverage](data/table-5.csv) and [joint changes](data/table-6.csv) |
+| Table 7 | [Item gains and losses](data/table-7.csv) from the category totals and the [nine shared counts](data/item-overlap.csv) in the supplement |
+| Table 8 | [Five shared cases](data/shared-evidence-measures.csv) and [table rows](tables/shared-evidence-rows.tex) |
+| Table 9 | [Case comparisons](data/c2-case-comparison.csv), [C2 citation counts](data/c2-citation-novelty.csv) and [table rows](tables/c2-case-comparison-rows.tex) |
+| Figures 8 and 9 | [Pair and schedule counts](data/figure-counts.csv) |
+| Figure 10 | [Changes by repository](data/repository-contrasts.csv) and [plot](figures/main/repository-contrast-profile.pdf) |
+| Figure 12 | [Citation rules](data/citation-sensitivity.csv), [case omissions](data/omission-sensitivity.csv) and [plot](figures/main/sensitivity-results.pdf) |
+| Figure 13 | [Summary](data/discussion-summary.csv), [item counts](data/gqm-item-summary.csv) and [plot](figures/main/discussion-results-map.pdf) |
+
+See the [data dictionary](DATA.md) for the unit of analysis, input sources and limitations. The [figure inventory](figures/inventory.csv) lists public versions of the diagrams and plots. Some panels use descriptions or access labels in place of source excerpts, original stimuli, screenshots or individual decisions. To compile the public diagrams separately, use a copy of the repository with TeX Live, pdfLaTeX, TikZ, Latin Modern, microtype, listings, booktabs and tabularx installed.
+
+    python3 -I -B figures/render.py
+
+## What the package can verify
+
+The public data support numerical reproduction from derived measurements. They do not contain raw answers, model requests, native receipts, the held-out reference, individual assessment forms, model files or ArcAssist software. The archived study established that complete repetitions within a case and condition had identical text. A reader can check equality of their reported measurements here. Checking text identity, re-extracting citations, reassessing answers or repeating model inference requires additional evidence or software. Access to controlled records is subject to study permissions and applicable rights. No software test verdicts were observed in this analysis.
+
+## Earlier release
+
+The [original numerical release v1.0.0](https://github.com/californi/arcassist-emse-reproduction/releases/tag/v1.0.0) at [172ed6b7](https://github.com/californi/arcassist-emse-reproduction/commit/172ed6b76845737c4f657c630608ecb51e4f5848) retains its original metadata. The three files `positions.csv`, `reproduce.py` and `expected.json` are unchanged. The collection closed on 29 November 2026 at 23:28:22 UTC. The assessment records were completed on 1 December 2026. To recalculate just the original summaries, run the following commands.
 
     python3 -I -B reproduce.py > reproduced.json
     cmp expected.json reproduced.json
-
-The script reads `positions.csv` and emits JSON. `expected.json` records the output for this version. The script recomputes main-position completion, the citation audit, item agreement, unresolved mappings, ordinal distributions and transitions, paired contrasts, and the documented exclusion of CASE15 R3 and CASE17 R3 for the location sensitivity check.
-
-## Position data
-
-| Field | Definition |
-|---|---|
-| case | Study case code used to group and match positions. |
-| condition | C0 shared sources, C1-T proposition table, C1-V visual presentation with detail images, or C2 source-bound ArcAssist preparation alongside the shared sources. |
-| repetition | Scheduled repetition within the case and condition. |
-| terminal_status | COMPLETE, NOT_STARTED for unavailable preparation, or INTERRUPTED_NO_RESPONSE. The analysis maps the two interruptions to uncertain terminal effect with a known attempt start. |
-| opportunities, located, exact | Focal spans audited, spans with a contained citation, and spans with both endpoints matched. |
-| focal_items, reference_matches, unratable | Applicable focal propositions, investigator codes matching the held-out reference, and unresolved item mappings. |
-| traceability, fidelity, coverage, clarity | Separate ordinal ratings, on the adopted 0–2 scale. |
-
-Metric fields are blank for positions without an answer. Condition-level agreement first averages positions within each case, then weights contributing cases equally. Paired differences compare the second condition with the first within the same case and repetition. The mean gives contributing cases equal weight. Full details and interpretation are in the manuscript and its supporting material.
-
-The files allow numerical reproduction from derived records. Reassessing individual claims requires the separately kept response, source revision and held-out reference. The package contains derived counts and scores. For requests to examine evidence at the level of individual claims, contact the corresponding author, Bento Rafael Siqueira, at bento.siqueira@ufla.br. Requests are subject to the applicable rights and study permissions.

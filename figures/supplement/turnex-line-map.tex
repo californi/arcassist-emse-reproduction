@@ -1,0 +1,14 @@
+\begin{tikzpicture}[emse figure]
+  \node[emse left] at (3,0) {\textbf{\texttt{DatabaseSeeder.php}}};
+  \node[emse small] at (17.6,-9) {\textbf{Category call}};
+  \node[emse small] at (84.3,-9) {\textbf{Production guard}};
+  \filldraw[draw=black!70,fill=black!16,line width=.58pt] (13,-17) rectangle (22.2,-14);
+  \filldraw[draw=black!70,fill=black!16,line width=.58pt] (72.8,-17) rectangle (95.8,-14);
+  \draw[emse flow] (8,-22)--(108,-22) node[right,emse small] {Line};
+  \foreach \x/\line in {13/21,22.2/23,36/26,54.4/30,72.8/34,95.8/39}
+    \draw[emse divider] (\x,-20.9)--(\x,-23.1)
+      node[anchor=north,emse small,yshift=-1.1mm] {\line};
+  \colorlet{turnexCitation}{black!85}
+  \draw[draw=turnexCitation,dashed,line width=.85pt] (36,-31)--(36,-34)--(54.4,-34)--(54.4,-31);
+  \node[emse small] at (45.2,-39) {Lines cited in C2};
+\end{tikzpicture}

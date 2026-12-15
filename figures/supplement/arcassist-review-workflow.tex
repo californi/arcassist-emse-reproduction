@@ -1,0 +1,84 @@
+% Clockwise path towards assertion review, with a return to the evidence as needed.
+\begin{tikzpicture}[emse figure,text=black!90,
+    card/.style={draw=black!35,fill=white,line width=.5pt,rounded corners=1.35mm},
+    action/.style={anchor=west,inner sep=0pt,font=\emsefigurefont\small\bfseries},
+    role/.style={anchor=west,inner sep=0pt,font=\emsefigurefont\footnotesize,text=black!75},
+    window/.style={draw=black!51,fill=white,line width=.47pt,rounded corners=.72mm},
+    app name/.style={anchor=west,inner sep=0pt,font=\emsefigurefont\scriptsize\bfseries,text=white},
+    app view/.style={anchor=east,inner sep=0pt,font=\emsefigurefont\scriptsize,text=white},
+    travel/.style={-{Latex[length=2.05mm,width=1.3mm]},draw=black!75,line width=.7pt},
+    repeat/.style={travel,dashed,draw=black!58,line width=.53pt},
+    guidance/.style={font=\emsefigurefont\footnotesize,align=center,text=black!78,fill=white,inner sep=.9mm},
+    overview step/.style={draw=black!38,fill=white,rounded corners=.7mm,line width=.45pt,
+      minimum height=8.1mm,minimum width=24mm,inner sep=1mm,align=center,
+      font=\emsefigurefont\footnotesize},
+    zoom heading/.style={anchor=west,inner sep=0pt,font=\emsefigurefont\footnotesize\bfseries},
+    zoom input/.style={anchor=east,inner sep=0pt,font=\emsefigurefont\footnotesize,text=black!75},
+    overview arrow/.style={-{Latex[length=1.35mm,width=1.1mm]},draw=black!65,line width=.52pt}]
+
+  % The lifecycle is an overview; only the review step is expanded below.
+  \node[action,font=\emsefigurefont\footnotesize\bfseries] at (3,20.6) {Example development workflow};
+  \node[overview step,minimum width=25mm] (implement) at (15.5,12.3) {Implement\\the change};
+  \node[overview step,minimum width=29mm,draw=black!70,fill=black!9,font=\emsefigurefont\footnotesize\bfseries]
+    (review) at (46.7,12.3) {Review code\\and tests};
+  \node[overview step] (execute) at (79,12.3) {Run the tests};
+  \node[overview step] (decision) at (107.2,12.3) {Record the\\review decision};
+  \draw[overview arrow] (implement.east)--(review.west);
+  \draw[overview arrow] (review.east)--(execute.west);
+  \draw[overview arrow] (execute.east)--(decision.west);
+  % The highlighted review step opens into a single header over its detailed flow.
+  \fill[black!9] (review.south west)--(3,2.7)--(3,-1.7)
+    --(119.2,-1.7)--(119.2,2.7)--(review.south east)--cycle;
+  \draw[black!49,line width=.52pt] (review.south west)--(3,2.7)
+    --(3,-1.7)--(119.2,-1.7)--(119.2,2.7)--(review.south east);
+  \draw[black!35,line width=.47pt] (3,2.7)--(119.2,2.7);
+  \begin{scope}[shift={(59.95,8.2)},draw=black!80]
+    \draw[line width=.88pt] (1.25,-1.25)--(3.15,-3.15);
+    \draw[fill=white,line width=.58pt] (0,0) circle (1.83mm);
+  \end{scope}
+  \node[zoom heading] at (5,.53) {Review code and tests with ArcAssist};
+  \node[zoom input] at (117.2,.53) {Revised code, rule and test};
+
+  \draw[travel] (47,-12) .. controls (56,-5.6) and (67,-5.6) .. (76,-13);
+  \draw[travel] (109,-36.95) .. controls (116,-48.8) and (102,-59.4) .. (89.7,-54.25);
+  \draw[repeat] (45.5,-58.05) .. controls (33,-67) and (8,-58.1) .. (10,-43.8)
+    .. controls (10.7,-37.8) and (14,-34) .. (20,-33.6);
+  \node[guidance] at (27.8,-45.7) {Return to the sources\\if evidence is missing};
+
+  \foreach \x/\y/\steptext/\rolename/\view/\tabname/\letter in {
+    3/-3.6/{Inspect the change}/{Developer}/structure/Architecture/A,
+    77/-7.1/{Ask about the test}/{Tester}/question/Conversation/B,
+    46.5/-37.85/{Check the assertions}/{Tester}/source/Files/C
+  }{
+    \begin{scope}[shift={(\x,\y)}]
+      \draw[card] (0,0) rectangle (42.2,-29.45);
+
+      % A small outline marks the role. The screen occupies most of each stop.
+      \begin{scope}[shift={(4.55,-6.1)},draw=black!78,line width=.54pt]
+        \draw (0,1.15) circle (1.12mm);
+        \draw (-1.93,-2.35) .. controls (-1.65,-.05) and (1.65,-.05) .. (1.93,-2.35);
+      \end{scope}
+      \node[action] at (8.3,-4.85) {\steptext};
+      \node[role] at (8.3,-9.05) {\rolename};
+
+      % The drawn title bar identifies the application and the view in the corresponding English rendering.
+      \draw[window] (2,-11.7) rectangle (40.2,-27.25);
+      \begin{scope}
+        \clip[rounded corners=.72mm] (2,-11.7) rectangle (40.2,-27.25);
+        \fill[black!76] (2,-11.7) rectangle (40.2,-15.9);
+      \end{scope}
+      \foreach \button in {3.55,4.75,5.95}{
+        \fill[white] (\button,-13.8) circle (.245mm);
+      }
+      \node[app name] at (7.1,-13.8) {ArcAssist};
+      \node[app view] at (38.8,-13.8) {\tabname};
+      \node[inner sep=0pt] at (21.1,-21.575)
+        {\fcolorbox{black!35}{black!5}{\parbox{33mm}{\centering\scriptsize ArcAssist screen view\\See availability statement.}}};
+      \begin{scope}[shift={(37.9,-25.12)}]
+        \draw[black!84,line width=.95pt] (1.65,-1.65)--(4.22,-4.22);
+        \draw[black!84,fill=white,line width=.61pt] (0,0) circle (2.5mm);
+        \node[font=\emsefigurefont\scriptsize\bfseries,inner sep=0pt] at (0,0) {\letter};
+      \end{scope}
+    \end{scope}
+  }
+\end{tikzpicture}

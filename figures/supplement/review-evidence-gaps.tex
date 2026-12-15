@@ -1,0 +1,50 @@
+\begingroup
+\newcommand{\emseprosefont}{\emsefigurefont\small\hyphenpenalty=10000\relax}
+\begin{tikzpicture}[emse figure,
+  case evidence/.style={emse left,text width=35mm,font=\emseprosefont},
+  follow-up evidence/.style={emse left,text width=36mm,font=\emseprosefont}]
+  \begin{scope}[shift={(4,0)},scale=.65]
+    \emseicon{package}{0,0}
+  \end{scope}
+  \node[emse small,anchor=west] at (10,0) {\textbf{What the written test checks}};
+  \node[emse small,text width=41mm] at (98,0) {\textbf{Evidence for a broader claim}};
+  \draw[emse divider] (1,-4)--(117,-4);
+
+  \fill[emseSilver] (0,-6) rectangle (118,-37);
+  \fill[emseSilver] (0,-74) rectangle (118,-105);
+  \coordinate (turnex) at (59,-21.5);
+  \coordinate (gamers) at (59,-55.5);
+  \coordinate (sambee) at (59,-89.5);
+  \foreach \case in {turnex,gamers,sambee}
+    \draw[draw=emseRim,fill=emseLavender,line width=.58pt] (\case) circle[radius=12.4mm];
+
+  \coordinate (db) at (59,-19);
+  \coordinate (ui) at (59,-53);
+  \coordinate (log) at (59,-87);
+  \emseicon{database}{db}
+  \emseicon{window}{ui}
+  \emseicon{log}{log}
+  \node[emse small] at (59,-28.8) {\textbf{DB setup}};
+  \node[emse small] at (59,-62.8) {\textbf{UI click}};
+  \node[emse small] at (59,-96.8) {\textbf{SQL error}};
+
+  \node[case evidence] at (3,-21.5)
+    {\textbf{Production test}\\After seeding, two email lookups must each find no match.};
+  \node[case evidence] at (3,-55.5)
+    {\textbf{Screen callback}\\After the click, the test checks whether the flag is true.};
+  \node[case evidence] at (3,-89.5)
+    {\textbf{SQL failure}\\The test checks issue details, pending work and a child directory after the error.};
+
+  \node[follow-up evidence] at (80,-21.5)
+    {\textbf{Actual record state}\\Seeder bodies, initial state of the database and a run record.};
+  \node[follow-up evidence] at (80,-55.5)
+    {\textbf{Navigation outcome}\\Application callback binding and the screen reached.};
+  \node[follow-up evidence] at (80,-89.5)
+    {\textbf{Broader rollback claim}\\Writer transaction boundaries and evidence from other failures.};
+
+  \foreach \y in {-21.5,-55.5,-89.5} {
+    \draw[emse flow] (40,\y)--(46.35,\y);
+    \draw[emse dotted flow] (71.65,\y)--(78.3,\y);
+  }
+\end{tikzpicture}
+\endgroup

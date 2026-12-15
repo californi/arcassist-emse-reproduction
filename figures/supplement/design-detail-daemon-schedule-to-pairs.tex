@@ -1,0 +1,65 @@
+\begin{tikzpicture}[
+  emse figure,
+  band/.style={anchor=north west,align=left,text width=122mm,
+    inner xsep=1.35mm,inner ysep=1.2mm,outer sep=0pt,fill=black!8,
+    font=\sffamily\footnotesize},
+  tile/.style={anchor=north,align=center,text width=26.5mm,minimum height=10mm,
+    inner xsep=.8mm,inner ysep=.9mm,outer sep=0pt,fill=white,draw=black!48,
+    rounded corners=.65mm,line width=.55pt,font=\sffamily\footnotesize},
+  evidence tile/.style={tile,text width=36.5mm,minimum height=10.8mm},
+  entry/.style={anchor=north west,align=left,text width=115mm,
+    inner xsep=1.6mm,inner ysep=1.5mm,outer sep=0pt,draw=black!75,
+    line width=.72pt,rounded corners=.8mm,fill=black!5,font=\sffamily\footnotesize},
+  answer/.style={tile,text width=50.5mm,minimum height=10.5mm,fill=black!4},
+  arrow/.style={-{Latex[length=1.4mm,width=1.05mm]},draw=black!74,line width=.63pt}
+]
+
+\path[fill=black!3,draw=black!47,line width=.55pt,rounded corners=.8mm]
+  (0,-23.7) -- (0,0) -- (55,0) -- (59,-2.6) -- (124.7,-2.6) -- (124.7,-23.7) -- cycle;
+\node[band,text width=119mm,fill=none] at (1.5,-1.4) {%
+  {\textbf{A. Open the DAEMON evidence package}\\
+  When is anonymous sign-in requested? What user state does the test expect?}};
+\node[evidence tile] at (21,-11.5)
+  {{\textbf{Case brief}\\Test question and instructions}};
+\node[evidence tile] at (62.3,-11.5)
+  {{\textbf{Code evidence}\\Sign-in guard}};
+\node[evidence tile] at (103.6,-11.5)
+  {{\textbf{Test evidence}\\User-state assertions}};
+\draw[arrow] (62.3,-24.3) -- (62.3,-29.4);
+
+\node[band] at (0,-29.6) {%
+  {\textbf{B. Plan one round for the repository case}\\
+  The requests share the brief and source files. Each condition specifies what to add.}};
+\node[tile] at (14.2,-40.6)
+  {{\textbf{C0}\\Baseline}};
+\node[tile,fill=black!10,draw=black!80,line width=.75pt] (tablepos) at (46.3,-40.6)
+  {{\textbf{C1-T}\\Add the table}};
+\node[tile] at (78.4,-40.6)
+  {{\textbf{C1-V}\\Add the images}};
+\node[tile] at (110.5,-40.6)
+  {{\textbf{C2}\\Description if accepted}};
+\draw[arrow] (tablepos.south) -- (46.3,-57.1);
+
+\node[entry] (table-detail) at (3.2,-57.3) {%
+  {\textbf{C. One scheduled position reserves one model call}}\par\smallskip
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+    {Repository case} & {Round} & {Condition} \\
+    {\textbf{DAEMON}} & {\textbf{First}} & {\textbf{C1-T}}
+  \end{tabular*}\par\smallskip
+  {\textbf{Planned call} \enspace Send the brief and source files with the table.}\\
+  {\textbf{Run record} \enspace Save the outcome and link any complete answer.}%
+};
+\node[band] (pair-heading) at (0,-83.7) {%
+  {\textbf{D. Compare answers from the same repository case and round}\\
+  Look up the baseline and table positions. Both must have complete answers.}};
+\draw[arrow,shorten <=.8mm,shorten >=.5mm] (table-detail.south) -- (pair-heading.north);
+\node[answer] (baseline) at (26.8,-95.2)
+  {{\textbf{C0 answer}\\DAEMON, first round}};
+\node[answer] (tableanswer) at (97.9,-95.2)
+  {{\textbf{C1-T answer}\\DAEMON, first round}};
+\draw[<->,draw=black!74,line width=.63pt] (baseline.east) -- (tableanswer.west);
+\node[band,draw=black!56,dashed,fill=black!3,line width=.55pt] at (0,-110.5) {%
+  {\textbf{C0 / C2 when no description is accepted}\\
+  The C2 position stays in the schedule with no runnable input.\\
+  The C0 / C2 pair is unavailable for that round.}};
+\end{tikzpicture}

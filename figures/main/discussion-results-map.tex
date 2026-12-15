@@ -1,0 +1,69 @@
+\begin{tikzpicture}[x=1mm,y=1mm,
+ panel/.style={anchor=west,font=\sffamily\small\bfseries,inner sep=0pt},
+ left/.style={anchor=west,font=\sffamily\footnotesize,inner sep=0pt},
+ cell/.style={font=\sffamily\footnotesize,inner sep=0pt,align=center},
+ note/.style={anchor=north west,inner xsep=1.1mm,inner ysep=1.1mm,font=\sffamily\footnotesize,align=left,
+   text width=40.4mm,draw=black!32,fill=black!5,line width=.4pt}]
+\node[panel] at (0,0) {A. What the model received \enspace (RQ-A1 and RQ-A2)};
+\fill[black!6] (0,-3) rectangle (132,-20);
+\node[left] at (1,-6.2) {\textbf{M1} 25 code or test paths in C0};
+\node[left] at (69,-6.2) {\textbf{M2} All 63 runnable variants kept their C0 sources};
+\node[left] at (1,-11.15) {\textbf{M3} C2 descriptions accepted in 62.5\% (5/8) of cases};
+\node[left] at (69,-11.15) {\textbf{M4} 30 proposed components and 24 relationships};
+\node[left] at (1,-16.1) {100\% (85/85) of complete answers had requests};
+\node[left] at (69,-16.1) {Source paths for 50\% (15/30) of C2 fact entries};
+\node[panel] at (0,-25) {B. What the answers cited and matched on the same five cases \enspace (RQ-A3)};
+\node[cell] at (51,-32) {\textbf{C0}\\Baseline};
+\node[cell] at (74,-32) {\textbf{C1-T}\\Table};
+\node[cell] at (97,-32) {\textbf{C1-V}\\Images};
+\node[cell] at (120,-32) {\textbf{C2}\\Description};
+\fill[black!6] (0,-37.2) rectangle (132,-40.8);
+\node[left] at (1,-39) {Contained citation coverage};
+\node[cell] at (51,-39) {0.0\%};
+\node[cell] at (74,-39) {30.0\%};
+\node[cell] at (97,-39) {28.0\%};
+\node[cell] at (120,-39) {19.0\%};
+\node[left] at (1,-43) {Exact citation coverage};
+\node[cell] at (51,-43) {0.0\%};
+\node[cell] at (74,-43) {20.0\%};
+\node[cell] at (97,-43) {24.0\%};
+\node[cell] at (120,-43) {4.0\%};
+\fill[black!6] (0,-45.2) rectangle (132,-48.8);
+\node[left] at (1,-47) {Agreement on all scored items};
+\node[cell] at (51,-47) {10.0\%};
+\node[cell] at (74,-47) {44.3\%};
+\node[cell] at (97,-47) {41.4\%};
+\node[cell] at (120,-47) {16.7\%};
+\node[left] at (1,-52) {C0 on the other three cases had 25.0\% contained coverage and 29.5\% agreement.};
+\node[panel] at (0,-58) {C. What changed between paired answers \enspace (RQ-A3)};
+\node[cell] at (62,-65) {\textbf{C0 / C1-T}\\24 pairs, 8 cases};
+\node[cell] at (89,-65) {\textbf{C1-T / C1-V}\\23 pairs, 8 cases};
+\node[cell] at (116,-65) {\textbf{C0 / C2}\\14 pairs, 5 cases};
+\draw[black!34,line width=.4pt] (0,-69.5)--(132,-69.5);
+\node[left] at (1,-72.3) {All scored items (case mean)};
+\node[left] at (1,-76.4) {Change in mean (points)};
+\node[left] at (1,-80.5) {\textbf{M5} Written expectations};
+\node[left] at (1,-84.6) {\textbf{M6} Code facts and relationships};
+\node[left] at (1,-88.7) {\textbf{M7} Cases with higher fidelity};
+\node[cell] at (62,-72.3) {17.3\% $\to$ 43.5\%};
+\node[cell] at (62,-76.4) {+26.1};
+\node[cell] at (62,-80.5) {4/20 $\to$ 10/20};
+\node[cell] at (62,-84.6) {3/24 $\to$ 7/24};
+\node[cell] at (62,-88.7) {2/8};
+\node[cell] at (89,-72.3) {43.5\% $\to$ 36.2\%};
+\node[cell] at (89,-76.4) {-7.3};
+\node[cell] at (89,-80.5) {10/20 $\to$ 9/20};
+\node[cell] at (89,-84.6) {7/24 $\to$ 4/24};
+\node[cell] at (89,-88.7) {1/8};
+\node[cell] at (116,-72.3) {10.0\% $\to$ 16.7\%};
+\node[cell] at (116,-76.4) {+6.7};
+\node[cell] at (116,-80.5) {1/9 $\to$ 1/9};
+\node[cell] at (116,-84.6) {1/10 $\to$ 2/10};
+\node[cell] at (116,-88.7) {0/5};
+\draw[black!34,line width=.4pt] (0,-91)--(132,-91);
+\node[left] at (1,-94.4) {C1-T gained item matches in 87.5\% (7/8) of cases, and fidelity in 25\% (2/8).};
+\node[left] at (1,-98.4) {In C2, 60\% (3/5) of distinct texts had a contained citation. All five had fidelity~0.};
+\node[note] at (0,-102) {\textbf{Gamers, C0 and C1-T}\\50\% (3/6) of items matched in both. The table gained a test item and lost a code item.};
+\node[note] at (44.8,-102) {\textbf{Aiven, C2}\\50\% (3/6) of items matched. The answer put the check on the wrong object.};
+\node[note] at (89.6,-102) {\textbf{Turnex, C1-T}\\100\% (4/4) of ranges cited exactly. The answer overstated what the guard ensured.};
+\end{tikzpicture}

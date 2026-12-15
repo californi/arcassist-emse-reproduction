@@ -1,0 +1,22 @@
+case,repository,first,second,pairs,M5,M6,traceability,fidelity
+CASE03,Turnex,C0,C1-T,3,equal,higher,equal,lower
+CASE05,DAEMON,C0,C1-T,3,equal,equal,equal,higher
+CASE06,Checkbox,C0,C1-T,3,not applicable,higher,higher,equal
+CASE13,Railbench,C0,C1-T,3,higher,higher,equal,equal
+CASE14,Aiven,C0,C1-T,3,equal,higher,equal,higher
+CASE15,Gamers,C0,C1-T,3,higher,lower,higher,equal
+CASE16,NOMAD,C0,C1-T,3,equal,higher,higher,equal
+CASE17,Sambee,C0,C1-T,3,higher,equal,higher,equal
+CASE03,Turnex,C1-T,C1-V,3,equal,equal,equal,higher
+CASE05,DAEMON,C1-T,C1-V,2,equal,equal,equal,equal
+CASE06,Checkbox,C1-T,C1-V,3,not applicable,lower,equal,equal
+CASE13,Railbench,C1-T,C1-V,3,lower,lower,equal,equal
+CASE14,Aiven,C1-T,C1-V,3,equal,equal,equal,equal
+CASE15,Gamers,C1-T,C1-V,3,equal,equal,equal,equal
+CASE16,NOMAD,C1-T,C1-V,3,equal,lower,equal,equal
+CASE17,Sambee,C1-T,C1-V,3,equal,equal,equal,equal
+CASE03,Turnex,C0,C2,3,equal,equal,equal,lower
+CASE06,Checkbox,C0,C2,3,not applicable,equal,higher,equal
+CASE14,Aiven,C0,C2,3,equal,higher,equal,equal
+CASE16,NOMAD,C0,C2,3,equal,equal,higher,equal
+CASE17,Sambee,C0,C2,2,equal,equal,equal,equal

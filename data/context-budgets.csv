@@ -1,0 +1,5 @@
+stage,phase,context_positions,output_reserve_tokens,margin_positions,maximum_input_positions,observed_result
+C2 preparation,"synthetic qualification, initial output allowance",8192,1024,16,7152,Synthetic response ended inside a relationship
+C2 preparation,"synthetic qualification, calibration and main",8192,3072,16,5104,The synthetic candidate passed checks with the larger allowance. The context stayed fixed.
+Test answering,earlier qualifying profile,65536,8192,16,57328,24 of 32 capacity probes fitted
+Test answering,qualified profile frozen for the main study,98304,8192,16,90096,"32 of 32 capacity probes fitted. Main maxima were 87,130 input and 2,378 output tokens."

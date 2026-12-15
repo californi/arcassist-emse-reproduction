@@ -1,0 +1,4 @@
+contrast,cases,both,location_only,agreement_only,neither,fidelity_higher,fidelity_equal,fidelity_lower
+C0 / C1-T,8,4,1,3,0,2,5,1
+C1-T / C1-V,8,0,2,0,6,1,7,0
+C0 / C2,5,1,2,0,2,0,4,1

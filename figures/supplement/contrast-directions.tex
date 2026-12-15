@@ -1,0 +1,52 @@
+\begingroup
+\newcommand{\emsemark}[3]{%
+  \begin{scope}[shift={(#2,#3)}]
+    \ifcase#1\relax
+      \fill[emseTeal] (0,0) circle[radius=.87mm];
+    \or
+      \draw[emseViolet,line width=.75pt] (-.91,0)--(.91,0);
+    \or
+      \draw[emseAmber,line width=.62pt] (0,1.05)--(1.05,0)--(0,-1.05)--(-1.05,0)--cycle;
+    \fi
+  \end{scope}%
+}
+\newcommand{\contrastrow}[5]{%
+  \node[anchor=east,inner sep=0pt] at (25,#1) {#2};
+  \pgfmathtruncatemacro{\tieEnd}{#3+#4}
+  \pgfmathtruncatemacro{\rowEnd}{\tieEnd+#5}
+  \foreach \i in {1,...,\rowEnd} {%
+    \pgfmathsetmacro{\x}{29+2.53*(\i-1)}
+    \ifnum\i>#3\relax
+      \ifnum\i>\tieEnd\relax\emsemark{2}{\x}{#1}
+      \else\emsemark{1}{\x}{#1}\fi
+    \else\emsemark{0}{\x}{#1}\fi
+  }
+  \node[emse small,anchor=east] at (115,#1) {#3 / #4 / #5};
+}
+\begin{tikzpicture}[emse figure]
+  \fill[emseLavender] (0,0) rectangle (118,-11.5);
+  \node[emse left] at (4,-4.3) {\textbf{(a) Selected line ranges cited}};
+  \node[emse small,anchor=west] at (4,-8.8) {One mark per eligible matched pair};
+  \node[emse small,anchor=east] at (115,-8.8) {Higher / equal / lower};
+  \contrastrow{-18}{C0 / C1-T}{15}{9}{0}
+  \contrastrow{-25}{C1-T / C1-V}{6}{3}{14}
+  \contrastrow{-32}{C0 / C2}{8}{6}{0}
+
+  \fill[emseTealLight] (0,-40) rectangle (118,-51.5);
+  \node[emse left] at (4,-44.3) {\textbf{(b) Agreement with the held-out reference}};
+  \node[emse small,anchor=west] at (4,-48.8) {One mark per contributing repository case};
+  \node[emse small,anchor=east] at (115,-48.8) {Higher / equal / lower};
+  \contrastrow{-58}{C0 / C1-T}{7}{1}{0}
+  \contrastrow{-65}{C1-T / C1-V}{0}{4}{4}
+  \contrastrow{-72}{C0 / C2}{1}{3}{1}
+
+  \draw[emse divider] (0,-79)--(118,-79);
+  \node[emse left] at (4,-84.5) {\textbf{Second condition relative to the first}};
+  \emsemark{0}{5.2}{-91}
+  \node[emse left] at (8.5,-91) {Higher};
+  \emsemark{1}{32.2}{-91}
+  \node[emse left] at (35.5,-91) {Equal};
+  \emsemark{2}{59.2}{-91}
+  \node[emse left] at (62.5,-91) {Lower};
+\end{tikzpicture}
+\endgroup

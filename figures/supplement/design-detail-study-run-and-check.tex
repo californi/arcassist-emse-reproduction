@@ -1,0 +1,40 @@
+\begin{tikzpicture}[
+  emse figure,
+  heading/.style={emse left,font=\sffamily\bfseries\small},
+  stage/.style={align=center,rounded corners=.9mm,draw=black!52,fill=black!6,
+    inner xsep=.8mm,inner ysep=.9mm,outer sep=0pt,
+    font=\sffamily\fontsize{8.5}{10}\selectfont,line width=.47pt},
+  base/.style={stage,text width=63mm,minimum height=8mm},
+  branch/.style={stage,text width=28mm,minimum height=15mm,fill=white},
+  pair/.style={stage,text width=36mm,minimum height=10mm},
+  route/.style={draw=black!66,line width=.56pt},
+  arrow/.style={-{Latex[length=1.45mm,width=1.15mm]},route}
+]
+\node[heading] at (0,0) {3. Send a separate request for each available condition};
+\node[base] (base) at (63,-9)
+  {Common to every prompt\\\textbf{System message, brief and files}};
+\node[branch] (c0) at (15,-28)
+  {\textbf{C0}\\Baseline\\Separate call};
+\node[branch] (table) at (47,-28)
+  {\textbf{C1-T}\\Add HTML table\\Separate call};
+\node[branch] (images) at (79,-28)
+  {\textbf{C1-V}\\Add PNG images\\Separate call};
+\node[branch] (prep) at (111,-28)
+  {\textbf{C2}\\Add accepted JSON\\Separate call};
+\draw[route] (base.south) -- (63,-17);
+\draw[route] (15,-17) -- (111,-17);
+\foreach \condition in {c0,table,images,prep}
+  \draw[arrow] (\condition.north |- 0,-17) -- (\condition.north);
+
+\node[heading] at (0,-42) {4. Compare complete answers from the same repository case and round};
+\node[pair] at (22,-53)
+  {\textbf{C0 vs C1-T}\\Table added in C1-T};
+\node[pair] at (63,-53)
+  {\textbf{C1-T vs C1-V}\\Table vs images};
+\node[pair] at (104,-53)
+  {\textbf{C0 vs C2}\\Description added in C2};
+\node[stage,text width=52mm,fill=white] at (31.5,-65)
+  {\textbf{Citation check}\\Compare cited files and lines};
+\node[stage,text width=52mm,fill=white] at (94.5,-65)
+  {\textbf{Interpretation}\\Use the case reference};
+\end{tikzpicture}

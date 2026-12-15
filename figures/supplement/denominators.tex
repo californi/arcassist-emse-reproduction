@@ -1,0 +1,32 @@
+\begin{tikzpicture}[emse figure]
+  \begin{scope}[shift={(5,0)},scale=.68]
+    \emseicon{package}{0,0}
+  \end{scope}
+  \node[emse left] at (11,0) {\textbf{8 repository cases}};
+  \node[emse small,anchor=east] at (117,0) {4 conditions $\times$ 3 repetitions per repository case};
+  \draw[emse divider] (1,-4)--(117,-4);
+  \foreach \x/\num/\status in {17/96/Scheduled,57/87/Runnable,97/85/Complete}
+  {
+    \draw[draw=emseRim,fill=emseLavender,line width=.6pt] (\x,-25) circle[radius=14.2mm];
+    \node[emse label,font=\emsefigurefont\large\bfseries] at (\x,-22) {\num};
+    \node[emse small] at (\x,-30.5) {\status};
+  }
+  \draw[emse flow] (31.4,-25)--(42.6,-25);
+  \draw[emse flow] (71.4,-25)--(82.6,-25);
+  \fill[emseInk] (37,-25) circle[radius=.55mm];
+  \fill[emseInk] (77,-25) circle[radius=.55mm];
+  \draw[emse dotted flow] (37,-25)--(37,-44);
+  \draw[emse dotted flow] (77,-25)--(77,-44);
+  \node[emse small,text=emseAmber] at (37,-50.5) {\textbf{9 no C2 input}\\3 preparations unavailable};
+  \node[emse small,text=emseAmber] at (77,-50.5) {\textbf{2 interruptions}\\No answer recovered};
+
+  \draw[emse flow] (97,-39.4)--(97,-59)--(59,-59)--(59,-64);
+  \fill[emseTealLight] (1,-66) rectangle (117,-96);
+  \node[emse left] at (4,-71)
+    {{\textbf{Paired comparisons}}\enspace {Two complete answers from separate calls}};
+  \draw[emse divider] (39.5,-76)--(39.5,-92);
+  \draw[emse divider] (78,-76)--(78,-92);
+  \node[emse small] at (20,-84) {{\textbf{C0 vs C1-T}}\\24 pairs, 8 repository cases};
+  \node[emse small] at (59,-84) {{\textbf{C1-T vs C1-V}}\\23 pairs, 8 repository cases};
+  \node[emse small] at (98,-84) {{\textbf{C0 vs C2}}\\14 pairs, 5 repository cases};
+\end{tikzpicture}

@@ -1,0 +1,61 @@
+\begin{tikzpicture}[
+  x=1mm,y=.83mm,text=black,line cap=round,line join=round,
+  heading/.style={anchor=west,inner sep=0pt,font=\sffamily\bfseries\fontsize{9}{10.5}\selectfont},
+  detail/.style={anchor=west,inner sep=0pt,align=left,font=\sffamily\fontsize{8.25}{10}\selectfont},
+  score/.style={heading,anchor=center,font=\sffamily\bfseries\fontsize{10}{11}\selectfont},
+  score description/.style={detail,anchor=center,align=center,font=\sffamily\fontsize{7.6}{8.5}\selectfont},
+  rule/.style={draw=black!55,line width=.45pt},
+  flow/.style={draw=black,line width=.55pt},
+  arrow/.style={flow,-{Latex[length=1.5mm,width=1.04mm]}}
+]
+\fill[black!7] (0,0) rectangle (42,-13);
+\fill[black!7] (45.5,0) rectangle (87.5,-13);
+\fill[black!7] (91,0) rectangle (133,-13);
+\node[heading] at (2,-3.7) {Answer and receipt};
+\node[detail] at (2,-9.2) {Turnex, C1-T, round 1};
+\node[heading] at (47.5,-3.7) {Case reference};
+\node[detail] at (47.5,-9.2) {Items and reference codes};
+\node[heading] at (93,-3.7) {Versioned code and tests};
+\node[detail] at (93,-9.2) {Lines at the base revision};
+\draw[flow] (21,-13) -- (21,-16.3) -- (112,-16.3) -- (112,-13);
+\draw[arrow] (66.5,-13) -- (66.5,-19.2);
+
+\draw[rule] (11,-19.5) rectangle (122,-30.8);
+\begin{scope}[shift={(15.6,-24.1)},flow]
+  \draw (0,1.15) circle[radius=.9mm];
+  \draw (-1.8,-1.65) .. controls (-1.55,.15) and (1.55,.15) .. (1.8,-1.65);
+\end{scope}
+\node[heading] at (20,-23.1) {{Compare answer with evidence}};
+\node[detail] at (20,-27.5) {Open the linked answer. Read it against the reference and source lines.};
+\draw[flow] (66.5,-30.8) -- (66.5,-33.6) -- (32,-33.6);
+\draw[flow] (66.5,-33.6) -- (101,-33.6);
+\draw[arrow] (32,-33.6) -- (32,-36.4);
+\draw[arrow] (101,-33.6) -- (101,-36.4);
+
+\draw[rule] (0,-36.7) rectangle (64,-57.1);
+\draw[rule] (69,-36.7) rectangle (133,-64.2);
+\node[heading] at (2,-40.4) {Agreement with reference items};
+\node[detail] at (2,-48.8) {Check test (M5) and code (M6) items.\\
+  Only a complete match earns credit.\\
+  Keep partial items in the denominator.};
+\node[heading] at (71,-40.4) {Whole-answer ratings (0--2)};
+\node[detail] at (71,-44.8) {Rate fidelity, traceability, coverage and clarity.};
+\node[heading] at (71,-48.8) {Fidelity scale};
+\draw[draw=black,line width=.85pt,fill=white] (71,-51) rectangle (90,-62.7);
+\fill[black!9] (91.5,-51) rectangle (110.5,-62.7);
+\fill[black!9] (112,-51) rectangle (131,-62.7);
+\node[score] at (80.5,-53.7) {0};
+\node[score description] at (80.5,-59.3) {Central error};
+\node[score] at (101,-53.7) {1};
+\node[score description] at (101,-59.3) {Local error or\\missing caveat};
+\node[score] at (121.5,-53.7) {2};
+\node[score description] at (121.5,-59.3) {Meaning and\\limits preserved};
+
+\draw[flow] (32,-57.1) -- (32,-66.8) -- (101,-66.8) -- (101,-64.2);
+\draw[arrow] (66.5,-66.8) -- (66.5,-69.3);
+\fill[black!7] (0,-69.6) rectangle (133,-76.7);
+\node[heading] at (2,-73.1) {Assessment record};
+\node[detail] at (36,-73.1) {Item codes, four ratings and reasons linked to the position's receipt};
+\pgfresetboundingbox
+\path[use as bounding box] (0,1.1) rectangle (133,-76.7);
+\end{tikzpicture}

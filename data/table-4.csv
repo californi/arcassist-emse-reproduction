@@ -1,0 +1,4 @@
+contrast,pairs,cases,location_higher,location_equal,location_lower,first_pct,second_pct,change_pp
+C0 / C1-T,24,8,15,9,0,17.3,43.5,26.1
+C1-T / C1-V,23,8,6,3,14,43.5,36.2,-7.3
+C0 / C2,14,5,8,6,0,10.0,16.7,6.7

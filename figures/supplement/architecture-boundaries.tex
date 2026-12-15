@@ -1,0 +1,22 @@
+\begin{tikzpicture}[emse figure,
+  trace-card/.style={draw=emseRim,line width=.55pt,rounded corners=.85mm,
+    minimum height=21mm,text width=31mm,align=left,
+    font=\emsefigurefont\footnotesize,inner xsep=2mm,inner ysep=1.3mm}]
+  \node[trace-card,fill=emseSilver] (case) at (17,0)
+    {\textbf{{Common inputs}}\\[1mm]Test question, code and tests\\at the recorded revision};
+  \node[trace-card,fill=emseTealLight] (request) at (59,0)
+    {\textbf{Final request}\\[1mm]{Common inputs\\C2 adds the description}};
+  \node[trace-card,fill=emseSilver] (answer) at (101,0)
+    {\textbf{Answer record}\\[1mm]Answer from the same LLM\\linked to its request};
+  \node[trace-card,fill=emseLavender] (prep) at (17,-33)
+    {\textbf{ArcAssist preparation}\\[1mm]Proposed relationships\\and source references};
+  \node[trace-card,fill=emseLavender] (saved) at (59,-33)
+    {\textbf{Saved description}\\[1mm]An identifier records\\what the validator accepted};
+
+  \draw[emse flow] (case.east)--(request.west);
+  \draw[emse flow] (request.east)--(answer.west);
+  \draw[emse flow] (case.south)--(prep.north);
+  \draw[emse flow] (prep.east)--(saved.west);
+  \draw[emse flow] (saved.north)--(request.south)
+    node[midway,right=1mm,font=\emsefigurefont\footnotesize] {Added in C2};
+\end{tikzpicture}

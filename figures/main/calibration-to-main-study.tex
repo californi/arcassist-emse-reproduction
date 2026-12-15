@@ -1,0 +1,99 @@
+\begin{tikzpicture}[
+  x=1mm,y=.84mm,text=black,line cap=round,line join=round,
+  heading/.style={anchor=west,inner sep=0pt,font=\sffamily\bfseries\fontsize{9}{10}\selectfont},
+  detail/.style={anchor=west,inner sep=0pt,align=left,font=\sffamily\fontsize{8.05}{9.8}\selectfont},
+  handoff/.style={above=1mm,inner sep=0pt,font=\sffamily\bfseries\fontsize{8.05}{9.8}\selectfont},
+  icon/.style={draw=black,line width=.55pt},
+  rule/.style={draw=black!55,line width=.42pt},
+  flow/.style={draw=black,line width=.55pt},
+  arrow/.style={flow,-{Latex[length=1.6mm,width=1.12mm]}}
+]
+\node[heading] at (0,0) {Calibration};
+\node[detail] at (23,0) {2 cases $\times$ 4 conditions $\times$ 3 rounds = 24 model calls};
+\draw[rule] (0,-3.6) -- (133,-3.6);
+
+% From the supplied artefact to the record saved by the runner.
+\begin{scope}[shift={(2.8,-9)},icon]
+  \draw (-2,-1.65)--(-2,2.3)--(.5,2.3)--(2,1)--(2,-2.2)--(-2,-2.2)--cycle;
+  \draw (.5,2.3)--(.5,1)--(2,1) (-1,.1)--(1.1,.1) (-1,-.85)--(.65,-.85);
+\end{scope}
+\node[heading] at (7,-9) {Input packages};
+\node[detail] at (0,-16.4) {Vibeplace and Shiro\\Brief, versioned sources};
+\draw[arrow] (29.6,-9) -- (33,-9);
+\begin{scope}[shift={(36.8,-9)},icon]
+  \draw[rounded corners=.4mm] (-2.6,-2) rectangle (2.6,2);
+  \draw (-1.5,.75)--(-.6,0)--(-1.5,-.75) (.25,-.75)--(1.45,-.75);
+\end{scope}
+\node[heading] at (41,-9) {Runner};
+\node[detail] at (34,-16.4) {Build and check request.\\Count input tokens.};
+\draw[arrow] (63,-9) -- (68.5,-9);
+\begin{scope}[shift={(72.1,-9)},icon]
+  \draw (-1.65,-1.65) rectangle (1.65,1.65);
+  \draw (-.7,-.7) rectangle (.7,.7);
+  \foreach \calPin in {-1,0,1}{
+    \draw (\calPin,1.65)--(\calPin,2.35) (\calPin,-1.65)--(\calPin,-2.35)
+      (1.65,\calPin)--(2.35,\calPin) (-1.65,\calPin)--(-2.35,\calPin);
+  }
+\end{scope}
+\node[heading] at (76.3,-9) {Model};
+\node[detail] at (69.4,-16.4) {Qwen3.5-4B Q6\_K\\answers the test question.};
+\draw[arrow] (99,-9) -- (104.5,-9);
+\node[heading] at (106,-9) {Saved outputs};
+\node[detail] at (106,-16.4) {Runner saves the\\answer and receipt.};
+
+% The saved answers and the original files meet in the instrument review.
+\draw[flow] (119,-21.1) -- (119,-24.2) -- (20,-24.2);
+\draw[arrow] (20,-24.2) -- (20,-28.1);
+\draw[arrow] (68,-24.2) -- (68,-28.1);
+\fill[black!6] (0,-28.8) rectangle (43,-35.3);
+\fill[black!6] (47,-28.8) rectangle (93,-35.3);
+\fill[black!6] (96,-28.8) rectangle (133,-35.3);
+\node[heading] at (2,-32.1) {24 execution receipts};
+\node[heading] at (49,-32.1) {24 answers, 8 distinct texts};
+\node[heading] at (98,-32.1) {Original case package};
+\node[detail] at (49,-38) {One text per case and condition};
+\node[detail] at (98,-38) {Brief, code and test};
+
+\node[heading] at (2,-39.8) {Runner checks receipts};
+\node[detail] at (2,-46.1) {Verify the hashes and model.\\Check the stop reason.};
+\draw[rule,fill=white] (0,-50.5) rectangle (43,-74.5);
+\node[heading] at (2,-54.1) {Example receipt};
+\node[detail,font=\sffamily\fontsize{8.05}{9.1}\selectfont] at (2,-65.2) {Vibeplace, C1-V, round 1\\Model: Qwen3.5-4B Q6\_K\\Request and answer hashes\\Tokens: 4,589 in, 364 out\\Finish reason: \texttt{stop}};
+
+\draw[flow] (68,-41.1) -- (68,-43.2) -- (114.5,-43.2) -- (114.5,-41.1);
+\draw[arrow] (89.8,-43.2) -- (89.8,-46.3);
+\draw[rule] (47,-46.8) rectangle (133,-61.1);
+\begin{scope}[shift={(52.1,-51)},icon]
+  \draw (0,1.2) circle[radius=1.15mm];
+  \draw (-2.35,-2.1) .. controls (-2.1,.1) and (2.1,.1) .. (2.35,-2.1);
+\end{scope}
+\node[heading] at (56.7,-51) {{Compare the answer with the sources}};
+\node[detail] at (49,-57.3) {1. Read the test};
+\draw[arrow] (70.8,-57.3) -- (74.1,-57.3);
+\node[detail] at (76,-57.3) {2. Trace citations};
+\draw[arrow] (99.9,-57.3) -- (104.7,-57.3);
+\node[detail] at (106.5,-57.3) {3. Check the claim};
+
+\draw[arrow] (89.8,-61.2) -- (89.8,-63.7);
+\node[detail] at (49,-66.3) {\textbf{Vibeplace:} test \texttt{waiting}, code \texttt{new}. The fix is open.};
+\node[detail] at (49,-70.6) {\textbf{Shiro:} expected exception, wrong cited lines.};
+
+\draw[arrow] (8,-74.5) -- (8,-79.9)
+  -- node[midway,handoff] {Verified model identifier} (65.8,-79.9);
+\draw[arrow] (125,-73.2) -- (125,-79.9)
+  -- node[midway,handoff] {Keep formats and assessment criteria} (67.2,-79.9);
+\draw[arrow] (66.5,-79.9) -- (66.5,-83);
+
+\draw[rule] (0,-83.5) -- (133,-83.5);
+\node[heading] at (0,-87.9) {8 new evidence packages};
+\draw[arrow] (39.3,-89.6) -- (44.2,-89.6);
+\node[heading] at (47,-87.9) {Runner sets up the study};
+\draw[arrow] (89.4,-89.6) -- (94.3,-89.6);
+\node[heading] at (97,-87.9) {96 scheduled positions};
+\node[detail] at (0,-93.9) {Main study inputs};
+\node[detail] at (47,-95.8) {Check the review decision.\\Build and freeze the requests.};
+\node[detail] at (97,-93.9) {8 cases $\times$ 4 $\times$ 3};
+\draw[rule] (0,-100.6) -- (133,-100.6);
+\pgfresetboundingbox
+\path[use as bounding box] (0,2) rectangle (133,-100.6);
+\end{tikzpicture}

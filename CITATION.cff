@@ -1,19 +1,30 @@
 cff-version: 1.2.0
-message: "Please cite this version of the numerical reproduction package."
+message: "Please cite this reproduction package and identify the commit used."
 type: dataset
-title: "ArcAssist test-rationale study: Derived position data and numerical reproduction"
+title: "Why Should This Test Pass? An Empirical Study of AI-Assisted Test Oracle Interpretation — Data and numerical reproduction"
 authors:
   - family-names: Siqueira
     given-names: Bento Rafael
-    affiliation: Universidade Federal de Lavras
+    affiliation: Federal University of Lavras
   - family-names: de Oliveira
     given-names: Vanusa Rodrigues
-    affiliation: Universidade Federal de Lavras
-  - family-names: do Vale
-    given-names: Gustavo Andrade
-    affiliation: Universidade Federal de Lavras
+    affiliation: Federal University of Lavras
+  - family-names: da Silva
+    given-names: Samira Santos
+    affiliation: Federal University of Lavras
   - family-names: Saqui
     given-names: Diego
-    affiliation: Universidade Federal de Lavras
-version: 1.0.0
+    affiliation: Federal University of Lavras
+  - family-names: do Vale
+    given-names: Gustavo Andrade
+    affiliation: Federal University of Lavras
+  - family-names: Costa
+    given-names: Heitor Augustus Xavier
+    affiliation: Federal University of Lavras
 repository-code: "https://github.com/californi/arcassist-emse-reproduction"
+url: "https://github.com/californi/arcassist-emse-reproduction"
+keywords:
+  - test oracle interpretation
+  - AI assistants for software engineering
+  - code review
+  - empirical software engineering

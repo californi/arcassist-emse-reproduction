@@ -1,0 +1,18 @@
+figure,group,measure,value,unit
+Scheduled positions,main,scheduled,96,positions
+Scheduled positions,main,runnable,87,positions
+Scheduled positions,main,complete,85,answers
+Scheduled positions,main,preparation gap,9,positions
+Scheduled positions,main,interruption,2,positions
+Scheduled positions,C0 / C1-T,eligible,24,pairs
+Scheduled positions,C0 / C1-T,eligible,8,repository cases
+Scheduled positions,C1-T / C1-V,eligible,23,pairs
+Scheduled positions,C1-T / C1-V,eligible,8,repository cases
+Scheduled positions,C0 / C2,eligible,14,pairs
+Scheduled positions,C0 / C2,eligible,5,repository cases
+Railbench round 1,C0,cited within,2,ranges
+Railbench round 1,C0,selected,8,ranges
+Railbench round 1,C0,citation coverage,25.0,percent
+Railbench round 1,C1-T,cited within,3,ranges
+Railbench round 1,C1-T,selected,8,ranges
+Railbench round 1,C1-T,citation coverage,37.5,percent

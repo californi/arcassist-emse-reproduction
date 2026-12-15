@@ -1,0 +1,45 @@
+\begin{tikzpicture}[
+  emse figure,
+  heading/.style={emse left,font=\sffamily\bfseries\small},
+  box/.style={
+    align=center,draw=black!52,fill=black!6,rounded corners=.9mm,
+    inner xsep=1mm,inner ysep=.9mm,outer sep=0pt,line width=.47pt,
+    font=\sffamily\fontsize{8.5}{10}\selectfont
+  },
+  arrow/.style={draw=black!64,line width=.58pt,-{Latex[length=1.55mm,width=1.18mm]}},
+  reference/.style={arrow,densely dashed}
+]
+\node[box,text width=32mm,minimum height=12.5mm] (inputs) at (17,0)
+  {{Aiven brief, inventory\\and selected source lines}};
+\node[box,text width=37mm,minimum height=12.5mm] (prepare) at (63,0)
+  {{\textbf{ArcAssist 0.5.13}}\\{Extract, propose and check}\\{Save the candidate once}};
+\node[box,text width=33mm,minimum height=12.5mm] (add) at (108,0)
+  {{\textbf{Each C2 request}}\\{C0 prompt and the}\\{accepted JSON as text}};
+\draw[arrow] (inputs.east) -- (prepare.west);
+\draw[arrow] (prepare.east) -- (add.west);
+
+\node[draw=black!49,fill=black!3,rounded corners=1mm,
+  minimum width=124mm,minimum height=43mm,inner sep=0pt]
+  (packet) at (62.5,-33) {};
+\draw[arrow] (add.south) -- (108,-11.5);
+\node[heading] at (4,-15.8)
+  {{Inside \texttt{ArcAssist-preparation.json} (selected fields)}};
+
+\node[heading,font=\ttfamily\small] at (4,-22)
+  {{candidate.relations}};
+\node[box,fill=white,text width=36mm,minimum height=9mm] (generator) at (29,-30)
+  {{Technical Email Generator}};
+\node[box,fill=white,text width=36mm,minimum height=9mm] (suite) at (96,-30)
+  {{Test Suite}};
+\draw[arrow] (generator.east) -- node[above,font=\ttfamily\scriptsize,inner sep=1.25pt]
+  {{depends\_on}} (suite.west);
+
+\node[heading,font=\ttfamily\small] at (4,-38)
+  {{cited\_facts}};
+\node[box,fill=white,text width=45mm,minimum height=9mm] (helper) at (29,-47)
+  {{\texttt{tests/service\_opts\_test.go}}\\{Lines 16--38}};
+\node[box,fill=white,text width=45mm,minimum height=9mm] (test) at (96,-47)
+  {{\texttt{tests/service\_opts\_test.go}}\\{Lines 50--69}};
+\draw[reference] (generator.south) -- (helper.north);
+\draw[reference] (suite.south) -- (test.north);
+\end{tikzpicture}

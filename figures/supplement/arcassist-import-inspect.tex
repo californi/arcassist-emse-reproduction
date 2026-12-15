@@ -1,0 +1,42 @@
+\begin{minipage}[t]{.333\linewidth}\vspace{0pt}
+\raggedright\small
+{\sffamily\bfseries{1. Open the order project}\par}\smallskip
+\begin{tikzpicture}[
+  emse figure,
+  file/.style={align=left,text width=37mm,rounded corners=.9mm,
+    draw=black!48,fill=black!5,inner xsep=1.15mm,inner ysep=1.3mm,
+    font=\sffamily\footnotesize}
+]
+\node[file] at (0,0)
+  {{\texttt{rule.md}}\\{A retry returns \texttt{duplicate}.}};
+\node[file] at (0,-13.6)
+  {{\texttt{orders.py}}\\{The \texttt{register} function}};
+\node[file] at (0,-27.2)
+  {{\texttt{test\_orders.py}}\\{Tests for both submissions}};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{.626\linewidth}\vspace{0pt}
+\raggedright\small
+{\sffamily\bfseries{2. Extract and inspect the structure}\par}\smallskip
+\fcolorbox{black!35}{black!5}{\parbox{.70\linewidth}{\centering\footnotesize ArcAssist screen view\\Access follows the article's availability statement.}}
+\end{minipage}
+\par\smallskip
+\begin{tikzpicture}[
+  emse figure,
+  option/.style={align=left,text width=55mm,minimum height=11mm,
+    draw=black!48,fill=black!5,rounded corners=.9mm,outer sep=0pt,
+    inner xsep=1mm,inner ysep=1mm,font=\sffamily\footnotesize},
+  route/.style={draw=black!60,line width=.52pt},
+  tip/.style={route,-{Latex[length=1.4mm,width=1.1mm]}}
+]
+\node[emse label,font=\sffamily\bfseries\small] (choice) at (62.25,0)
+  {{3. Would a component view help the review?}};
+\node[option] (direct) at (28.5,-15)
+  {{\textbf{Ask about the test with the sources}}\\{Use the rule, code and assertions in Chat.}};
+\node[option] (candidate) at (96,-15)
+  {{\textbf{Request a component view}}\\{The model proposes it. Follow its source links.}};
+\draw[route] (choice.south) -- (62.25,-5);
+\draw[route] (28.5,-5) -- (96,-5);
+\draw[tip] (28.5,-5) -- node[left,font=\sffamily\scriptsize,inner sep=1mm]{{No}} (direct.north);
+\draw[tip] (96,-5) -- node[right,font=\sffamily\scriptsize,inner sep=1mm]{{Yes}} (candidate.north);
+\end{tikzpicture}

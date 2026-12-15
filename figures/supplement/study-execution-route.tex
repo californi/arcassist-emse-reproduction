@@ -1,0 +1,59 @@
+\begingroup
+\colorlet{emseInk}{black!85}
+\colorlet{emseViolet}{black!62}
+\colorlet{emseLavender}{black!8}
+\colorlet{sourceReturn}{black!85}
+\begin{tikzpicture}[
+  emse figure,
+  panel/.style={anchor=north,align=center,inner xsep=1mm,inner ysep=1.25mm,
+    outer sep=0pt,draw=black!49,fill=black!5,rounded corners=.8mm,line width=.55pt,
+    font=\sffamily\fontsize{8.5}{10}\selectfont},
+  wide/.style={panel,text width=116mm},
+  half/.style={panel,text width=55mm,minimum height=14mm},
+  route/.style={draw=black!67,line width=.58pt},
+  arrow/.style={route,-{Latex[length=1.45mm,width=1.1mm]}}
+]
+\node[wide,fill=black!11] (package) at (59.5,0)
+  {\textbf{Evidence package for the repository case}\\
+   Case brief, code and tests at the base revision};
+\begin{scope}[shift={(9,-4.8)},scale=.64]
+  \emseicon{package}{0,0}
+\end{scope}
+
+\node[half] (common) at (29,-11.5)
+  {\textbf{Build separate requests}\\
+   C0: brief and source files\\
+   C1-T adds a table. C1-V adds images.};
+\node[half] (c2) at (90,-11.5)
+  {\textbf{Build the C2 request if available}\\
+   Start with the baseline input\\
+   Add the accepted description};
+\coordinate (split) at (59.5,-10.2);
+\draw[route] (package.south) -- (split);
+\draw[arrow] (split) -| (common.north);
+\draw[arrow] (split) -| (c2.north);
+
+\node[wide] (runs) at (59.5,-28.5)
+  {\textbf{Run the schedule and retain at most one answer per position}\\
+   Record the outcome even if an input or an answer is missing};
+\draw[arrow] (common.south) -- (common.south |- runs.north);
+\draw[arrow] (c2.south) -- (c2.south |- runs.north);
+
+\node[half,fill=white] (source) at (29,-40.5)
+  {\textbf{Inspect the inputs (RQ-A1, RQ-A2)}\\
+   Check the shared sources and the\\
+   availability and contents of C2};
+\node[half,fill=white] (answer) at (90,-40.5)
+  {\textbf{Assess the answers (RQ-A3)}\\
+   Locate cited lines\\
+   {Check the answer against}\\
+   the code, tests and case reference\\
+   Pair complete answers within each round};
+\draw[arrow] (source.north |- runs.south) -- (source.north);
+\draw[arrow] (answer.north |- runs.south) -- (answer.north);
+\coordinate (return-right) at (124,0);
+\draw[arrow,draw=sourceReturn,dashed]
+  (answer.east) -- (return-right |- answer.east)
+  -- (return-right |- package.east) -- (package.east);
+\end{tikzpicture}
+\endgroup

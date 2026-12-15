@@ -1,0 +1,6 @@
+case,repository,component_entries,relationship_entries,facts,facts_with_source_paths
+CASE03,Turnex,5,4,5,2
+CASE06,Checkbox,6,5,6,3
+CASE14,Aiven,6,5,6,3
+CASE16,NOMAD,7,4,7,4
+CASE17,Sambee,6,6,6,3

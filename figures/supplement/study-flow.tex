@@ -1,0 +1,36 @@
+\begin{tikzpicture}[emse figure]
+  \coordinate (qualify) at (26,-25);
+  \coordinate (calibrate) at (90,-25);
+  \coordinate (collect) at (90,-88);
+  \coordinate (analyse) at (26,-88);
+  \draw[draw=emseRim,fill=emseSilver,line width=.6pt] (qualify) circle[radius=24mm];
+  \draw[draw=emseRim,fill=emseLavender,line width=.6pt] (calibrate) circle[radius=24mm];
+  \draw[draw=emseRim,fill=emseLavender,line width=.6pt] (collect) circle[radius=24mm];
+  \draw[draw=emseTeal,fill=emseTealLight,line width=.6pt] (analyse) circle[radius=24mm];
+
+  \coordinate (source-icon) at (26,-10.5);
+  \coordinate (cal-icon) at (90,-10.5);
+  \coordinate (run-icon) at (90,-73.5);
+  \coordinate (analysis-icon) at (26,-73.5);
+  \emseicon{filter}{source-icon}
+  \emseicon{checklist}{cal-icon}
+  \emseicon{document}{run-icon}
+  \emseicon{lens}{analysis-icon}
+
+  \node[emse label] at (26,-20) {\textbf{1. Qualify inputs}};
+  \node[emse small] at (26,-31.6)
+    {Bind versioned sources\\Check table and image\\inputs and capacity};
+  \node[emse label] at (90,-20) {\textbf{2. Calibrate}};
+  \node[emse small] at (90,-31.6)
+    {Two calibration cases\\24 complete responses\\Separate from main data};
+  \node[emse label] at (90,-83) {\textbf{3. Collect}};
+  \node[emse small] at (90,-94)
+    {Eight repository cases\\96 scheduled positions\\Record each final state};
+  \node[emse label] at (26,-83) {\textbf{4. Compare}};
+  \node[emse small] at (26,-94)
+    {Match by repository case\\and repetition\\Check citations and answers};
+
+  \draw[emse flow] (50.2,-25)--(65.8,-25);
+  \draw[emse flow] (90,-49.2)--(90,-63.8);
+  \draw[emse flow] (65.8,-88)--(50.2,-88);
+\end{tikzpicture}

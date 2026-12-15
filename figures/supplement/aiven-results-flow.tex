@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=1mm,y=1mm,
+  block/.style={anchor=north west,inner xsep=1.6mm,inner ysep=1.4mm,
+    text width=51mm,minimum height=13mm,align=left,font=\sffamily\footnotesize,
+    draw=black!50,fill=black!5,line width=.55pt},
+  head/.style={anchor=west,inner sep=0pt,font=\sffamily\small\bfseries},
+  flow/.style={-{Latex[length=1.6mm]},line width=.55pt,draw=black!75}]
+  \node[head] at (0,0) {{Manifest applied}};
+  \node[head] at (74,0) {{Assertion on returned service}};
+  \node[block] (m1) at (0,-4)
+    {{\textbf{First pass (49--69)}\\ Includes the technical email address.}};
+  \node[block] (s1) at (74,-4)
+    {{\textbf{Expected first service email}\\ The configured email}};
+  \node[block] (m2) at (0,-20)
+    {{\textbf{Second pass (71--85)}\\ Omits the technical email field.}};
+  \node[block] (s2) at (74,-20)
+    {{\textbf{Expected list: empty}\\ The returned service has\\no email entries}};
+  \draw[flow] (m1.east) -- node[above,font=\sffamily\tiny,inner sep=.5mm]{\texttt{ServiceGet}} (s1.west);
+  \draw[flow] (m2.east) -- node[above,font=\sffamily\tiny,inner sep=.5mm]{\texttt{ServiceGet}} (s2.west);
+\end{tikzpicture}

@@ -1,0 +1,60 @@
+\begingroup
+\colorlet{emseInk}{black!85}
+\colorlet{emseViolet}{black!62}
+\colorlet{emseLavender}{black!8}
+\begin{tikzpicture}[
+  emse figure,
+  heading/.style={emse left,font=\sffamily\bfseries\small},
+  label text/.style={emse left,font=\sffamily\fontsize{8.1}{9.1}\selectfont},
+  file path/.style={emse left,font=\ttfamily\fontsize{7.7}{8.7}\selectfont},
+  panel/.style={align=center,inner sep=.75mm,outer sep=0pt,rounded corners=.8mm,
+    draw=black!50,fill=black!5,line width=.55pt,
+    font=\sffamily\fontsize{8.6}{9.8}\selectfont},
+  condition/.style={panel,text width=27mm,minimum height=15mm,fill=white},
+  task/.style={panel,text width=35.5mm,minimum height=14mm},
+  note/.style={emse label,font=\sffamily\fontsize{8}{9.2}\selectfont},
+  route/.style={draw=black!65,line width=.6pt},
+  flow/.style={-{Latex[length=1.55mm,width=1.12mm]},route}
+]
+\node[heading] at (1,0) {1. Build a prompt from the package};
+\node[task] (package) at (20,-13.4)
+  {\textbf{Evidence package}\\Files and source ranges\\Case brief};
+\node[task] (script) at (20,-32)
+  {\textbf{Python script}\\Read the input list\\Write path, then contents};
+\draw[flow] (package.south) -- (script.north);
+
+\draw[rounded corners=.85mm,draw=black!50,fill=black!9,line width=.55pt]
+  (44,-5) rectangle (126,-45.3);
+\node[heading] at (46.5,-8) {C0 prompt};
+\draw[rounded corners=.6mm,draw=black!42,fill=white,line width=.48pt]
+  (46,-11) rectangle (124,-19.7);
+\node[label text] at (48,-13.5) {\textbf{System message}};
+\node[label text] at (48,-16.9) {Answer in English, use the supplied files and cite locations.};
+
+\draw[rounded corners=.6mm,draw=black!42,fill=white,line width=.48pt]
+  (46,-21) rectangle (124,-43.6);
+\node[label text] at (48,-24) {\textbf{User message} \enspace File path, then contents};
+\draw[draw=black!20,line width=.4pt] (48,-26.4) -- (122,-26.4);
+\node[file path] at (48,-29.2) {DatabaseTests.kt};
+\node[file path] at (78,-29.2) {Require a current user};
+\node[file path] at (48,-33.2) {Database.kt};
+\node[file path] at (78,-33.2) {Check for a missing user};
+\node[label text] at (48,-37.2) {Other files};
+\node[label text] at (78,-37.2) {Five Kotlin files and the licence};
+\node[file path] at (48,-41.2) {AUTHOR\_BRIEF.md};
+\node[label text] at (78,-41.2) {Test question, scope, instructions};
+\draw[flow] (script.east) -- (44,-32);
+
+\node[heading] at (1,-50.6) {2. Obtain a baseline answer};
+\node[task] (request) at (20,-65.9)
+  {\textbf{JSON request}\\C0 prompt, model\\and settings};
+\node[task,fill=black!9] (server) at (63.5,-65.9)
+  {\textbf{\texttt{llama-server}}\\Check input size and run\\Qwen3.5-4B Q6\_K};
+\node[task] (record) at (107,-65.9)
+  {\textbf{C0 run record}\\Save request and\\baseline answer};
+\draw[route] (101,-45.3) -- (101,-55.7) -- (20,-55.7);
+\draw[flow] (20,-55.7) -- (request.north);
+\draw[flow] (request.east) -- (server.west);
+\draw[flow] (server.east) -- (record.west);
+\end{tikzpicture}
+\endgroup

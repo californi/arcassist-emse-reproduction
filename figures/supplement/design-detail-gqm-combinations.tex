@@ -1,0 +1,39 @@
+\tikzset{
+  gqm measure/.style={draw=black!60,minimum height=6.4mm,minimum width=8.4mm,inner sep=.6mm,
+    font=\sffamily\scriptsize,align=center,outer sep=0pt},
+  gqm path/.style={-{Latex[length=1.2mm,width=.95mm]},draw=black!70,line width=.58pt},
+  gqm row/.style={font=\sffamily\footnotesize\bfseries,fill=black!8,inner xsep=1.5mm,inner ysep=.6mm,outer sep=0pt}
+}
+
+\newcommand{\GQMSourceGraph}{%
+  \begin{tikzpicture}[emse figure,baseline=(current bounding box.center)]
+    \node[gqm row] (rq1) at (7,8.5) {{RQ-A1}};
+    \node[gqm measure] (m1) at (0,-3) {{M1}};
+    \node[gqm measure] (m2) at (14,-3) {{M2}};
+    \draw[gqm path] (rq1.south) -- (m1.north);
+    \draw[gqm path] (rq1.south) -- (m2.north);
+  \end{tikzpicture}%
+}
+
+\newcommand{\GQMInputsGraph}{%
+  \begin{tikzpicture}[emse figure,baseline=(current bounding box.center)]
+    \node[gqm row] (rq2) at (7,8.5) {{RQ-A2}};
+    \node[gqm measure] (m3) at (0,-3) {{M3}};
+    \node[gqm measure] (m4) at (14,-3) {{M4}};
+    \draw[gqm path] (rq2.south) -- (m3.north);
+    \draw[gqm path] (rq2.south) -- (m4.north);
+  \end{tikzpicture}%
+}
+
+\newcommand{\GQMAnswersGraph}{%
+  \begin{tikzpicture}[emse figure,baseline=(current bounding box.center)]
+    \node[gqm row] (rq3) at (13,8.5) {{RQ-A3}};
+    \node[gqm measure] (m5) at (0,-3) {{M5}};
+    \node[gqm measure] (m6) at (13,-3) {{M6}};
+    \node[gqm measure] (m7) at (26,-3) {{M7}};
+    \draw[gqm path] (rq3.south) -- (m5.north);
+    \draw[gqm path] (rq3.south) -- (m6.north);
+    \draw[gqm path] (rq3.south) -- (m7.north);
+  \end{tikzpicture}%
+}
+\par\smallskip\centering\GQMSourceGraph\qquad\GQMInputsGraph\qquad\GQMAnswersGraph\par

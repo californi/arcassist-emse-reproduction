@@ -1,0 +1,29 @@
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[emse figure]
+  \coordinate (implementation) at (28,-25);
+  \coordinate (test) at (90,-25);
+  \draw[draw=emseRim,fill=emseLavender,line width=.62pt] (implementation) circle[radius=23.5mm];
+  \draw[draw=emseTeal,fill=emseTealLight,line width=.62pt] (test) circle[radius=23.5mm];
+  \coordinate (code-icon) at (28,-11.5);
+  \coordinate (test-icon) at (90,-11.5);
+  \emseicon{document}{code-icon}
+  \emseicon{checklist}{test-icon}
+  \node[emse label] at (28,-21.5) {\textbf{Implementation}};
+  \node[emse small] at (28,-34)
+    {\texttt{init()} stores the result.\\If the user is null,\\\texttt{create()} requests\\anonymous authentication.};
+  \node[emse label] at (90,-21.5) {\textbf{Written test}};
+  \node[emse small] at (90,-32)
+    {\texttt{signOut()} before init\\Checks that a user is\\present and anonymous};
+  \draw[emse flow] (51.7,-25)--(66.3,-25);
+  \node[emse small] at (28,-54) {\texttt{Database.kt}\\1050--1055 and 131--139};
+  \node[emse small] at (90,-54) {\texttt{DatabaseTests.kt}\\18--29};
+  \draw[emse dotted flow] (90,-59.3)--(90,-64.7);
+  \fill[emseSilver] (2,-67) rectangle (116,-88);
+  \coordinate (run) at (12,-77.5);
+  \emseicon{log}{run}
+  \node[emse left,text width=91mm] at (21,-77.5)
+    {\textbf{Evidence of execution}\\A record that the request was reached and of how the test ended.};
+\end{tikzpicture}
+\captionof{figure}{DAEMON illustrates what can be checked in the implementation and written test. The solid arrow links the two source records. The dashed arrow leads to the additional observations needed to establish whether execution reached the authentication request and satisfied the assertions.}
+\label{fig:daemon-claim-evidence}
+\end{minipage}\par\medskip

@@ -1,0 +1,21 @@
+\raggedright\small
+{\sffamily\bfseries{4. Ask about the retry in Chat}\par}\smallskip
+\fcolorbox{black!35}{black!5}{\parbox{.70\linewidth}{\centering\footnotesize ArcAssist screen view\\Access follows the article's availability statement.}}\par\smallskip
+\begin{tikzpicture}[
+  emse figure,
+  stage/.style={align=center,draw=black!48,fill=black!5,text width=37mm,
+    minimum height=12mm,inner xsep=1mm,inner ysep=.8mm,outer sep=0pt,
+    rounded corners=.9mm,font=\sffamily\footnotesize},
+  flow arc/.style={draw=black!65,-{Latex[length=1.45mm,width=1.15mm]},line width=.55pt}
+]
+\node[stage] (sources) at (19.5,0)
+  {{\textbf{Select project evidence}}\\{Code, tests and active decisions}};
+\node[stage] (compose) at (63,0)
+  {{\textbf{Prepare the request}}\\{Question and review instructions}};
+\node[stage] (generate) at (106.5,0)
+  {{\textbf{Generate the answer}}\\{Selected local model}};
+\draw[flow arc] (sources.east) -- (compose.west);
+\draw[flow arc] (compose.east) -- (generate.west);
+\end{tikzpicture}\par\smallskip
+{\sffamily\bfseries{5. Open the test and check the assertions in Files}\par}\smallskip
+\fcolorbox{black!35}{black!5}{\parbox{.70\linewidth}{\centering\footnotesize ArcAssist screen view\\Access follows the article's availability statement.}}\par

@@ -1,0 +1,37 @@
+\begin{tikzpicture}[
+  emse figure,
+  gqm sample/.style={draw=black!52,fill=black!7,rounded corners=1mm,
+    text width=38mm,minimum height=46mm,align=left,inner sep=2.2mm,
+    anchor=west,font=\sffamily\footnotesize,text=black},
+  gqm review check/.style={draw=black!48,fill=white,rounded corners=.85mm,
+    text width=64mm,minimum height=13mm,align=left,inner sep=1.45mm,
+    anchor=west,font=\sffamily\footnotesize,text=black}
+]
+\begin{scope}[shift={(4,42)},scale=.68]
+  \emseicon{package}{0,0}
+\end{scope}
+\node[emse left,font=\sffamily\footnotesize] at (11,42)
+  {\textbf{Turnex evidence package}\quad BASE \texttt{a0bf99ff}};
+\node[emse left,font=\sffamily\footnotesize] at (11,35)
+  {\texttt{DatabaseSeeder.php} 21--23, 34--39\quad \texttt{DatabaseSeedersTest.php} 70--86};
+\node[gqm sample] (rq3) at (0,0) {
+  \textbf{RQ-A3}\\[.5mm]\textbf{Same test, two answers}\\[1mm]
+  C0 used the common brief and sources. C1-T also received a table.\\[2mm]
+  In production, the test expects two records to be absent after setup.
+};
+\node[gqm review check] (expect) at (55,20) {
+  \textbf{M5. Check the written expectations}\\
+  Both answers matched one of two expectation items.
+};
+\node[gqm review check] (code) at (55,0) {
+  \textbf{M6. Check the code behind them}\\
+  C0 matched one of two code items. C1-T matched both, including the order of calls.
+};
+\node[gqm review check] (whole) at (55,-20) {
+  \textbf{M7. Check the reason given}\\
+  C1-T treated skipping two calls as a guarantee of absence. Fidelity fell from 1 to 0.
+};
+\draw[emse flow,draw=black!70] (rq3.east) -- (expect.west);
+\draw[emse flow,draw=black!70] (rq3.east) -- (code.west);
+\draw[emse flow,draw=black!70] (rq3.east) -- (whole.west);
+\end{tikzpicture}

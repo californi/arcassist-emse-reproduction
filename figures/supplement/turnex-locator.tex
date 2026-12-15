@@ -1,0 +1,21 @@
+\begin{tikzpicture}[emse figure]
+  \node[emse left] at (3,0) {\textbf{Turnex}\enspace\texttt{DatabaseSeeder.php}};
+  \node[emse small] at (17.6,-13.3) {\textbf{P01}\\Category call};
+  \node[emse small] at (84.3,-13.3) {\textbf{P02}\\Guarded calls};
+  \filldraw[draw=emseViolet,fill=emseLavender,line width=.58pt] (13,-23.3) rectangle (22.2,-19);
+  \filldraw[draw=emseViolet,fill=emseLavender,line width=.58pt] (72.8,-23.3) rectangle (95.8,-19);
+  \draw[emse flow] (8,-35)--(106,-35) node[right,emse small] {Line};
+  \foreach \x/\line in {13/21,22.2/23,36/26,54.4/30,72.8/34,95.8/39}
+    \draw[emse divider] (\x,-34)--(\x,-36)
+      node[anchor=north,emse small,yshift=-1.7mm] {\line};
+  \foreach \x in {13,22.2,72.8,95.8}
+    \draw[emse divider] (\x,-23.3)--(\x,-32.8);
+  \foreach \x in {36,54.4}
+    \draw[draw=emseViolet,dashed,line width=.6pt] (\x,-43)--(\x,-49.5);
+  \draw[draw=emseViolet,dashed,line width=1pt] (36,-49.5)--(54.4,-49.5);
+  \node[emse small] at (45.2,-54.5) {Range cited in C2};
+  \draw[emse divider] (2,-62)--(116,-62);
+  \coordinate (finding) at (9,-70.5);
+  \emseicon{lens}{finding}
+  \node[emse left] at (17,-70.5) {\textbf{Citation check}\enspace Neither selected range was cited};
+\end{tikzpicture}

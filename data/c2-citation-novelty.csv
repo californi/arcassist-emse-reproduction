@@ -1,0 +1,11 @@
+case,repository,rule,selected_ranges,c2_located,other_conditions_union,c2_only,shared_with_other_conditions
+CASE03,Turnex,containment,4,0,4,0,0
+CASE03,Turnex,overlap,4,0,4,0,0
+CASE06,Checkbox,containment,4,0,4,0,0
+CASE06,Checkbox,overlap,4,0,4,0,0
+CASE14,Aiven,containment,4,1,0,1,0
+CASE14,Aiven,overlap,4,1,2,0,1
+CASE16,NOMAD,containment,6,3,3,1,2
+CASE16,NOMAD,overlap,6,3,6,0,3
+CASE17,Sambee,containment,5,1,2,0,1
+CASE17,Sambee,overlap,5,3,5,0,3

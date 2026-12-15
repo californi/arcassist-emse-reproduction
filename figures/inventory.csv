@@ -1,0 +1,41 @@
+document,main_figure,figure_source,figure_pdf,distribution_note
+main,1,figures/main/evidence-package.tex,figures/main/evidence-package.pdf,Original author diagram or plot
+main,2,figures/main/daemon-table-image.tex,figures/main/daemon-table-image.pdf,Study image replaced by an access label; proposition paraphrased
+main,3,figures/main/gqm-map.tex,figures/main/gqm-map.pdf,Original author diagram or plot
+main,4,figures/main/study-execution-route.tex,figures/main/study-execution-route.pdf,Standalone evidence package label
+main,5,figures/main/calibration-to-main-study.tex,figures/main/calibration-to-main-study.pdf,Original author diagram or plot
+main,6,figures/main/investigator-assessment-route.tex,figures/main/investigator-assessment-route.pdf,Original author diagram or plot
+main,7,figures/main/investigator-judgment-record.tex,figures/main/investigator-judgment-record.pdf,Decision rule replaces the individual item judgment
+main,8,figures/main/railbench-paired-citations.tex,figures/main/railbench-paired-citations.pdf,Original author diagram or plot
+main,9,figures/main/denominators.tex,figures/main/denominators.pdf,Original author diagram or plot
+main,10,figures/main/repository-contrast-profile.tex,figures/main/repository-contrast-profile.pdf,Original author diagram or plot
+main,11,figures/main/aiven-assessment-flow.tex,figures/main/aiven-assessment-flow.pdf,Case-level summary with separate assessment reference
+main,12,figures/main/sensitivity-results.tex,figures/main/sensitivity-results.pdf,Original author diagram or plot
+main,13,figures/main/discussion-results-map.tex,figures/main/discussion-results-map.pdf,Original author diagram or plot
+supplement,,figures/supplement/aiven-arcassist-preparation.tex,figures/supplement/aiven-arcassist-preparation.pdf,Original author diagram or plot
+supplement,,figures/supplement/aiven-case-evidence.tex,figures/supplement/aiven-case-evidence.pdf,Study image replaced by an access label. Source listing represented by a provenance note
+supplement,,figures/supplement/aiven-results-flow.tex,figures/supplement/aiven-results-flow.pdf,Test actions paraphrased
+supplement,,figures/supplement/arcassist-artefact-flow.tex,figures/supplement/arcassist-artefact-flow.pdf,Original author diagram or plot
+supplement,,figures/supplement/arcassist-import-inspect.tex,figures/supplement/arcassist-import-inspect.pdf,Study image replaced by an access label
+supplement,,figures/supplement/arcassist-question-review.tex,figures/supplement/arcassist-question-review.pdf,Study image replaced by an access label
+supplement,,figures/supplement/arcassist-review-workflow.tex,figures/supplement/arcassist-review-workflow.pdf,Study image replaced by an access label
+supplement,,figures/supplement/architecture-boundaries.tex,figures/supplement/architecture-boundaries.pdf,Original author diagram or plot
+supplement,,figures/supplement/case-selection.tex,figures/supplement/case-selection.pdf,Original author diagram or plot
+supplement,,figures/supplement/contrast-directions.tex,figures/supplement/contrast-directions.pdf,Original author diagram or plot
+supplement,,figures/supplement/daemon-claim-evidence.tex,figures/supplement/daemon-claim-evidence.pdf,Original author diagram or plot
+supplement,,figures/supplement/daemon-round-positions.tex,figures/supplement/daemon-round-positions.pdf,Original author diagram or plot
+supplement,,figures/supplement/daemon-table-image.tex,figures/supplement/daemon-table-image.pdf,Study image replaced by an access label; proposition paraphrased
+supplement,,figures/supplement/denominators.tex,figures/supplement/denominators.pdf,Original author diagram or plot
+supplement,,figures/supplement/design-detail-case-preparation-detail.tex,figures/supplement/design-detail-case-preparation-detail.pdf,Source code replaced by a description of each step
+supplement,,figures/supplement/design-detail-daemon-schedule-to-pairs.tex,figures/supplement/design-detail-daemon-schedule-to-pairs.pdf,Original author diagram or plot
+supplement,,figures/supplement/design-detail-gqm-combinations.tex,figures/supplement/design-detail-gqm-combinations.pdf,Original author diagram or plot
+supplement,,figures/supplement/design-detail-study-material-flow.tex,figures/supplement/design-detail-study-material-flow.pdf,Code paraphrased for public display
+supplement,,figures/supplement/design-detail-study-run-and-check.tex,figures/supplement/design-detail-study-run-and-check.pdf,Original author diagram or plot
+supplement,,figures/supplement/gqm-answer-checks.tex,figures/supplement/gqm-answer-checks.pdf,Original author diagram or plot
+supplement,,figures/supplement/mechanism.tex,figures/supplement/mechanism.pdf,Study image replaced by an access label
+supplement,,figures/supplement/review-evidence-gaps.tex,figures/supplement/review-evidence-gaps.pdf,Original author diagram or plot
+supplement,,figures/supplement/study-execution-route.tex,figures/supplement/study-execution-route.pdf,Original author diagram or plot
+supplement,,figures/supplement/study-flow.tex,figures/supplement/study-flow.pdf,Original author diagram or plot
+supplement,,figures/supplement/turnex-line-map.tex,figures/supplement/turnex-line-map.pdf,Original author diagram or plot
+supplement,,figures/supplement/turnex-locator.tex,figures/supplement/turnex-locator.pdf,Original author diagram or plot
+supplement,,figures/supplement/turnex-stimulus-key.tex,figures/supplement/turnex-stimulus-key.pdf,Original author diagram or plot

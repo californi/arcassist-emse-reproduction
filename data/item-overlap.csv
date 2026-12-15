@@ -1,0 +1,10 @@
+first,second,item_group,both
+C0,C1-T,M5,4
+C0,C1-T,M6,1
+C0,C1-T,remaining,2
+C1-T,C1-V,M5,9
+C1-T,C1-V,M6,4
+C1-T,C1-V,remaining,6
+C0,C2,M5,1
+C0,C2,M6,1
+C0,C2,remaining,0

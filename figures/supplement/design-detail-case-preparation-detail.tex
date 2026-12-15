@@ -1,0 +1,91 @@
+\begingroup
+\colorlet{emseInk}{black!86}
+\colorlet{emseViolet}{black!62}
+\colorlet{emseLilac}{black!8}
+\begin{tikzpicture}[
+  emse figure,
+  task box/.style={draw=black!65,fill=black!5,rounded corners=1.2mm,
+    align=center,inner sep=.8mm,outer sep=0pt,text width=25.5mm,
+    minimum height=9mm,line width=.55pt,font=\sffamily\fontsize{8.5}{10}\selectfont},
+  decision/.style={draw=black!70,fill=white,line width=.65pt},
+  event/.style={draw=black!70,fill=white,line width=.65pt,circle,
+    minimum size=3.7mm,inner sep=0pt,outer sep=0pt},
+  finish/.style={event,line width=1.05pt},
+  sequence/.style={-{Latex[length=1.55mm,width=1.05mm]},draw=black!72,line width=.6pt},
+  edge label/.style={font=\sffamily\fontsize{8}{9}\selectfont,inner sep=.55mm,align=center},
+  panel heading/.style={anchor=west,font=\sffamily\bfseries\small,inner sep=0pt},
+  source box/.style={draw=black!65,fill=black!3,rounded corners=1mm,line width=.55pt},
+  source title/.style={anchor=west,font=\sffamily\bfseries\fontsize{8.2}{9}\selectfont,inner sep=0pt},
+  line number/.style={anchor=east,text=black!65,font=\ttfamily\fontsize{7.4}{8}\selectfont,inner sep=0pt},
+  source line/.style={anchor=west,font=\ttfamily\fontsize{7.4}{8}\selectfont,inner sep=0pt},
+  record text/.style={anchor=west,align=left,font=\sffamily\fontsize{8.2}{9.8}\selectfont,inner sep=0pt}
+]
+\node[panel heading] at (0,0) {A. Prepare the source evidence};
+\node[panel heading] at (70,0) {B. Follow the DAEMON test};
+\draw[draw=black!35,line width=.45pt] (66.5,2) -- (66.5,-75);
+
+\node[event] (start) at (14,-7) {};
+\node[task box] (download) at (14,-16)
+  {\textbf{Fetch at BASE}\\Use PR paths};
+\node[task box] (inspect) at (14,-28)
+  {\textbf{Read the files}\\Trace test calls};
+\node[task box] (record) at (14,-59)
+  {\textbf{Save the evidence package}\\Paths, lines, gaps};
+\node[finish] (ready) at (14,-71) {};
+
+\node[task box] (lookup) at (47,-44)
+  {\textbf{Find missing files}\\Stay at BASE};
+\node[task box,fill=white] (aside) at (47,-71)
+  {\textbf{Set candidate aside}\\Log the gap};
+\node[finish] (stopped) at (63,-71) {};
+
+\foreach \x/\y in {14/-44,47/-58}{
+  \begin{scope}[shift={(\x,\y)}]
+    \path[decision] (-3.8,0)--(0,3.8)--(3.8,0)--(0,-3.8)--cycle;
+    \draw[black!70,line width=.65pt] (-1,-1) -- (1,1) (-1,1) -- (1,-1);
+  \end{scope}
+}
+\node[edge label,anchor=west] at (17.5,-35.5) {Enough evidence for\\the test question?};
+\node[edge label,anchor=east] at (42.2,-62) {Found\\more?};
+\draw[sequence] (start.south) -- (download.north);
+\draw[sequence] (download.south) -- (inspect.north);
+\draw[sequence] (inspect.south) -- (14,-40.2);
+\draw[sequence] (14,-47.8) -- node[edge label,right] {yes} (record.north);
+\draw[sequence] (record.south) -- (ready.north);
+\draw[sequence] (17.8,-44) -- node[edge label,above] {no} (lookup.west);
+\draw[sequence] (lookup.south) -- (47,-54.2);
+\draw[sequence] (47,-61.8) -- node[edge label,right] {no} (aside.north);
+\draw[sequence] (50.8,-58) -- node[edge label,above] {yes} (63,-58) |- (inspect.east);
+\draw[sequence] (aside.east) -- (stopped.west);
+
+\path[source box] (70,-7) rectangle (126.5,-34.7);
+\node[source title] at (72,-10.8) {Written test \quad\texttt{DatabaseTests.kt}};
+\fill[black!12] (71,-17.4) rectangle (125.5,-21.2);
+\node[line number] at (77.5,-15) {23};
+\node[source line] at (79,-15) {Sign out};
+\node[line number] at (77.5,-19.3) {25};
+\node[source line] at (79,-19.3) {Initialise the database};
+\node[line number] at (77.5,-23.6) {27};
+\node[source line] at (79,-23.6) {Require a current user};
+\node[line number] at (77.5,-27.9) {28};
+\node[source line] at (79,-27.9) {Require an anonymous user};
+\node[source line] at (81.8,-31.6) {};
+
+\path[source box] (70,-39.5) rectangle (126.5,-64);
+\node[source title] at (72,-43.1) {Implementation \quad\texttt{Database.kt}};
+\fill[black!12] (71,-45.5) rectangle (125.5,-49.3);
+\node[line number] at (77.5,-47.4) {1054};
+\node[source line] at (79,-47.4) {Store the factory result};
+\node[line number] at (77.5,-51.9) {134};
+\node[source line] at (79,-51.9) {If the current user is absent};
+\node[line number] at (77.5,-56.1) {135};
+\node[source line] at (80.4,-56.1) {Await anonymous sign-in};
+\node[line number] at (77.5,-60.3) {136};
+\node[source line] at (79,-60.3) {End of the guard};
+\draw[sequence] (126.5,-19.3) -- (129.4,-19.3) |- (126.5,-47.4);
+\node[edge label,anchor=east] at (126.5,-37.1) {follow the call};
+
+\node[record text] at (70,-70.1)
+  {\textbf{Evidence record at BASE \texttt{f18aec3b}}\\Save both paths and their original line ranges.};
+\end{tikzpicture}
+\endgroup

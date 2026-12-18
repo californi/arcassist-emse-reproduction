@@ -47,7 +47,7 @@ The numerical reproduction files validate calculations from derived measurements
 
 ## Study review package
 
-The [offline review portal and five artifact folders](docs/coauthor-review/offline) contain the 29 distinct answers, original requests and evidence, evaluation references, individual judgments and condition attachments. Download the ZIP from the [study artifacts page](https://californi.github.io/arcassist-emse-reproduction/coauthor-review/) to review locally. This package is separate from the numerical release.
+The [review portal and five artifact folders](docs/coauthor-review) contain the 29 distinct answers, original requests and evidence, evaluation references, individual judgments and condition attachments. Use the [study artifacts page](https://californi.github.io/arcassist-emse-reproduction/coauthor-review/) to review directly in your browser or download the ZIP. This package is separate from the numerical release.
 
 
 ## Earlier release

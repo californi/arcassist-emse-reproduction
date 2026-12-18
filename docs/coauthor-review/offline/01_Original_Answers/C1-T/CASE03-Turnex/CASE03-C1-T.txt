@@ -1,0 +1,51 @@
+Based on the supplied files, here is the analysis of the relationship between the local flow of `DatabaseSeeder` and the written expectations found in `DatabaseSeedersTest.php`.
+
+### 1. Static Inspection vs. Execution
+The analysis relies entirely on **static inspection** of the provided source code. No execution of the software or inference of runtime behavior beyond what is explicitly written in the code or test assertions is performed.
+*   **Static Evidence:** The logic of `DatabaseSeeder::run()` is visible in `common/database/seeders/DatabaseSeeder.php`. The test expectations are visible in `common/tests/Feature/Seeders/DatabaseSeedersTest.php`.
+*   **Execution Gap:** The test file contains assertions (e.g., `expect(...)->toBeTrue()`) that describe *expected* outcomes, but the file does not contain the actual execution logs or database state resulting from running the seeder. Therefore, the "truth" of the assertions cannot be verified statically; they represent the *intent* of the test.
+
+### 2. Traceable Support for Claims
+
+#### A. The Non-Production Flow (Local Flow)
+**Claim:** In a non-production environment, `DatabaseSeeder` calls `CategorySeeder`, `BusinessSeeder`, and `CustomerSeeder`, resulting in the existence of specific test records.
+
+**Traceable Support:**
+*   **Guard Logic:** In `common/database/seeders/DatabaseSeeder.php` (lines 34–39), the code explicitly checks `if (! app()->isProduction())`.
+*   **Call Chain:** Inside this guard, the code calls `$this->call([BusinessSeeder::class, CustomerSeeder::class])`.
+*   **Base Call:** In `common/database/seeders/DatabaseSeeder.php` (lines 21–23), the code unconditionally calls `$this->call([CategorySeeder::class])`.
+*   **Test Expectations:** In `common/tests/Feature/Seeders/DatabaseSeedersTest.php` (lines 70–75), the test `test('database seeder calls test seeders in non-production environment'...)` asserts that after seeding, specific records exist:
+    *   `Business::where('email', 'contacto@panaderia.test')->exists()`
+    *   `Customer::where('email', 'carlos.perez@turnex.test')->exists()`
+
+**Conclusion:** The static code confirms the *mechanism* (the conditional calls) that would lead to the *outcome* described in the test. The test expectation aligns perfectly with the code structure, assuming the seeders (`BusinessSeeder`, `CustomerSeeder`) successfully create the records mentioned in the test selectors.
+
+#### B. The Production Flow (Guarded Behavior)
+**Claim:** In a production environment, `DatabaseSeeder` skips the test seeders, and running `db:seed` with `--force` should not create the test records.
+
+**Traceable Support:**
+*   **Guard Logic:** The same `if (! app()->isProduction())` block in `DatabaseSeeder.php` prevents the calls to `BusinessSeeder` and `CustomerSeeder` when the environment is production.
+*   **Test Expectations:** In `common/tests/Feature/Seeders/DatabaseSeedersTest.php` (lines 77–86), the test `test('database seeder skips test seeders in production environment'...)` manually sets the environment to production (`$this->app->instance('env', 'production')`).
+*   **Command Execution:** The test invokes `$this->artisan('db:seed', ['--class' => DatabaseSeeder::class, '--force' => true])`.
+*   **Negative Assertions:** The test expects `Business::where('email', 'contacto@panaderia.test')->exists()` to be `false`.
+
+**Conclusion:** The static code supports the hypothesis that the guard prevents the creation of these records. However, the test also relies on the behavior of the `artisan` command and the `--force` flag to ensure the database is not pre-populated by other means. The code itself only guarantees that `DatabaseSeeder` will *not* add records; it does not guarantee that *no* records exist (though the test assumes this via the `toBeFalse()` assertion).
+
+### 3. Unresolved or Limited Claims
+Several aspects remain unresolved due to the scope of the supplied files:
+
+*   **Seeder Implementation Details:** The files `DatabaseSeeder.php` and `DatabaseSeedersTest.php` do not contain the source code for `BusinessSeeder` or `CustomerSeeder`. We cannot verify *how* they create the records (e.g., specific SQL queries, transaction handling, or error conditions) other than assuming they succeed as per the test's positive expectation.
+*   **Database Isolation:** The test `test('database seeder skips test seeders in production environment'...)` asserts that records do *not* exist. This relies on the database being empty or isolated. The supplied files do not contain the migration scripts or isolation logic (e.g., `fresh` flag) that ensures the database state is clean before the test runs.
+*   **Exception Handling:** While `DatabaseSeeder` calls the seeders, there is no visible exception handling in `DatabaseSeeder.php` that would catch failures in `BusinessSeeder` or `CustomerSeeder`. If those seeders threw exceptions, the `DatabaseSeeder` would likely fail, potentially preventing the test from reaching the `expect` assertions. The test assumes the seeders run without error.
+*   **`--force` Flag Behavior:** The test uses `--force` in the artisan command. The supplied files do not define the `artisan` command logic or the behavior of the `--force` flag regarding database seeding. We only know the test *expects* the records to be absent, but not the mechanism by which `--force` interacts with the seeder logic.
+
+### 4. Scope of Hypothesis
+*   **Hypothesis:** The conditional guard `! app()->isProduction()` in `DatabaseSeeder.php` is the sole control flow mechanism determining whether test seeders execute.
+*   **Limitation:** This hypothesis holds true based on the static code provided. It does not account for external factors (e.g., manual database seeding, other seeder classes called by `DatabaseSeeder` that are not listed in the `call` array, or environment variable overrides not captured in the test setup).
+*   **Evidence Needed:** To fully resolve the "unresolved" claims, one would need:
+    1.  The source code for `BusinessSeeder` and `CustomerSeeder` to verify their success conditions.
+    2.  The `artisan` command definition or documentation for the `--force` flag.
+    3.  Database schema or migration files to understand the initial state of the database.
+
+### Summary
+The local flow described in `DatabaseSeeder.php` (conditional execution based on `isProduction()`) directly maps to the test expectations in `DatabaseSeedersTest.php`. The code provides the **sufficient condition** (the guard) for the test's **expected outcome** (existence or non-existence of records). However, the **necessity** of the outcome (i.e., that the records actually exist or don't exist) depends on the unprovided implementation of the seeders and the isolation of the test environment.

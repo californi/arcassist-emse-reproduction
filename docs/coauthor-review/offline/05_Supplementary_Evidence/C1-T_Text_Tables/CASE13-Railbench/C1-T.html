@@ -1,0 +1,169 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Case 13 — English propositions</title><style>body{font:17px/1.45 monospace;color:#111;background:white;margin:24px}h1{font-size:22px}table,tbody{display:block}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}tr[data-proposition-id]{display:block;border:1px solid #111;margin:24px 0;padding:16px;max-width:1300px}td{display:grid;grid-template-columns:230px 1fr;border-top:1px solid #ddd;padding:8px 0}td::before{content:attr(data-label);padding-right:16px}pre{font:inherit;tab-size:4;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}footer{max-width:1200px}</style></head><body><h1>Case 13 / C1-T and C1-V candidates; not adopted or frozen.</h1><p>IDs, order, columns, and borders only locate propositions; they add no relations.</p><table id="propositions"><thead><tr><th>id</th><th>proposition</th><th>direction</th><th>polarity</th><th>guard</th><th>qualifier</th><th>uncertainty</th><th>evidence_kind</th><th>path</th><th>repository_path</th><th>file_sha256</th><th>original_file_sha256_as_recorded</th><th>line_range</th><th>verbatim</th></tr></thead><tbody><tr data-proposition-id="P01"><td data-field="id" data-label="id"><pre>P01</pre></td><td data-field="proposition" data-label="proposition"><pre>findSnap skips a connector with connectedTo and updates the candidate only if d &lt; bestDist and diff &lt;= angleTolerance.</pre></td><td data-field="direction" data-label="direction"><pre>findSnap -&gt; candidates from p.connectors; returns best or null</pre></td><td data-field="polarity" data-label="polarity"><pre>conditionally positive; excludes connected connectors</pre></td><td data-field="guard" data-label="guard"><pre>radius=20; angleTolerance=10; if(c.connectedTo)return; d&lt;bestDist</pre></td><td data-field="qualifier" data-label="qualifier"><pre>This describes the written local search; a strict tie does not replace best.</pre></td><td data-field="uncertainty" data-label="uncertainty"><pre>Not executed; this does not prove visual snapping or road classification. Excerpt: the original file identity is declared in the JSON; the excerpt does not certify its BASE binding.</pre></td><td data-field="evidence_kind" data-label="evidence_kind"><pre>written code</pre></td><td data-field="path" data-label="path"><pre>common/src/core/snapping.ts.selected-lines.json</pre></td><td data-field="repository_path" data-label="repository_path"><pre>src/core/snapping.ts</pre></td><td data-field="file_sha256" data-label="file_sha256"><pre>00d1ab0bc250e1a4d2453015afc5fcb171e8ffd93242124be496189fd5199b52</pre></td><td data-field="original_file_sha256_as_recorded" data-label="original_file_sha256_as_recorded"><pre>ff07173b27f8bb8c117f32f5f377560c2171807abfbd411bf6ea3ed5d0f2d07d</pre></td><td data-field="line_range" data-label="line_range"><pre>13-33</pre></td><td data-field="verbatim" data-label="verbatim"><pre>13: export function findSnap(
+14:   moving: Connector,
+15:   pieces: TrackPiece[],
+16:   radius = 20,
+17:   angleTolerance = 10,
+18: ): SnapResult | null {
+19:   let best: SnapResult | null = null;
+20:   let bestDist = radius;
+21:   for (const p of pieces) {
+22:     p.connectors.forEach((c, i) =&gt; {
+23:       if (c.connectedTo) return;
+24:       const d = dist(moving, c);
+25:       const diff = Math.abs(normAngle(moving.angle - c.angle) - 180);
+26:       if (d &lt; bestDist &amp;&amp; diff &lt;= angleTolerance) {
+27:         bestDist = d;
+28:         best = { pieceId: p.id, connectorIndex: i, target: c };
+29:       }
+30:     });
+31:   }
+32:   return best;
+33: }</pre></td></tr><tr data-proposition-id="P02"><td data-field="id" data-label="id"><pre>P02</pre></td><td data-field="proposition" data-label="proposition"><pre>T28 sets up a piece a and states that findSnap(205,2,180) returns pieceId a.</pre></td><td data-field="direction" data-label="direction"><pre>test T28 -&gt; findSnap -&gt; pieceId expectation</pre></td><td data-field="polarity" data-label="polarity"><pre>positive: toBe(a)</pre></td><td data-field="guard" data-label="guard"><pre>One connector at (200,0), angle 0; call defaults</pre></td><td data-field="qualifier" data-label="qualifier"><pre>The expectation is limited to this arrangement.</pre></td><td data-field="uncertainty" data-label="uncertainty"><pre>A written assertion is not an executed result.</pre></td><td data-field="evidence_kind" data-label="evidence_kind"><pre>written test assertions</pre></td><td data-field="path" data-label="path"><pre>common/tests/snapping.test.ts</pre></td><td data-field="repository_path" data-label="repository_path"><pre>tests/snapping.test.ts</pre></td><td data-field="file_sha256" data-label="file_sha256"><pre>a37a3831cbd6452c80e5c3d27fb09dfc6b3381e011ef5574d717a3ed02860b5b</pre></td><td data-field="original_file_sha256_as_recorded" data-label="original_file_sha256_as_recorded"><pre>a37a3831cbd6452c80e5c3d27fb09dfc6b3381e011ef5574d717a3ed02860b5b</pre></td><td data-field="line_range" data-label="line_range"><pre>28-36</pre></td><td data-field="verbatim" data-label="verbatim"><pre>28:   it(&quot;rastet an gegenläufigem, freiem Connector ein&quot;, () =&gt; {
+29:     const piece: TrackPiece = {
+30:       id: &quot;a&quot;, catalogId: &quot;g200&quot;,
+31:       transform: { x: 0, y: 0, rotation: 0 },
+32:       connectors: [{ x: 200, y: 0, angle: 0 }],
+33:     };
+34:     const hit = findSnap({ x: 205, y: 2, angle: 180 }, [piece]);
+35:     expect(hit?.pieceId).toBe(&quot;a&quot;);
+36:   });</pre></td></tr><tr data-proposition-id="P03"><td data-field="id" data-label="id"><pre>P03</pre></td><td data-field="proposition" data-label="proposition"><pre>findBestSnapForPiece excludes ignored IDs, differing boolean isRoad types, and unavailable connectors; it filters radius and angle with tolerance 180 if d&lt;=28.</pre></td><td data-field="direction" data-label="direction"><pre>findBestSnapForPiece -&gt; catalogRegistry.findEntry -&gt; candidate filter</pre></td><td data-field="polarity" data-label="polarity"><pre>negative for excluded candidates; conditional for the rest</pre></td><td data-field="guard" data-label="guard"><pre>ignoreSet; Boolean(targetEntry?.isRoad)!==Boolean(entry.isRoad); ignoreTargetConnectors; connectedTo; d&gt;radius; diff&gt;effectiveAngleTolerance</pre></td><td data-field="qualifier" data-label="qualifier"><pre>The boolean test in the code does not certify actual catalog classification; false includes absence/falsy.</pre></td><td data-field="uncertainty" data-label="uncertainty"><pre>No execution or complete registry modules are supplied; the comment does not prove a universal rule. Excerpt: the original file identity is declared in the JSON; the excerpt does not certify its BASE binding.</pre></td><td data-field="evidence_kind" data-label="evidence_kind"><pre>written code</pre></td><td data-field="path" data-label="path"><pre>common/src/core/snapping.ts.selected-lines.json</pre></td><td data-field="repository_path" data-label="repository_path"><pre>src/core/snapping.ts</pre></td><td data-field="file_sha256" data-label="file_sha256"><pre>00d1ab0bc250e1a4d2453015afc5fcb171e8ffd93242124be496189fd5199b52</pre></td><td data-field="original_file_sha256_as_recorded" data-label="original_file_sha256_as_recorded"><pre>ff07173b27f8bb8c117f32f5f377560c2171807abfbd411bf6ea3ed5d0f2d07d</pre></td><td data-field="line_range" data-label="line_range"><pre>75-103</pre></td><td data-field="verbatim" data-label="verbatim"><pre>75:     for (const piece of pieces) {
+76:       if (ignoreSet.has(piece.id)) continue;
+77: 
+78:       // Straßen nur an Straßen, Gleise nur an Gleise snappen
+79:       const targetEntry = catalogRegistry.findEntry(piece.catalogId);
+80:       if (Boolean(targetEntry?.isRoad) !== Boolean(entry.isRoad)) continue;
+81: 
+82:       for (let ti = 0; ti &lt; piece.connectors.length; ti++) {
+83:         // Falls dieser Zielanschluss ignoriert werden soll (z. B. beim Wegziehen von der bestehenden Verbindung)
+84:         if (ignoreTargetConnectors &amp;&amp; ignoreTargetConnectors.some((ic) =&gt; ic.pieceId === piece.id &amp;&amp; ic.connectorIndex === ti)) {
+85:           continue;
+86:         }
+87: 
+88:         const target = piece.connectors[ti]!;
+89:         // Falls Connector schon mit einem anderen Teil belegt ist
+90:         if (target.connectedTo &amp;&amp; !ignoreSet.has(target.connectedTo.pieceId)) continue;
+91: 
+92:         const d = dist(movingWorldPos, target);
+93:         if (d &gt; radius) continue;
+94: 
+95:         // Winkel-Differenz zur Gegenrichtung (180°)
+96:         let diff = Math.abs(normAngle(movingWorldAngle - target.angle) - 180);
+97:         if (diff &gt; 180) diff = 360 - diff;
+98: 
+99:         // Snap-in-place Toleranz:
+100:         // Bei nahem Heranführen (&lt;= 28mm) rastet das Gleis direkt passgenau ein,
+101:         // auch wenn der Anstellwinkel noch grob abweicht.
+102:         const effectiveAngleTolerance = d &lt;= 28 ? 180 : angleTolerance;
+103:         if (diff &gt; effectiveAngleTolerance) continue;</pre></td></tr><tr data-proposition-id="P04"><td data-field="id" data-label="id"><pre>P04</pre></td><td data-field="proposition" data-label="proposition"><pre>A lower best score computes snappedRotation and snappedPos and records indices/transform/dist.</pre></td><td data-field="direction" data-label="direction"><pre>lower score -&gt; computed transformation -&gt; BestPieceSnap</pre></td><td data-field="polarity" data-label="polarity"><pre>positive under score&lt;bestScore</pre></td><td data-field="guard" data-label="guard"><pre>score=d+(diff/180)*20; normAngle/rotate are used in the excerpt</pre></td><td data-field="qualifier" data-label="qualifier"><pre>The written formula and returned data do not prove universal geometry.</pre></td><td data-field="uncertainty" data-label="uncertainty"><pre>The full contracts and behavior of the dependencies are not demonstrated here. Excerpt: the original file identity is declared in the JSON; the excerpt does not certify its BASE binding.</pre></td><td data-field="evidence_kind" data-label="evidence_kind"><pre>written code</pre></td><td data-field="path" data-label="path"><pre>common/src/core/snapping.ts.selected-lines.json</pre></td><td data-field="repository_path" data-label="repository_path"><pre>src/core/snapping.ts</pre></td><td data-field="file_sha256" data-label="file_sha256"><pre>00d1ab0bc250e1a4d2453015afc5fcb171e8ffd93242124be496189fd5199b52</pre></td><td data-field="original_file_sha256_as_recorded" data-label="original_file_sha256_as_recorded"><pre>ff07173b27f8bb8c117f32f5f377560c2171807abfbd411bf6ea3ed5d0f2d07d</pre></td><td data-field="line_range" data-label="line_range"><pre>105-128</pre></td><td data-field="verbatim" data-label="verbatim"><pre>105:         // Bewertungsgewichtung: Nähere Anschlüsse und besser ausgerichtete Anschlüsse bevorzugen
+106:         const score = d + (diff / 180) * 20;
+107: 
+108:         if (score &lt; bestScore) {
+109:           // Exakte Ausrichtung berechnen:
+110:           // target.angle + 180° = snappedRotation + local.angle
+111:           const snappedRotation = normAngle(target.angle + 180 - local.angle);
+112:           const rotatedOffset = rotate(local, snappedRotation);
+113:           const snappedPos = {
+114:             x: target.x - rotatedOffset.x,
+115:             y: target.y - rotatedOffset.y,
+116:           };
+117: 
+118:           bestScore = score;
+119:           best = {
+120:             movingConnectorIndex: mi,
+121:             targetPieceId: piece.id,
+122:             targetConnectorIndex: ti,
+123:             snappedTransform: {
+124:               x: snappedPos.x,
+125:               y: snappedPos.y,
+126:               rotation: snappedRotation,
+127:             },
+128:             dist: d,</pre></td></tr><tr data-proposition-id="P05"><td data-field="id" data-label="id"><pre>P05</pre></td><td data-field="proposition" data-label="proposition"><pre>T524 contains a non-null return and an approximate transformation (188.3,0,0) for candidate(195,8,35), radius 45/tolerance 60.</pre></td><td data-field="direction" data-label="direction"><pre>test T524 -&gt; findBestSnapForPiece -&gt; x/y/rotation</pre></td><td data-field="polarity" data-label="polarity"><pre>positive: notNull and toBeCloseTo with precision 2</pre></td><td data-field="guard" data-label="guard"><pre>fixedPiece and the candidate are specified in the anchor</pre></td><td data-field="qualifier" data-label="qualifier"><pre>Local expectation for g188; this does not extend to all catalogs.</pre></td><td data-field="uncertainty" data-label="uncertainty"><pre>No executed result is available.</pre></td><td data-field="evidence_kind" data-label="evidence_kind"><pre>written test assertions</pre></td><td data-field="path" data-label="path"><pre>common/tests/snapping.test.ts</pre></td><td data-field="repository_path" data-label="repository_path"><pre>tests/snapping.test.ts</pre></td><td data-field="file_sha256" data-label="file_sha256"><pre>a37a3831cbd6452c80e5c3d27fb09dfc6b3381e011ef5574d717a3ed02860b5b</pre></td><td data-field="original_file_sha256_as_recorded" data-label="original_file_sha256_as_recorded"><pre>a37a3831cbd6452c80e5c3d27fb09dfc6b3381e011ef5574d717a3ed02860b5b</pre></td><td data-field="line_range" data-label="line_range"><pre>524-545</pre></td><td data-field="verbatim" data-label="verbatim"><pre>524:   it(&quot;findBestSnapForPiece rastet mit Position UND Rotation nahtlos ein (&#x27;snap in place&#x27;)&quot;, () =&gt; {
+525:     const fixedPiece: TrackPiece = {
+526:       id: &quot;fixed&quot;,
+527:       catalogId: &quot;24188&quot;,
+528:       transform: { x: 0, y: 0, rotation: 0 },
+529:       connectors: [
+530:         { x: 0, y: 0, angle: 180 },
+531:         { x: 188.3, y: 0, angle: 0 },
+532:       ],
+533:     };
+534: 
+535:     // Kandidat wird herangeführt, liegt bei (195, 8) und ist 35° verdreht
+536:     const candidateT = { x: 195, y: 8, rotation: 35 };
+537:     const snap = findBestSnapForPiece(g188, candidateT, [fixedPiece], undefined, 45, 60);
+538: 
+539:     expect(snap).not.toBeNull();
+540:     // Position dockt exakt an (188.3, 0) an
+541:     expect(snap!.snappedTransform.x).toBeCloseTo(188.3, 2);
+542:     expect(snap!.snappedTransform.y).toBeCloseTo(0, 2);
+543:     // Drehwinkel dockt exakt an 0° an
+544:     expect(snap!.snappedTransform.rotation).toBeCloseTo(0, 2);
+545:   });</pre></td></tr><tr data-proposition-id="P06"><td data-field="id" data-label="id"><pre>P06</pre></td><td data-field="proposition" data-label="proposition"><pre>T547 passes a Set of dragged IDs and contains targetPieceId p-fixed.</pre></td><td data-field="direction" data-label="direction"><pre>test T547 -&gt; ignorePieceIds(Set) -&gt; targetPieceId</pre></td><td data-field="polarity" data-label="polarity"><pre>positive for p-fixed; intended exclusion of dragged pieces</pre></td><td data-field="guard" data-label="guard"><pre>draggedSet contains p-dragged-1 and p-dragged-2; fixedPiece and movingPiece1 are present</pre></td><td data-field="qualifier" data-label="qualifier"><pre>Scope: the Set form and the objects in this fixture.</pre></td><td data-field="uncertainty" data-label="uncertainty"><pre>No movement measurement or execution.</pre></td><td data-field="evidence_kind" data-label="evidence_kind"><pre>written test assertions</pre></td><td data-field="path" data-label="path"><pre>common/tests/snapping.test.ts</pre></td><td data-field="repository_path" data-label="repository_path"><pre>tests/snapping.test.ts</pre></td><td data-field="file_sha256" data-label="file_sha256"><pre>a37a3831cbd6452c80e5c3d27fb09dfc6b3381e011ef5574d717a3ed02860b5b</pre></td><td data-field="original_file_sha256_as_recorded" data-label="original_file_sha256_as_recorded"><pre>a37a3831cbd6452c80e5c3d27fb09dfc6b3381e011ef5574d717a3ed02860b5b</pre></td><td data-field="line_range" data-label="line_range"><pre>547-577</pre></td><td data-field="verbatim" data-label="verbatim"><pre>547:   it(&quot;findBestSnapForPiece unterstützt ignorePieceIds als Set bei Gruppenbewegungen&quot;, () =&gt; {
+548:     const fixedPiece: TrackPiece = {
+549:       id: &quot;p-fixed&quot;,
+550:       catalogId: &quot;24188&quot;,
+551:       transform: { x: 0, y: 0, rotation: 0 },
+552:       connectors: [
+553:         { x: 0, y: 0, angle: 180 },
+554:         { x: 188.3, y: 0, angle: 0 },
+555:       ],
+556:     };
+557:     const movingPiece1: TrackPiece = {
+558:       id: &quot;p-dragged-1&quot;,
+559:       catalogId: &quot;24188&quot;,
+560:       transform: { x: 188.3, y: 0, rotation: 0 },
+561:       connectors: [
+562:         { x: 188.3, y: 0, angle: 180 },
+563:         { x: 376.6, y: 0, angle: 0 },
+564:       ],
+565:     };
+566: 
+567:     const draggedSet = new Set([&quot;p-dragged-1&quot;, &quot;p-dragged-2&quot;]);
+568:     const snap = findBestSnapForPiece(
+569:       g188,
+570:       { x: 190, y: 3, rotation: 0 },
+571:       [fixedPiece, movingPiece1],
+572:       draggedSet,
+573:     );
+574: 
+575:     // Rastet an fixedPiece an, ignoriert movingPiece1
+576:     expect(snap?.targetPieceId).toBe(&quot;p-fixed&quot;);
+577:   });</pre></td></tr><tr data-proposition-id="P07"><td data-field="id" data-label="id"><pre>P07</pre></td><td data-field="proposition" data-label="proposition"><pre>T692 contains null with ignoreTargetConnectors(p-fixed,1) and non-null without that list for the same candT.</pre></td><td data-field="direction" data-label="direction"><pre>test T692 -&gt; two calls -&gt; opposite expectations</pre></td><td data-field="polarity" data-label="polarity"><pre>negative with ignore; positive without ignore</pre></td><td data-field="guard" data-label="guard"><pre>candT=(188.3+5,3,0);radius45;angle60;single-target list</pre></td><td data-field="qualifier" data-label="qualifier"><pre>Written contrast between calls; the fluid-movement comment is not a measurement.</pre></td><td data-field="uncertainty" data-label="uncertainty"><pre>No UI execution or observed result.</pre></td><td data-field="evidence_kind" data-label="evidence_kind"><pre>written test assertions</pre></td><td data-field="path" data-label="path"><pre>common/tests/snapping.test.ts</pre></td><td data-field="repository_path" data-label="repository_path"><pre>tests/snapping.test.ts</pre></td><td data-field="file_sha256" data-label="file_sha256"><pre>a37a3831cbd6452c80e5c3d27fb09dfc6b3381e011ef5574d717a3ed02860b5b</pre></td><td data-field="original_file_sha256_as_recorded" data-label="original_file_sha256_as_recorded"><pre>a37a3831cbd6452c80e5c3d27fb09dfc6b3381e011ef5574d717a3ed02860b5b</pre></td><td data-field="line_range" data-label="line_range"><pre>692-720</pre></td><td data-field="verbatim" data-label="verbatim"><pre>692:   it(&quot;unterstützt ignoreTargetConnectors für flüssiges Wegziehen ohne Magnet-Blockade&quot;, () =&gt; {
+693:     const fixedPiece: TrackPiece = {
+694:       id: &quot;p-fixed&quot;,
+695:       catalogId: &quot;24188&quot;,
+696:       transform: { x: 0, y: 0, rotation: 0 },
+697:       connectors: [
+698:         { x: 0, y: 0, angle: 180 },
+699:         { x: 188.3, y: 0, angle: 0 },
+700:       ],
+701:     };
+702: 
+703:     // Kandidat zieht gerade leicht weg (5mm Verschiebung)
+704:     const candT = { x: 188.3 + 5, y: 3, rotation: 0 };
+705: 
+706:     // Mit ignoreTargetConnectors: snap ignoriert den Ausgangs-Connector und blockiert die Bewegung nicht
+707:     const snapIgnored = findBestSnapForPiece(
+708:       g188,
+709:       candT,
+710:       [fixedPiece],
+711:       undefined,
+712:       45,
+713:       60,
+714:       [{ pieceId: &quot;p-fixed&quot;, connectorIndex: 1 }],
+715:     );
+716:     expect(snapIgnored).toBeNull();
+717: 
+718:     // Ohne ignoreTargetConnectors: snap würde sofort wieder einrasten
+719:     const snapNormal = findBestSnapForPiece(g188, candT, [fixedPiece], undefined, 45, 60);
+720:     expect(snapNormal).not.toBeNull();</pre></td></tr><tr data-proposition-id="P08"><td data-field="id" data-label="id"><pre>P08</pre></td><td data-field="proposition" data-label="proposition"><pre>The main consumer calls findBestSnapForPiece under snappingEnabled and existing pieces; if snap, it replaces targetTransform and computes connectors.</pre></td><td data-field="direction" data-label="direction"><pre>main -&gt; findBestSnapForPiece -&gt; targetTransform -&gt; computeWorldConnectors</pre></td><td data-field="polarity" data-label="polarity"><pre>conditionally positive</pre></td><td data-field="guard" data-label="guard"><pre>snappingEnabled &amp;&amp; layout.pieces.length&gt;0; call60/45; if(snap)</pre></td><td data-field="qualifier" data-label="qualifier"><pre>This consumer uses parameters that differ from the defaults; other consumers exist in the common file.</pre></td><td data-field="uncertainty" data-label="uncertainty"><pre>This does not prove an executed path, actual road classification, or a UI effect.</pre></td><td data-field="evidence_kind" data-label="evidence_kind"><pre>written code</pre></td><td data-field="path" data-label="path"><pre>common/src/main.ts</pre></td><td data-field="repository_path" data-label="repository_path"><pre>src/main.ts</pre></td><td data-field="file_sha256" data-label="file_sha256"><pre>0d30d920b3703887d81784531f38864962ee723c34441210eca7b1229a41a04c</pre></td><td data-field="original_file_sha256_as_recorded" data-label="original_file_sha256_as_recorded"><pre>0d30d920b3703887d81784531f38864962ee723c34441210eca7b1229a41a04c</pre></td><td data-field="line_range" data-label="line_range"><pre>835-845</pre></td><td data-field="verbatim" data-label="verbatim"><pre>835:     }
+836: 
+837:     if (snappingEnabled &amp;&amp; layout.pieces.length &gt; 0) {
+838:       const snap = findBestSnapForPiece(entry, targetTransform, layout.pieces, undefined, 60, 45);
+839:       if (snap) {
+840:         targetTransform = snap.snappedTransform;
+841:       }
+842:     }
+843: 
+844:     const id = `track-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`;
+845:     const connectors = computeWorldConnectors(entry, targetTransform);</pre></td></tr></tbody></table><footer>Static reading. Assertions are written expectations, not execution results or a normative API contract. Authorial equivalence of this English version is pending.</footer></body></html>

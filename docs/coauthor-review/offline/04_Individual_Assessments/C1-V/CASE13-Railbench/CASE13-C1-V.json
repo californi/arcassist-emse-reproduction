@@ -1,0 +1,226 @@
+{
+  "answer_id": "CASE13-C1-V",
+  "repository_case": "CASE13",
+  "condition": "C1-V",
+  "answer_sha256": "5558f98754fb5a8794f20adbbf0a31bae2d93d410e93b4792298dcf605dfe792",
+  "original_assessment_slot": "CASE13-R1-P4",
+  "complete_positions_with_identical_answer": [
+    "CASE13-R1-P4",
+    "CASE13-R2-P3",
+    "CASE13-R3-P2"
+  ],
+  "item_judgments": [
+    {
+      "item_id": "RB03",
+      "stance": "SUPPORTED",
+      "answer_lines_as_recorded": [
+        5,
+        22,
+        23,
+        26,
+        27
+      ],
+      "reason": "Separates the T28 target-identity test of findSnap from the T524 transformation test of findBestSnapForPiece."
+    },
+    {
+      "item_id": "RB04",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        8,
+        9,
+        10,
+        23,
+        24
+      ],
+      "reason": "Provides connectedTo and an angle comparison but leaves strict radius and the full rule implicit."
+    },
+    {
+      "item_id": "RB05",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        26,
+        27,
+        28
+      ],
+      "reason": "States the three expected fields but omits non-null and the approximate assertions."
+    },
+    {
+      "item_id": "RB06",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        14,
+        26,
+        27,
+        28
+      ],
+      "reason": "Explains the aim of alignment without tracing the full position and orientation construction."
+    },
+    {
+      "item_id": "RB07",
+      "stance": "CONTRADICTED",
+      "answer_lines_as_recorded": [
+        13,
+        14
+      ],
+      "reason": "The stated score includes distance and angular difference."
+    },
+    {
+      "item_id": "RB08",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [],
+      "reason": "The answer does not address this particular frozen proposition."
+    },
+    {
+      "item_id": "RB09",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [],
+      "reason": "The answer does not address this particular frozen proposition."
+    },
+    {
+      "item_id": "RB10",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        30,
+        31,
+        32
+      ],
+      "reason": "Names Set but does not describe the other forms and reverses which target T547 expects the fixture to select."
+    },
+    {
+      "item_id": "RB11",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [],
+      "reason": "The answer does not address this particular frozen proposition."
+    },
+    {
+      "item_id": "RB12",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        34,
+        35,
+        36
+      ],
+      "reason": "States the ignored-connector branch of T692 and omits its same-fixture control call."
+    },
+    {
+      "item_id": "RB13",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [],
+      "reason": "The answer does not address this particular frozen proposition."
+    },
+    {
+      "item_id": "RB14",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [],
+      "reason": "The answer does not address this particular frozen proposition."
+    },
+    {
+      "item_id": "RB15",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [],
+      "reason": "The answer does not address this particular frozen proposition."
+    },
+    {
+      "item_id": "RB17",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [],
+      "reason": "The answer does not address this particular frozen proposition."
+    },
+    {
+      "item_id": "RB18",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [],
+      "reason": "The answer does not address this particular frozen proposition."
+    },
+    {
+      "item_id": "RB19",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [],
+      "reason": "The answer does not address this particular frozen proposition."
+    },
+    {
+      "item_id": "RB20",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        15,
+        44,
+        49
+      ],
+      "reason": "Quotes the Boolean comparison and mentions the registry, without giving the target key piece.catalogId."
+    },
+    {
+      "item_id": "RB24",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [],
+      "reason": "The answer does not address this particular frozen proposition."
+    },
+    {
+      "item_id": "RB28",
+      "stance": "CONTRADICTED",
+      "answer_lines_as_recorded": [
+        34,
+        35,
+        36
+      ],
+      "reason": "The answer limits skipping to the specified connector and fixture."
+    }
+  ],
+  "whole_answer_ratings": [
+    {
+      "dimension": "traceability",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        7,
+        13,
+        15,
+        22,
+        26,
+        30,
+        34
+      ],
+      "reason": "Several focal intervals are recoverable. The T28 interval is incorrect and the answer does not locate the supporting callers."
+    },
+    {
+      "dimension": "fidelity",
+      "score": 0,
+      "answer_lines_as_recorded": [
+        26,
+        31,
+        32,
+        44,
+        49
+      ],
+      "reason": "The answer reverses the T547 expectation. It also attributes the road classification test to the T524 transformation fixture."
+    },
+    {
+      "dimension": "coverage",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        7,
+        13,
+        22,
+        26,
+        30,
+        34,
+        49
+      ],
+      "reason": "The answer covers parts of the functions and fixtures with several rule comparisons and callers omitted."
+    },
+    {
+      "dimension": "clarity",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        20,
+        22,
+        30,
+        31,
+        32,
+        40,
+        44,
+        47,
+        48
+      ],
+      "reason": "The sections are readable, but the statements about the target and the combination of fixture roles make the focal rationale ambiguous."
+    }
+  ]
+}

@@ -1,0 +1,538 @@
+{
+  "repository_relative_path": "src/core/snapping.ts",
+  "source_file_SHA256": "ff07173b27f8bb8c117f32f5f377560c2171807abfbd411bf6ea3ed5d0f2d07d",
+  "ranges": [
+    [
+      1,
+      4
+    ],
+    [
+      6,
+      33
+    ],
+    [
+      35,
+      41
+    ],
+    [
+      47,
+      135
+    ]
+  ],
+  "selected_lines": [
+    {
+      "line": 1,
+      "text": "import type { Connector, TrackPiece, Transform } from \"./types\";"
+    },
+    {
+      "line": 2,
+      "text": "import type { CatalogEntry } from \"@/catalog/catalog\";"
+    },
+    {
+      "line": 3,
+      "text": "import { getLocalConnectors, catalogRegistry } from \"@/catalog/catalog\";"
+    },
+    {
+      "line": 4,
+      "text": "import { dist, normAngle, rotate, transformPoint } from \"./geometry\";"
+    },
+    {
+      "line": 6,
+      "text": "export interface SnapResult {"
+    },
+    {
+      "line": 7,
+      "text": "  pieceId: string;"
+    },
+    {
+      "line": 8,
+      "text": "  connectorIndex: number;"
+    },
+    {
+      "line": 9,
+      "text": "  target: Connector;"
+    },
+    {
+      "line": 10,
+      "text": "}"
+    },
+    {
+      "line": 11,
+      "text": ""
+    },
+    {
+      "line": 12,
+      "text": "/** Findet den nächsten freien, gegenläufigen Connector im Radius. */"
+    },
+    {
+      "line": 13,
+      "text": "export function findSnap("
+    },
+    {
+      "line": 14,
+      "text": "  moving: Connector,"
+    },
+    {
+      "line": 15,
+      "text": "  pieces: TrackPiece[],"
+    },
+    {
+      "line": 16,
+      "text": "  radius = 20,"
+    },
+    {
+      "line": 17,
+      "text": "  angleTolerance = 10,"
+    },
+    {
+      "line": 18,
+      "text": "): SnapResult | null {"
+    },
+    {
+      "line": 19,
+      "text": "  let best: SnapResult | null = null;"
+    },
+    {
+      "line": 20,
+      "text": "  let bestDist = radius;"
+    },
+    {
+      "line": 21,
+      "text": "  for (const p of pieces) {"
+    },
+    {
+      "line": 22,
+      "text": "    p.connectors.forEach((c, i) => {"
+    },
+    {
+      "line": 23,
+      "text": "      if (c.connectedTo) return;"
+    },
+    {
+      "line": 24,
+      "text": "      const d = dist(moving, c);"
+    },
+    {
+      "line": 25,
+      "text": "      const diff = Math.abs(normAngle(moving.angle - c.angle) - 180);"
+    },
+    {
+      "line": 26,
+      "text": "      if (d < bestDist && diff <= angleTolerance) {"
+    },
+    {
+      "line": 27,
+      "text": "        bestDist = d;"
+    },
+    {
+      "line": 28,
+      "text": "        best = { pieceId: p.id, connectorIndex: i, target: c };"
+    },
+    {
+      "line": 29,
+      "text": "      }"
+    },
+    {
+      "line": 30,
+      "text": "    });"
+    },
+    {
+      "line": 31,
+      "text": "  }"
+    },
+    {
+      "line": 32,
+      "text": "  return best;"
+    },
+    {
+      "line": 33,
+      "text": "}"
+    },
+    {
+      "line": 35,
+      "text": "export interface BestPieceSnap {"
+    },
+    {
+      "line": 36,
+      "text": "  movingConnectorIndex: number;"
+    },
+    {
+      "line": 37,
+      "text": "  targetPieceId: string;"
+    },
+    {
+      "line": 38,
+      "text": "  targetConnectorIndex: number;"
+    },
+    {
+      "line": 39,
+      "text": "  snappedTransform: Transform;"
+    },
+    {
+      "line": 40,
+      "text": "  dist: number;"
+    },
+    {
+      "line": 41,
+      "text": "}"
+    },
+    {
+      "line": 47,
+      "text": "export function findBestSnapForPiece("
+    },
+    {
+      "line": 48,
+      "text": "  entry: CatalogEntry,"
+    },
+    {
+      "line": 49,
+      "text": "  candidateTransform: Transform,"
+    },
+    {
+      "line": 50,
+      "text": "  pieces: TrackPiece[],"
+    },
+    {
+      "line": 51,
+      "text": "  ignorePieceIds?: string | Set<string> | string[],"
+    },
+    {
+      "line": 52,
+      "text": "  radius = 45,"
+    },
+    {
+      "line": 53,
+      "text": "  angleTolerance = 60,"
+    },
+    {
+      "line": 54,
+      "text": "  ignoreTargetConnectors?: Array<{ pieceId: string; connectorIndex: number }>,"
+    },
+    {
+      "line": 55,
+      "text": "): BestPieceSnap | null {"
+    },
+    {
+      "line": 56,
+      "text": "  const ignoreSet ="
+    },
+    {
+      "line": 57,
+      "text": "    ignorePieceIds instanceof Set"
+    },
+    {
+      "line": 58,
+      "text": "      ? ignorePieceIds"
+    },
+    {
+      "line": 59,
+      "text": "      : Array.isArray(ignorePieceIds)"
+    },
+    {
+      "line": 60,
+      "text": "        ? new Set(ignorePieceIds)"
+    },
+    {
+      "line": 61,
+      "text": "        : ignorePieceIds"
+    },
+    {
+      "line": 62,
+      "text": "          ? new Set([ignorePieceIds])"
+    },
+    {
+      "line": 63,
+      "text": "          : new Set<string>();"
+    },
+    {
+      "line": 64,
+      "text": ""
+    },
+    {
+      "line": 65,
+      "text": "  const locals = getLocalConnectors(entry);"
+    },
+    {
+      "line": 66,
+      "text": "  let best: BestPieceSnap | null = null;"
+    },
+    {
+      "line": 67,
+      "text": "  let bestScore = Infinity;"
+    },
+    {
+      "line": 68,
+      "text": ""
+    },
+    {
+      "line": 69,
+      "text": "  for (let mi = 0; mi < locals.length; mi++) {"
+    },
+    {
+      "line": 70,
+      "text": "    const local = locals[mi]!;"
+    },
+    {
+      "line": 71,
+      "text": "    // Weltposition des bewegten Connectors bei aktuellem Transform:"
+    },
+    {
+      "line": 72,
+      "text": "    const movingWorldPos = transformPoint(local, candidateTransform);"
+    },
+    {
+      "line": 73,
+      "text": "    const movingWorldAngle = normAngle(candidateTransform.rotation + local.angle);"
+    },
+    {
+      "line": 74,
+      "text": ""
+    },
+    {
+      "line": 75,
+      "text": "    for (const piece of pieces) {"
+    },
+    {
+      "line": 76,
+      "text": "      if (ignoreSet.has(piece.id)) continue;"
+    },
+    {
+      "line": 77,
+      "text": ""
+    },
+    {
+      "line": 78,
+      "text": "      // Straßen nur an Straßen, Gleise nur an Gleise snappen"
+    },
+    {
+      "line": 79,
+      "text": "      const targetEntry = catalogRegistry.findEntry(piece.catalogId);"
+    },
+    {
+      "line": 80,
+      "text": "      if (Boolean(targetEntry?.isRoad) !== Boolean(entry.isRoad)) continue;"
+    },
+    {
+      "line": 81,
+      "text": ""
+    },
+    {
+      "line": 82,
+      "text": "      for (let ti = 0; ti < piece.connectors.length; ti++) {"
+    },
+    {
+      "line": 83,
+      "text": "        // Falls dieser Zielanschluss ignoriert werden soll (z. B. beim Wegziehen von der bestehenden Verbindung)"
+    },
+    {
+      "line": 84,
+      "text": "        if (ignoreTargetConnectors && ignoreTargetConnectors.some((ic) => ic.pieceId === piece.id && ic.connectorIndex === ti)) {"
+    },
+    {
+      "line": 85,
+      "text": "          continue;"
+    },
+    {
+      "line": 86,
+      "text": "        }"
+    },
+    {
+      "line": 87,
+      "text": ""
+    },
+    {
+      "line": 88,
+      "text": "        const target = piece.connectors[ti]!;"
+    },
+    {
+      "line": 89,
+      "text": "        // Falls Connector schon mit einem anderen Teil belegt ist"
+    },
+    {
+      "line": 90,
+      "text": "        if (target.connectedTo && !ignoreSet.has(target.connectedTo.pieceId)) continue;"
+    },
+    {
+      "line": 91,
+      "text": ""
+    },
+    {
+      "line": 92,
+      "text": "        const d = dist(movingWorldPos, target);"
+    },
+    {
+      "line": 93,
+      "text": "        if (d > radius) continue;"
+    },
+    {
+      "line": 94,
+      "text": ""
+    },
+    {
+      "line": 95,
+      "text": "        // Winkel-Differenz zur Gegenrichtung (180°)"
+    },
+    {
+      "line": 96,
+      "text": "        let diff = Math.abs(normAngle(movingWorldAngle - target.angle) - 180);"
+    },
+    {
+      "line": 97,
+      "text": "        if (diff > 180) diff = 360 - diff;"
+    },
+    {
+      "line": 98,
+      "text": ""
+    },
+    {
+      "line": 99,
+      "text": "        // Snap-in-place Toleranz:"
+    },
+    {
+      "line": 100,
+      "text": "        // Bei nahem Heranführen (<= 28mm) rastet das Gleis direkt passgenau ein,"
+    },
+    {
+      "line": 101,
+      "text": "        // auch wenn der Anstellwinkel noch grob abweicht."
+    },
+    {
+      "line": 102,
+      "text": "        const effectiveAngleTolerance = d <= 28 ? 180 : angleTolerance;"
+    },
+    {
+      "line": 103,
+      "text": "        if (diff > effectiveAngleTolerance) continue;"
+    },
+    {
+      "line": 104,
+      "text": ""
+    },
+    {
+      "line": 105,
+      "text": "        // Bewertungsgewichtung: Nähere Anschlüsse und besser ausgerichtete Anschlüsse bevorzugen"
+    },
+    {
+      "line": 106,
+      "text": "        const score = d + (diff / 180) * 20;"
+    },
+    {
+      "line": 107,
+      "text": ""
+    },
+    {
+      "line": 108,
+      "text": "        if (score < bestScore) {"
+    },
+    {
+      "line": 109,
+      "text": "          // Exakte Ausrichtung berechnen:"
+    },
+    {
+      "line": 110,
+      "text": "          // target.angle + 180° = snappedRotation + local.angle"
+    },
+    {
+      "line": 111,
+      "text": "          const snappedRotation = normAngle(target.angle + 180 - local.angle);"
+    },
+    {
+      "line": 112,
+      "text": "          const rotatedOffset = rotate(local, snappedRotation);"
+    },
+    {
+      "line": 113,
+      "text": "          const snappedPos = {"
+    },
+    {
+      "line": 114,
+      "text": "            x: target.x - rotatedOffset.x,"
+    },
+    {
+      "line": 115,
+      "text": "            y: target.y - rotatedOffset.y,"
+    },
+    {
+      "line": 116,
+      "text": "          };"
+    },
+    {
+      "line": 117,
+      "text": ""
+    },
+    {
+      "line": 118,
+      "text": "          bestScore = score;"
+    },
+    {
+      "line": 119,
+      "text": "          best = {"
+    },
+    {
+      "line": 120,
+      "text": "            movingConnectorIndex: mi,"
+    },
+    {
+      "line": 121,
+      "text": "            targetPieceId: piece.id,"
+    },
+    {
+      "line": 122,
+      "text": "            targetConnectorIndex: ti,"
+    },
+    {
+      "line": 123,
+      "text": "            snappedTransform: {"
+    },
+    {
+      "line": 124,
+      "text": "              x: snappedPos.x,"
+    },
+    {
+      "line": 125,
+      "text": "              y: snappedPos.y,"
+    },
+    {
+      "line": 126,
+      "text": "              rotation: snappedRotation,"
+    },
+    {
+      "line": 127,
+      "text": "            },"
+    },
+    {
+      "line": 128,
+      "text": "            dist: d,"
+    },
+    {
+      "line": 129,
+      "text": "          };"
+    },
+    {
+      "line": 130,
+      "text": "        }"
+    },
+    {
+      "line": 131,
+      "text": "      }"
+    },
+    {
+      "line": 132,
+      "text": "    }"
+    },
+    {
+      "line": 133,
+      "text": "  }"
+    },
+    {
+      "line": 134,
+      "text": ""
+    },
+    {
+      "line": 135,
+      "text": "  return best;"
+    }
+  ],
+  "evidence_BASE_as_recorded": null,
+  "source_BASE_binding_not_certified": true
+}

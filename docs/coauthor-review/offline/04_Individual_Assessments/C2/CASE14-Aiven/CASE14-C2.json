@@ -1,0 +1,134 @@
+{
+  "answer_id": "CASE14-C2",
+  "repository_case": "CASE14",
+  "condition": "C2",
+  "answer_sha256": "79792c5947f20153ba95dea959533cc8aecd2a815b5d5645b4f18ad4fb3519d0",
+  "original_assessment_slot": "CASE14-R1-P4",
+  "complete_positions_with_identical_answer": [
+    "CASE14-R1-P4",
+    "CASE14-R2-P3",
+    "CASE14-R3-P2"
+  ],
+  "item_judgments": [
+    {
+      "item_id": "EMSE-14-01",
+      "stance": "SUPPORTED",
+      "answer_lines_as_recorded": [
+        8,
+        9,
+        10
+      ],
+      "reason": "The answer gives the conditional helper and omitted false-branch field."
+    },
+    {
+      "item_id": "EMSE-14-02",
+      "stance": "CONTRADICTED",
+      "answer_lines_as_recorded": [
+        10,
+        15,
+        22,
+        23
+      ],
+      "reason": "The answer explicitly distinguishes the absent field from an explicit empty-list input."
+    },
+    {
+      "item_id": "EMSE-14-03",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        11,
+        21
+      ],
+      "reason": "It gives list length and email but places the email in the spec and does not state the required no-error expectations."
+    },
+    {
+      "item_id": "EMSE-14-04",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        15,
+        16,
+        17
+      ],
+      "reason": "It gives reapplication and empty backend result but leaves the error expectations unstated."
+    },
+    {
+      "item_id": "EMSE-14-05",
+      "stance": "SUPPORTED",
+      "answer_lines_as_recorded": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        31
+      ],
+      "reason": "Explicitly limits the comparison to the two scenarios in the test and notes that the explicit-empty case is absent."
+    },
+    {
+      "item_id": "EMSE-14-06",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [
+        8,
+        9,
+        10,
+        15,
+        23
+      ],
+      "reason": "The answer gives the current helper behaviour without discussing the effect of changing its concatenation."
+    }
+  ],
+  "whole_answer_ratings": [
+    {
+      "dimension": "traceability",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        8,
+        11,
+        15,
+        16,
+        41
+      ],
+      "reason": "The source and helper are identified, but there is no precise assertion locator and the interval attributed to a different test is incorrect."
+    },
+    {
+      "dimension": "fidelity",
+      "score": 0,
+      "answer_lines_as_recorded": [
+        11,
+        16,
+        17,
+        21,
+        22,
+        36,
+        45
+      ],
+      "reason": "The answer reports that the test demonstrates an empty list distinct from null or a default, and switches from backend response to Kubernetes spec."
+    },
+    {
+      "dimension": "coverage",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        8,
+        10,
+        11,
+        15,
+        16,
+        23
+      ],
+      "reason": "The two stages are described, with omitted error checks and the counterfactual."
+    },
+    {
+      "dimension": "clarity",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        11,
+        17,
+        21,
+        22,
+        31,
+        36,
+        45
+      ],
+      "reason": "The helper and the limitation are explained, with inconsistent labels for the two output objects and the strength of the assertion."
+    }
+  ]
+}

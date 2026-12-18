@@ -1,0 +1,17 @@
+{
+  "focal_items": 63,
+  "primary_denominator": "All prespecified focal items of the case for each complete response. Context items are checked when a response makes the related claim. Omitting a context item carries no penalty.",
+  "annotation": "Record absence, explicit indeterminacy and inability to rate separately. Preserve original judgments and caveats.",
+  "ordinal_dimensions": [
+    "Traceability",
+    "Fidelity",
+    "Coverage",
+    "Clarity"
+  ],
+  "scale": [
+    0,
+    1,
+    2
+  ],
+  "composite_score": false
+}

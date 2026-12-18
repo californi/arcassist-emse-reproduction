@@ -1,0 +1,129 @@
+{
+  "answer_id": "CASE15-C1-V",
+  "repository_case": "CASE15",
+  "condition": "C1-V",
+  "answer_sha256": "6df6f83114237552ff3d75d0422b2eae3f211e20ce3c4b8c390160262d09aedd",
+  "original_assessment_slot": "CASE15-R1-P2",
+  "complete_positions_with_identical_answer": [
+    "CASE15-R1-P2",
+    "CASE15-R2-P1",
+    "CASE15-R3-P4"
+  ],
+  "item_judgments": [
+    {
+      "item_id": "EMSE-15-01",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [
+        14
+      ],
+      "reason": "The answer omits the reset in setup."
+    },
+    {
+      "item_id": "EMSE-15-02",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [
+        14,
+        15,
+        16
+      ],
+      "reason": "The answer mentions forwarding onBack in the composable but omits the lambda assignment in the test."
+    },
+    {
+      "item_id": "EMSE-15-03",
+      "stance": "SUPPORTED",
+      "answer_lines_as_recorded": [
+        7,
+        8
+      ],
+      "reason": "Gives both the title-tag and text assertions."
+    },
+    {
+      "item_id": "EMSE-15-04",
+      "stance": "SUPPORTED",
+      "answer_lines_as_recorded": [
+        13,
+        14
+      ],
+      "reason": "States the tagged click and the assertion of the true flag."
+    },
+    {
+      "item_id": "EMSE-15-05",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        14,
+        25,
+        29,
+        30,
+        39,
+        40
+      ],
+      "reason": "It reports the flag but describes a navigation contract without directly stating the absence of a destination assertion."
+    },
+    {
+      "item_id": "EMSE-15-06",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [
+        14,
+        15,
+        29,
+        30,
+        36,
+        37
+      ],
+      "reason": "It does not discuss the effect of changing the binding on the test flag."
+    }
+  ],
+  "whole_answer_ratings": [
+    {
+      "dimension": "traceability",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        8,
+        9,
+        14,
+        15,
+        16,
+        24
+      ],
+      "reason": "Written assertion ranges are recoverable, while some component ranges are inaccurate or provide no backing for the missing-tag claim."
+    },
+    {
+      "dimension": "fidelity",
+      "score": 0,
+      "answer_lines_as_recorded": [
+        11,
+        17,
+        21,
+        24,
+        25,
+        30
+      ],
+      "reason": "The answer asserts that the active component does not publish the selectors and that the relation is broken, despite identifying the component as unavailable."
+    },
+    {
+      "dimension": "coverage",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        8,
+        14,
+        15,
+        24,
+        30
+      ],
+      "reason": "It covers both assertions but omits the setup, lambda and binding change."
+    },
+    {
+      "dimension": "clarity",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        11,
+        17,
+        21,
+        24,
+        25,
+        30
+      ],
+      "reason": "It organises both scenarios but shifts between inability to verify and assertion of a mismatch."
+    }
+  ]
+}

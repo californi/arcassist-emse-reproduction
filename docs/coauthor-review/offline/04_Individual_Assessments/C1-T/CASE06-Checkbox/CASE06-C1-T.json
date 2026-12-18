@@ -1,0 +1,144 @@
+{
+  "answer_id": "CASE06-C1-T",
+  "repository_case": "CASE06",
+  "condition": "C1-T",
+  "answer_sha256": "40f0735dc64ce9e5d559b5f6606786cdb536eb5cc2f0782c8cefafa5d3a4b0c2",
+  "original_assessment_slot": "CASE06-R1-P4",
+  "complete_positions_with_identical_answer": [
+    "CASE06-R1-P4",
+    "CASE06-R2-P3",
+    "CASE06-R3-P2"
+  ],
+  "item_judgments": [
+    {
+      "item_id": "EMSE-06-01",
+      "stance": "SUPPORTED",
+      "answer_lines_as_recorded": [
+        13,
+        18,
+        20,
+        21
+      ],
+      "reason": "The response reproduces command construction, Popen and communicate()."
+    },
+    {
+      "item_id": "EMSE-06-02",
+      "stance": "SUPPORTED",
+      "answer_lines_as_recorded": [
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "reason": "The response exhibits both Boolean branches of SyncTime."
+    },
+    {
+      "item_id": "EMSE-06-03",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        42,
+        43,
+        44,
+        59,
+        69
+      ],
+      "reason": "The answer describes the conditional restart and the zero-exit branch, with the other exit value omitted."
+    },
+    {
+      "item_id": "EMSE-06-04",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [
+        58,
+        59,
+        60,
+        69
+      ],
+      "reason": "The section deals with checking the start result, without addressing a try/finally guarantee."
+    },
+    {
+      "item_id": "EMSE-06-05",
+      "stance": "SUPPORTED",
+      "answer_lines_as_recorded": [
+        53,
+        54,
+        55,
+        56
+      ],
+      "reason": "The output distinguishes the exit criterion from an explicit comparison of clock readings."
+    },
+    {
+      "item_id": "EMSE-06-06",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [
+        58,
+        59,
+        60,
+        69
+      ],
+      "reason": "The possibility of an exception preventing the restart call is not addressed."
+    }
+  ],
+  "whole_answer_ratings": [
+    {
+      "dimension": "traceability",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        15,
+        34,
+        55,
+        60,
+        76
+      ],
+      "reason": "Valid substantive intervals aid review, although some stated anchors and use of the restart helper do not pinpoint the relevant call."
+    },
+    {
+      "dimension": "fidelity",
+      "score": 0,
+      "answer_lines_as_recorded": [
+        29,
+        30,
+        55,
+        69,
+        73,
+        78
+      ],
+      "reason": "The answer attributes an exit code to communicate() and describes an observed exit result where the archived material contains source and test specifications."
+    },
+    {
+      "dimension": "coverage",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        13,
+        18,
+        20,
+        21,
+        53,
+        54,
+        59,
+        69
+      ],
+      "reason": "The sync implementation and the verification boundary are covered. The normal alternative exit and the exception path are incomplete."
+    },
+    {
+      "dimension": "clarity",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        30,
+        48,
+        55,
+        56,
+        69,
+        73,
+        81
+      ],
+      "reason": "The account is organised around two useful distinctions, and uses inconsistent wording about evidence of execution."
+    }
+  ]
+}

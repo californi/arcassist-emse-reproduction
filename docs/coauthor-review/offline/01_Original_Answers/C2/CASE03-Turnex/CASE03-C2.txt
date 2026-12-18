@@ -1,0 +1,56 @@
+Based on the supplied source files, here is the analysis of the local flow regarding the `DatabaseSeeder`, its execution guards, and the test expectations.
+
+### 1. Scope and Context
+The study focuses on the `DatabaseSeeder` class and its conditional execution logic, specifically verifying that test seeders (`BusinessSeeder`, `CustomerSeeder`) run only in non-production environments and are skipped in production. This is defined in the **Research Brief** (AUTHOR_BRIEF.md) which explicitly excludes "Running public tests" and "inferring how individual seeders protect their operations" from the scope.
+
+### 2. Static Inspection of Execution Flow
+The flow is determined by static inspection of `common/database/seeders/DatabaseSeeder.php` and `common/tests/Feature/Seeders/DatabaseSeedersTest.php`.
+
+#### A. The Guard Mechanism
+In `common/database/seeders/DatabaseSeeder.php` (lines 26–30), the `run()` method implements a guard to prevent seeding in production:
+```php
+if (! app()->isProduction()) {
+    $this->call([
+        BusinessSeeder::class,
+        CustomerSeeder::class,
+    ]);
+}
+```
+*   **Condition:** The code checks `app()->isProduction()`.
+*   **Action:** If `false` (local/non-production), it calls the specific seeders. If `true` (production), the block is skipped, and no seeders are executed.
+*   **Evidence:** This logic is directly observable in the source code provided.
+
+#### B. The Test Expectations
+The tests in `common/tests/Feature/Seeders/DatabaseSeedersTest.php` validate this behavior:
+1.  **Non-Production Scenario:**
+    *   **Test:** `test('database seeder calls test seeders in non-production environment')` (lines 70–75).
+    *   **Expectation:** After seeding, specific businesses (`contacto@panaderia.test`) and customers (`carlos.perez@turnex.test`) must exist.
+    *   **Support:** The test asserts `Business::where('email', 'contacto@panaderia.test')->exists()` is `true`. This confirms that when the guard passes, the seeders successfully populate the database.
+2.  **Production Scenario:**
+    *   **Test:** `test('database seeder skips test seeders in production environment')` (lines 77–84).
+    *   **Setup:** The test manually sets the environment to production via `$this->app->instance('env', 'production')`.
+    *   **Expectation:** After running the seeder command, the specific test entities must **not** exist.
+    *   **Support:** The test asserts `Business::where('email', 'contacto@panaderia.test')->exists()` is `false`. This confirms that when the guard fails, the seeders are skipped, and the database remains empty of these test records.
+
+### 3. Traceable Support vs. Unresolved Claims
+
+#### Traceable Support
+*   **Guard Logic:** The existence of the `if (! app()->isProduction())` block in `DatabaseSeeder.php` provides direct evidence that the flow is conditional on the environment.
+*   **Behavioral Verification:** The test cases in `DatabaseSeedersTest.php` provide empirical evidence (via assertions) that the behavior matches the code logic:
+    *   In non-production, entities are created.
+    *   In production, entities are not created.
+*   **Seeder Invocation:** The `call()` method in `DatabaseSeeder.php` explicitly lists `BusinessSeeder` and `CustomerSeeder`, confirming which components are affected by the guard.
+
+#### Unresolved or Limited Scope
+*   **Individual Seeder Protection:** The Research Brief explicitly states: *"Outside this scope: ... inferring how individual seeders protect their operations."*
+    *   While `DatabaseSeeder` guards its own execution, the code does not show if `BusinessSeeder` or `CustomerSeeder` have their own internal guards (e.g., checking `isProduction()` before running). The provided snippets of `BusinessSeeder` and `CustomerSeeder` are not fully visible in the input, only their invocation. Therefore, we cannot verify if they contain redundant checks.
+*   **Runtime State Persistence:** The tests assume a clean slate or specific isolation. The brief notes: *"Outside this scope: ... establishing database isolation."* We cannot verify if the tests rely on a fresh database migration or if they expect the data to persist across test runs in a specific way beyond the existence check.
+*   **Exception Handling:** The tests expect a `RuntimeException` if a seeder runs in production (lines 80, 87 in the test file). However, the provided `DatabaseSeeder.php` code does not show a `try-catch` block that throws this specific error message. It simply skips the `call()`. The test expectation of a `RuntimeException` suggests there might be a missing implementation in the provided `DatabaseSeeder.php` snippet (perhaps in a part not fully captured or a different version) OR the test is checking for a different behavior than what is currently visible in the static code (e.g., the `call()` might throw an error if the environment is production, though the current code shows it just skips).
+    *   *Correction/Refinement:* Looking closely at `DatabaseSeeder.php` lines 26-30, it simply skips the call. The test `test('customer seeder cannot be executed in production environment')` expects a `RuntimeException`. This implies a discrepancy between the visible code (which skips silently) and the test expectation (which expects an error). The static inspection shows the code *skips*, but the test *expects an error*. This is a potential unresolved conflict in the provided material regarding the exact runtime behavior of the guard.
+
+### 4. Conclusion
+The local flow is strictly defined by the `app()->isProduction()` check in `DatabaseSeeder.php`.
+*   **Non-Production:** The guard passes, `BusinessSeeder` and `CustomerSeeder` are called, and test data is created (verified by `DatabaseSeedersTest.php`).
+*   **Production:** The guard fails, the `call()` is skipped, and no test data is created (verified by `DatabaseSeedersTest.php`).
+
+**Limitations:** The provided `DatabaseSeeder.php` snippet does not explicitly show the `RuntimeException` thrown in production as expected by the test suite, suggesting either the snippet is incomplete or the error handling logic resides elsewhere. Additionally, the scope excludes verifying the internal safety mechanisms of the individual seeders (`BusinessSeeder`, `CustomerSeeder`).

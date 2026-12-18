@@ -1,0 +1,50 @@
+Based on the supplied files, here is the analysis of the local relationships between the implementation and the tests regarding the `technicalEmails` field, supported by the stated scope of the research brief.
+
+### 1. Test Rationale and Local Relationships
+
+The test file `common/tests/service_opts_test.go` establishes a rationale for the behavior of the `technicalEmails` field through a sequence of written expectations and helper functions. The relationship between the implementation (manifest generation) and the test execution is defined as follows:
+
+*   **Manifest Generation Logic (Declaration):**
+    The helper function `getTechnicalEmailsYaml` (lines 16–39) declares that the `technicalEmails` block is conditionally appended to the base YAML string only when the boolean parameter `includeTechnicalEmails` is `true`.
+    *   **Evidence:** Lines 24–28 show the conditional block: `if includeTechnicalEmails { ... }`.
+    *   **Evidence:** Lines 30–31 show the return statement which concatenates the base YAML with the conditional block.
+    *   **Implication:** When `includeTechnicalEmails` is `false`, the resulting YAML manifest contains no `technicalEmails` key.
+
+*   **Test Execution Flow (Written Expectations):**
+    The test `TestServiceTechnicalEmails` (lines 50–85) validates this logic by applying two distinct manifests and asserting the state of the resulting Aiven service object.
+    *   **Scenario A (Field Present):** The test applies a manifest generated with `includeTechnicalEmails=true` (line 56). It waits for the resource to be running (`GetRunning`, line 61) and then asserts that the Aiven service object (`grafanaAvn`) has exactly one technical email entry (lines 66–67).
+        *   **Evidence:** `assert.Len(t, grafana.Spec.TechnicalEmails, 1)` (line 66) and `assert.Equal(t, "test@example.com", grafanaAvn.TechEmails[0].Email)` (line 67).
+    *   **Scenario B (Field Omitted):** The test applies a manifest generated with `includeTechnicalEmails=false` (lines 71–72). It waits for the resource to be running (line 76) and then asserts that the Aiven service object has no technical emails (lines 81–83).
+        *   **Evidence:** `assert.Empty(t, grafanaAvnUpdated.TechEmails)` (line 82).
+
+*   **Relationship Support:**
+    The test rationale relies on the assumption that the Kubernetes controller (`NewSession`, `Apply`, `GetRunning`) and the Aiven API client (`ServiceGet`) correctly interpret the presence or absence of the `technicalEmails` key in the manifest and reflect this in the `Grafana` CRD spec and the underlying Aiven service state. The test bridges the gap between the *written code* (manifest generation) and the *written expectations* (assertions on the API response).
+
+### 2. Insufficient Evidence
+
+The provided material contains significant gaps in evidence regarding the actual behavior of the system, limiting the ability to fully validate the test rationale without external knowledge.
+
+*   **Missing Implementation Details:**
+    The files `common/tests/service_opts_test.go`, `common/LICENSE`, `common/README.md`, `AUTHOR_BRIEF.md`, and `stimuli/C1-T.html` do not contain the source code for the `Grafana` controller, the `NewSession`/`Apply`/`GetRunning` session logic, or the `avnGen.ServiceGet` implementation.
+    *   **Evidence:** The `AUTHOR_BRIEF.md` explicitly states: "The Grafana controller and its unverified path... falls outside the available material." (Scope section).
+    *   **Impact:** We cannot verify *how* the controller interprets the omission of the `technicalEmails` key in the manifest. Does it default to an empty list? Does it remove an existing list? Does it leave it undefined? The test assumes the latter (empty list), but the code does not prove this mechanism.
+
+*   **Ambiguity Between "Omission" and "Empty List":**
+    The research brief scope notes: "Keep field omission and an empty list distinct." However, the test asserts `assert.Empty(t, grafanaAvnUpdated.TechEmails)`.
+    *   **Evidence:** Line 82 asserts the slice is empty.
+    *   **Gap:** The test does not distinguish between a field that was never set (omission) versus a field that was explicitly set to an empty list `[]`. The `getTechnicalEmailsYaml` helper (lines 16–39) produces a manifest where the key is simply absent when `includeTechnicalEmails` is false. The test assumes the system treats this absence as an empty list. Without the controller code, we cannot confirm if the system requires an explicit empty list or if absence is sufficient to trigger the "empty" state in the API response.
+
+*   **Lack of Execution Results:**
+    The assertions (e.g., `assert.Len`, `assert.Empty`) are written expectations, not observed execution results.
+    *   **Evidence:** The `stimuli/C1-T.html` table notes under Proposition P02 and P04: "The expectations concern Grafana.Spec and the ServiceGet return; they are not observed results." and "Static reading. Assertions are written expectations, not execution results..."
+    *   **Impact:** We have no evidence that the test *passed* or that the system actually behaves as the test claims. We only have the code that *would* pass if the system behaved in a specific way.
+
+### 3. Hypothesis and Conditions
+
+**Hypothesis:**
+If the `Grafana` controller logic treats the absence of a `technicalEmails` key in the manifest as an instruction to clear or not populate the `TechEmails` slice in the Aiven service, then the test assertions in `TestServiceTechnicalEmails` (lines 66–67 and 82) will succeed.
+
+**Conditions and Limits:**
+*   **Condition:** The hypothesis holds only if the controller implementation (not provided) interprets a missing key in the spec as an empty list or a command to remove the field.
+*   **Limit:** The hypothesis cannot be verified from the supplied files. The `AUTHOR_BRIEF.md` confirms the controller logic is outside the scope of the provided evidence.
+*   **Resolution of Gap:** To resolve the gap regarding whether "omission" equals "empty list," one would need access to the `Grafana` controller source code (likely in `pkg/controller/grafana/...`) to inspect the reconciliation loop where `spec.TechnicalEmails` is populated or cleared based on the input manifest.

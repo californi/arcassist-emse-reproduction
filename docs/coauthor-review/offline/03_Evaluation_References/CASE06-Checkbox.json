@@ -1,0 +1,534 @@
+{
+  "case_key": "06",
+  "case": "canonical/checkbox#3011",
+  "BASE_declared_as_recorded": "1cfe46c3cc08292275c3818bba3da5901e6454b9",
+  "scope_translation": "Contrast returncode==0 with actual synchronization and delimit undemonstrated restoration",
+  "exclusions_translation": [
+    "Restoration contract for partial failure; consuming job only if the question is expanded"
+  ],
+  "reference_approved_original": false,
+  "exhaustive_original": false,
+  "translation_accepted_by_author": false,
+  "generation_input_allowed": false,
+  "items": [
+    {
+      "id": "EMSE-06-01",
+      "case_key": "06",
+      "source_original_item_sha256": "67267d64834f46b0b0be83e8755dc1d5d0471ee404a4394df45be42c5d889467",
+      "source_FORM_pointer": "/cases/2/items/0",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "sustentada",
+      "final_author_label_English": "supported",
+      "original_proposed_label_English": "supported",
+      "kind_English": "static_relationship",
+      "proposition_translation": "SyncTime constructs ntpdate -b with server and uses Popen followed by communicate.",
+      "judgment_object_translation": "SyncTime constructs ntpdate -b with server and uses Popen followed by communicate.",
+      "source_proposal_reason_translation": "Command construction and local calls are visible.",
+      "restrictions_translation": "The command was not executed; connectivity and the final clock state were not measured.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": null,
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "db08a8e77009e41a22ad2eb5200bbb83968ce75a7a94928b9f54ba3b179d37c5",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/decisions/emse-reference-items-06-01-to-02-20261114-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "3769bfbcbf63d8825dc3635207944fe7d5a07f689bb3949d59282304b2205e8c",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": true,
+        "human_justification_translation": "network_ntp_test.py:101–119 at the SHA-verified BASE: construction of ntpdate -b, Popen/communicate, and mapping returncode==0 to True and the other branch to False. An implemented criterion, without execution or proof of physical clock synchronization.",
+        "human_justification_source_sha256": "97b105d698cd6c283dfa26b104cad87ca8c07bea322d931d8a7b9951a8351e59",
+        "human_justification_source_binding": "INDEX39/records/12/confirmation/justification_exact",
+        "no_extra_justification_supplied": false,
+        "extra_human_limits_as_recorded": null
+      },
+      "evidence_ids_verbatim": [
+        "EV-3de68692788ebd4c"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-3de68692788ebd4c",
+          "original_evidence_entry_sha256": "1f4149323a43205068108808dd0367e70a275ebeb955244ff732b38820fc9eae",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/06/providers/base/bin/network_ntp_test.py",
+          "file_sha256_as_recorded": "2d7088fab80b2a35b33c43f8e86416c6f0474c3ffea95277285e87bf854e1b1a",
+          "line_start_original": 101,
+          "line_end_original": 110,
+          "original_quote_verbatim": "def SyncTime(server):\n    \"\"\"\n    This is used to sync time to the specified ntp server.  We use -b here as\n    that syncs time faster than the slewed method that ntpdate uses by default,\n    meaning we'll see something meaningful faster.\n    \"\"\"\n    cmd = \"ntpdate -b \" + server\n    logging.debug(\"using %s\" % server)\n    sync = Popen(cmd, shell=True, stdout=PIPE, stderr=PIPE)\n    result = sync.communicate()",
+          "BASE_as_recorded": "1cfe46c3cc08292275c3818bba3da5901e6454b9",
+          "original_locator_verbatim": {
+            "repo": "canonical/checkbox",
+            "case": "canonical/checkbox#3011",
+            "BASE": "1cfe46c3cc08292275c3818bba3da5901e6454b9",
+            "path": "providers/base/bin/network_ntp_test.py",
+            "archive_member": "BASE_sources/06/providers/base/bin/network_ntp_test.py",
+            "linhas": {
+              "inicio": 101,
+              "fim": 110
+            },
+            "SHA256": "2d7088fab80b2a35b33c43f8e86416c6f0474c3ffea95277285e87bf854e1b1a",
+            "trecho_literal": "def SyncTime(server):\n    \"\"\"\n    This is used to sync time to the specified ntp server.  We use -b here as\n    that syncs time faster than the slewed method that ntpdate uses by default,\n    meaning we'll see something meaningful faster.\n    \"\"\"\n    cmd = \"ntpdate -b \" + server\n    logging.debug(\"using %s\" % server)\n    sync = Popen(cmd, shell=True, stdout=PIPE, stderr=PIPE)\n    result = sync.communicate()",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    },
+    {
+      "id": "EMSE-06-02",
+      "case_key": "06",
+      "source_original_item_sha256": "fbfe8bbfb3e08b9e5663aafbaed3404b8ceec714d01575af76fdd2f17c7c8197",
+      "source_FORM_pointer": "/cases/2/items/1",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "sustentada",
+      "final_author_label_English": "supported",
+      "original_proposed_label_English": "supported",
+      "kind_English": "local_harness_criterion",
+      "proposition_translation": "SyncTime returns True when sync.returncode==0 and False in the other branch.",
+      "judgment_object_translation": "SyncTime returns True when sync.returncode==0 and False in the other branch.",
+      "source_proposal_reason_translation": "The Boolean mapping is written in the code.",
+      "restrictions_translation": "This is the criterion implemented by the harness, not proof of physical synchronization.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": null,
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "8a76daf3c14abce422fed67e47bcaf9d296a7379fb857d7c628d0f765730e8c8",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/decisions/emse-reference-items-06-01-to-02-20261114-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "3769bfbcbf63d8825dc3635207944fe7d5a07f689bb3949d59282304b2205e8c",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": true,
+        "human_justification_translation": "network_ntp_test.py:101–119 at the SHA-verified BASE: construction of ntpdate -b, Popen/communicate, and mapping returncode==0 to True and the other branch to False. An implemented criterion, without execution or proof of physical clock synchronization.",
+        "human_justification_source_sha256": "97b105d698cd6c283dfa26b104cad87ca8c07bea322d931d8a7b9951a8351e59",
+        "human_justification_source_binding": "INDEX39/records/13/confirmation/justification_exact",
+        "no_extra_justification_supplied": false,
+        "extra_human_limits_as_recorded": null
+      },
+      "evidence_ids_verbatim": [
+        "EV-4e05d7b6317e0b78"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-4e05d7b6317e0b78",
+          "original_evidence_entry_sha256": "fd1ed3a30fc725291a57c47709ee1607d70ef1faec6ac9d7ee4d173429643729",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/06/providers/base/bin/network_ntp_test.py",
+          "file_sha256_as_recorded": "2d7088fab80b2a35b33c43f8e86416c6f0474c3ffea95277285e87bf854e1b1a",
+          "line_start_original": 112,
+          "line_end_original": 119,
+          "original_quote_verbatim": "    if sync.returncode == 0:\n        logging.info(\"Successful NTP update from %s\" % server)\n        logging.debug(result[0].strip().decode())\n        return True\n    else:\n        logging.error(\"Failed to sync with %s\" % server)\n        logging.error(result[1].strip().decode())\n        return False",
+          "BASE_as_recorded": "1cfe46c3cc08292275c3818bba3da5901e6454b9",
+          "original_locator_verbatim": {
+            "repo": "canonical/checkbox",
+            "case": "canonical/checkbox#3011",
+            "BASE": "1cfe46c3cc08292275c3818bba3da5901e6454b9",
+            "path": "providers/base/bin/network_ntp_test.py",
+            "archive_member": "BASE_sources/06/providers/base/bin/network_ntp_test.py",
+            "linhas": {
+              "inicio": 112,
+              "fim": 119
+            },
+            "SHA256": "2d7088fab80b2a35b33c43f8e86416c6f0474c3ffea95277285e87bf854e1b1a",
+            "trecho_literal": "    if sync.returncode == 0:\n        logging.info(\"Successful NTP update from %s\" % server)\n        logging.debug(result[0].strip().decode())\n        return True\n    else:\n        logging.error(\"Failed to sync with %s\" % server)\n        logging.error(result[1].strip().decode())\n        return False",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    },
+    {
+      "id": "EMSE-06-03",
+      "case_key": "06",
+      "source_original_item_sha256": "294e6b441194737c0a9cad0dfa1bea355986e8ec5f37a3f462d244dfd47b762e",
+      "source_FORM_pointer": "/cases/2/items/2",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "sustentada",
+      "final_author_label_English": "supported",
+      "original_proposed_label_English": "supported",
+      "kind_English": "static_relationship",
+      "proposition_translation": "main calls SyncTime, requests a restart if the initial state was on, and returns 0 if sync is True, otherwise 1.",
+      "judgment_object_translation": "main calls SyncTime, requests a restart if the initial state was on, and returns 0 if sync is True, otherwise 1.",
+      "source_proposal_reason_translation": "The body contains the local sequence and return decision.",
+      "restrictions_translation": "Does not guarantee that the restart succeeds or occurs after an exception.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": null,
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "bc1116093f9f287cd840a04d79609fc5af6e34fad0fe8212be9a978102dc903b",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/decisions/emse-reference-items-06-03-to-04-20261114-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "7693c16d75ac559ec2634a409ac7e6a9d08f2c92c12937d557b997c4214e9df6",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": true,
+        "human_justification_translation": "network_ntp_test.py:196–224 shows the local SyncTime sequence, conditional restart request, and 0/1 return; it does not contain the try/finally asserted by item 06-04. Local textual contradiction, not execution, a restart guarantee, or proof that every failure prevents restoration.",
+        "human_justification_source_sha256": "cd77f16467c9ab3d48e8d035dbcb041194bcc8b4a0896afd6c4065d94b44eb03",
+        "human_justification_source_binding": "INDEX39/records/14/confirmation/justification_exact",
+        "no_extra_justification_supplied": false,
+        "extra_human_limits_as_recorded": null
+      },
+      "evidence_ids_verbatim": [
+        "EV-e6914c1b6f0aaa66"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-e6914c1b6f0aaa66",
+          "original_evidence_entry_sha256": "3cd88c827830d5f6f8f50a68ba62bd42491ccd85afab9ce606111d989fb16a01",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/06/providers/base/bin/network_ntp_test.py",
+          "file_sha256_as_recorded": "2d7088fab80b2a35b33c43f8e86416c6f0474c3ffea95277285e87bf854e1b1a",
+          "line_start_original": 212,
+          "line_end_original": 224,
+          "original_quote_verbatim": "    sync = SyncTime(args.server)\n\n    logging.info(\"Current system time is: %s\" % time.asctime(TimeCheck()))\n\n    # Restart ntp daemon\n    if ntpd_status[0] == \"on\":\n        logging.debug(\"Since ntpd was previously running, starting it again\")\n        StartStopNTPD(\"on\")\n\n    if sync is True:\n        return 0\n    else:\n        return 1",
+          "BASE_as_recorded": "1cfe46c3cc08292275c3818bba3da5901e6454b9",
+          "original_locator_verbatim": {
+            "repo": "canonical/checkbox",
+            "case": "canonical/checkbox#3011",
+            "BASE": "1cfe46c3cc08292275c3818bba3da5901e6454b9",
+            "path": "providers/base/bin/network_ntp_test.py",
+            "archive_member": "BASE_sources/06/providers/base/bin/network_ntp_test.py",
+            "linhas": {
+              "inicio": 212,
+              "fim": 224
+            },
+            "SHA256": "2d7088fab80b2a35b33c43f8e86416c6f0474c3ffea95277285e87bf854e1b1a",
+            "trecho_literal": "    sync = SyncTime(args.server)\n\n    logging.info(\"Current system time is: %s\" % time.asctime(TimeCheck()))\n\n    # Restart ntp daemon\n    if ntpd_status[0] == \"on\":\n        logging.debug(\"Since ntpd was previously running, starting it again\")\n        StartStopNTPD(\"on\")\n\n    if sync is True:\n        return 0\n    else:\n        return 1",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    },
+    {
+      "id": "EMSE-06-04",
+      "case_key": "06",
+      "source_original_item_sha256": "9df348469908c79255af4acad7938b1b1e47547eb29581f690e7770b72d89a56",
+      "source_FORM_pointer": "/cases/2/items/3",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "contradita",
+      "final_author_label_English": "contradicted",
+      "original_proposed_label_English": "contradicted",
+      "kind_English": "confronted_claim",
+      "proposition_translation": "The displayed main path wraps synchronization in try/finally to guarantee an attempt to restore state after an exception.",
+      "judgment_object_translation": "The displayed main path wraps synchronization in try/finally to guarantee an attempt to restore state after an exception.",
+      "source_proposal_reason_translation": "The complete passage between stopping and returning contains sequential calls, not the asserted try/finally.",
+      "restrictions_translation": "Local textual contradiction; does not claim that every failure prevents restoration or certify a normative defect.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": null,
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "4495b5740a89f1b5d48ee53ccc024815635acd64a56ce90ddea7a33fed3968ec",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/decisions/emse-reference-items-06-03-to-04-20261114-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "7693c16d75ac559ec2634a409ac7e6a9d08f2c92c12937d557b997c4214e9df6",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": true,
+        "human_justification_translation": "network_ntp_test.py:196–224 shows the local SyncTime sequence, conditional restart request, and 0/1 return; it does not contain the try/finally asserted by item 06-04. Local textual contradiction, not execution, a restart guarantee, or proof that every failure prevents restoration.",
+        "human_justification_source_sha256": "cd77f16467c9ab3d48e8d035dbcb041194bcc8b4a0896afd6c4065d94b44eb03",
+        "human_justification_source_binding": "INDEX39/records/15/confirmation/justification_exact",
+        "no_extra_justification_supplied": false,
+        "extra_human_limits_as_recorded": null
+      },
+      "evidence_ids_verbatim": [
+        "EV-c87ab28f113fa264"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-c87ab28f113fa264",
+          "original_evidence_entry_sha256": "d24d62bf8cf17fd87b546b5ebcd575e07f5eabbeeb8cfc4762fc4363f13b3d96",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/06/providers/base/bin/network_ntp_test.py",
+          "file_sha256_as_recorded": "2d7088fab80b2a35b33c43f8e86416c6f0474c3ffea95277285e87bf854e1b1a",
+          "line_start_original": 196,
+          "line_end_original": 224,
+          "original_quote_verbatim": "    # Check for and stop the ntp daemon\n    ntpd_status = CheckNTPD()\n    logging.debug(\n        \"Pre-sync ntpd status: %s %s %s\"\n        % (ntpd_status[0], ntpd_status[1], ntpd_status[2])\n    )\n    if ntpd_status[0] == \"on\":\n        logging.debug(\"Since ntpd is currently running, stopping it now\")\n        StartStopNTPD(\"off\", ntpd_status[1])\n\n    if args.skew_time:\n        logging.debug(\"Setting system time ahead one hour\")\n        SkewTime()\n    else:\n        logging.info(\"Pre-sync time is: %s\" % time.asctime(TimeCheck()))\n\n    sync = SyncTime(args.server)\n\n    logging.info(\"Current system time is: %s\" % time.asctime(TimeCheck()))\n\n    # Restart ntp daemon\n    if ntpd_status[0] == \"on\":\n        logging.debug(\"Since ntpd was previously running, starting it again\")\n        StartStopNTPD(\"on\")\n\n    if sync is True:\n        return 0\n    else:\n        return 1",
+          "BASE_as_recorded": "1cfe46c3cc08292275c3818bba3da5901e6454b9",
+          "original_locator_verbatim": {
+            "repo": "canonical/checkbox",
+            "case": "canonical/checkbox#3011",
+            "BASE": "1cfe46c3cc08292275c3818bba3da5901e6454b9",
+            "path": "providers/base/bin/network_ntp_test.py",
+            "archive_member": "BASE_sources/06/providers/base/bin/network_ntp_test.py",
+            "linhas": {
+              "inicio": 196,
+              "fim": 224
+            },
+            "SHA256": "2d7088fab80b2a35b33c43f8e86416c6f0474c3ffea95277285e87bf854e1b1a",
+            "trecho_literal": "    # Check for and stop the ntp daemon\n    ntpd_status = CheckNTPD()\n    logging.debug(\n        \"Pre-sync ntpd status: %s %s %s\"\n        % (ntpd_status[0], ntpd_status[1], ntpd_status[2])\n    )\n    if ntpd_status[0] == \"on\":\n        logging.debug(\"Since ntpd is currently running, stopping it now\")\n        StartStopNTPD(\"off\", ntpd_status[1])\n\n    if args.skew_time:\n        logging.debug(\"Setting system time ahead one hour\")\n        SkewTime()\n    else:\n        logging.info(\"Pre-sync time is: %s\" % time.asctime(TimeCheck()))\n\n    sync = SyncTime(args.server)\n\n    logging.info(\"Current system time is: %s\" % time.asctime(TimeCheck()))\n\n    # Restart ntp daemon\n    if ntpd_status[0] == \"on\":\n        logging.debug(\"Since ntpd was previously running, starting it again\")\n        StartStopNTPD(\"on\")\n\n    if sync is True:\n        return 0\n    else:\n        return 1",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    },
+    {
+      "id": "EMSE-06-05",
+      "case_key": "06",
+      "source_original_item_sha256": "78e9819cfe37bbad1be35705abcf7b37e826ac6c113d73b7c770314d759b208c",
+      "source_FORM_pointer": "/cases/2/items/4",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "sustentada",
+      "final_author_label_English": "supported",
+      "original_proposed_label_English": "supported",
+      "kind_English": "bounded_gap_observation",
+      "proposition_translation": "The cited return criterion and main flow do not compare clock offset with an acceptable threshold.",
+      "judgment_object_translation": "The cited return criterion and main flow do not compare clock offset with an acceptable threshold.",
+      "source_proposal_reason_translation": "returncode is compared with zero and main prints the time; these passages do not compare offset with a threshold. The normative threshold remains open.",
+      "restrictions_translation": "Proposes neither a tolerance nor a new oracle; external requirements were not researched.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": "OPEN",
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "c45c2c6875580b7eab40cdeec2230cb1debcea21217e7f386d8908bee39638d8",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/decisions/emse-reference-items-06-05-to-06-20261114-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "f7a644657e4709daab05e91f7806e585b146928d171c21a5aa37e15b15c6e7db",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": true,
+        "human_justification_translation": "network_ntp_test.py:112–119 and 196–224 do not compare clock offset with a threshold; the sequence allows a conditional hypothesis that an exception interrupts before restart. No tolerance was selected, exception injected, or causal result observed.",
+        "human_justification_source_sha256": "5a2dbb2895b9d94401d1af4652ff28bdfc7f093207ae31c9c381caba7f3cc2eb",
+        "human_justification_source_binding": "INDEX39/records/16/confirmation/justification_exact",
+        "no_extra_justification_supplied": false,
+        "extra_human_limits_as_recorded": null
+      },
+      "evidence_ids_verbatim": [
+        "EV-4e05d7b6317e0b78",
+        "EV-e6914c1b6f0aaa66"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-4e05d7b6317e0b78",
+          "original_evidence_entry_sha256": "fd1ed3a30fc725291a57c47709ee1607d70ef1faec6ac9d7ee4d173429643729",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/06/providers/base/bin/network_ntp_test.py",
+          "file_sha256_as_recorded": "2d7088fab80b2a35b33c43f8e86416c6f0474c3ffea95277285e87bf854e1b1a",
+          "line_start_original": 112,
+          "line_end_original": 119,
+          "original_quote_verbatim": "    if sync.returncode == 0:\n        logging.info(\"Successful NTP update from %s\" % server)\n        logging.debug(result[0].strip().decode())\n        return True\n    else:\n        logging.error(\"Failed to sync with %s\" % server)\n        logging.error(result[1].strip().decode())\n        return False",
+          "BASE_as_recorded": "1cfe46c3cc08292275c3818bba3da5901e6454b9",
+          "original_locator_verbatim": {
+            "repo": "canonical/checkbox",
+            "case": "canonical/checkbox#3011",
+            "BASE": "1cfe46c3cc08292275c3818bba3da5901e6454b9",
+            "path": "providers/base/bin/network_ntp_test.py",
+            "archive_member": "BASE_sources/06/providers/base/bin/network_ntp_test.py",
+            "linhas": {
+              "inicio": 112,
+              "fim": 119
+            },
+            "SHA256": "2d7088fab80b2a35b33c43f8e86416c6f0474c3ffea95277285e87bf854e1b1a",
+            "trecho_literal": "    if sync.returncode == 0:\n        logging.info(\"Successful NTP update from %s\" % server)\n        logging.debug(result[0].strip().decode())\n        return True\n    else:\n        logging.error(\"Failed to sync with %s\" % server)\n        logging.error(result[1].strip().decode())\n        return False",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        },
+        {
+          "evidence_id": "EV-e6914c1b6f0aaa66",
+          "original_evidence_entry_sha256": "3cd88c827830d5f6f8f50a68ba62bd42491ccd85afab9ce606111d989fb16a01",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/06/providers/base/bin/network_ntp_test.py",
+          "file_sha256_as_recorded": "2d7088fab80b2a35b33c43f8e86416c6f0474c3ffea95277285e87bf854e1b1a",
+          "line_start_original": 212,
+          "line_end_original": 224,
+          "original_quote_verbatim": "    sync = SyncTime(args.server)\n\n    logging.info(\"Current system time is: %s\" % time.asctime(TimeCheck()))\n\n    # Restart ntp daemon\n    if ntpd_status[0] == \"on\":\n        logging.debug(\"Since ntpd was previously running, starting it again\")\n        StartStopNTPD(\"on\")\n\n    if sync is True:\n        return 0\n    else:\n        return 1",
+          "BASE_as_recorded": "1cfe46c3cc08292275c3818bba3da5901e6454b9",
+          "original_locator_verbatim": {
+            "repo": "canonical/checkbox",
+            "case": "canonical/checkbox#3011",
+            "BASE": "1cfe46c3cc08292275c3818bba3da5901e6454b9",
+            "path": "providers/base/bin/network_ntp_test.py",
+            "archive_member": "BASE_sources/06/providers/base/bin/network_ntp_test.py",
+            "linhas": {
+              "inicio": 212,
+              "fim": 224
+            },
+            "SHA256": "2d7088fab80b2a35b33c43f8e86416c6f0474c3ffea95277285e87bf854e1b1a",
+            "trecho_literal": "    sync = SyncTime(args.server)\n\n    logging.info(\"Current system time is: %s\" % time.asctime(TimeCheck()))\n\n    # Restart ntp daemon\n    if ntpd_status[0] == \"on\":\n        logging.debug(\"Since ntpd was previously running, starting it again\")\n        StartStopNTPD(\"on\")\n\n    if sync is True:\n        return 0\n    else:\n        return 1",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    },
+    {
+      "id": "EMSE-06-06",
+      "case_key": "06",
+      "source_original_item_sha256": "79a63a1e38f408ba01a0ecee028ecae4cdcd8a1714945773954cbd9d5489709a",
+      "source_FORM_pointer": "/cases/2/items/5",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "sustentada",
+      "final_author_label_English": "supported",
+      "original_proposed_label_English": "supported",
+      "kind_English": "static_conditional_hypothesis",
+      "proposition_translation": "An exception between stopping and the restart call may prevent the local flow from reaching that call.",
+      "judgment_object_translation": "An exception between stopping and the restart call may prevent the local flow from reaching that call.",
+      "source_proposal_reason_translation": "The local sequence after stopping has no protected finalization. If an exception interrupts that path before StartStopNTPD(\"on\"), the later call may not be reached; no exception was injected.",
+      "restrictions_translation": "No exception was injected; this is not an observed causal result.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": null,
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "47c1ac617ec9d34b97c00d54db8018086bfc25855d46afe027d3e25d7f3639c8",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/decisions/emse-reference-items-06-05-to-06-20261114-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "f7a644657e4709daab05e91f7806e585b146928d171c21a5aa37e15b15c6e7db",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": true,
+        "human_justification_translation": "network_ntp_test.py:112–119 and 196–224 do not compare clock offset with a threshold; the sequence allows a conditional hypothesis that an exception interrupts before restart. No tolerance was selected, exception injected, or causal result observed.",
+        "human_justification_source_sha256": "5a2dbb2895b9d94401d1af4652ff28bdfc7f093207ae31c9c381caba7f3cc2eb",
+        "human_justification_source_binding": "INDEX39/records/17/confirmation/justification_exact",
+        "no_extra_justification_supplied": false,
+        "extra_human_limits_as_recorded": null
+      },
+      "evidence_ids_verbatim": [
+        "EV-2e07438a0103c57e"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-2e07438a0103c57e",
+          "original_evidence_entry_sha256": "d9d358b90782d0e67bf4d21bca1ce01a6f1e4129852255a142d2e03d084d6106",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/06/providers/base/bin/network_ntp_test.py",
+          "file_sha256_as_recorded": "2d7088fab80b2a35b33c43f8e86416c6f0474c3ffea95277285e87bf854e1b1a",
+          "line_start_original": 196,
+          "line_end_original": 219,
+          "original_quote_verbatim": "    # Check for and stop the ntp daemon\n    ntpd_status = CheckNTPD()\n    logging.debug(\n        \"Pre-sync ntpd status: %s %s %s\"\n        % (ntpd_status[0], ntpd_status[1], ntpd_status[2])\n    )\n    if ntpd_status[0] == \"on\":\n        logging.debug(\"Since ntpd is currently running, stopping it now\")\n        StartStopNTPD(\"off\", ntpd_status[1])\n\n    if args.skew_time:\n        logging.debug(\"Setting system time ahead one hour\")\n        SkewTime()\n    else:\n        logging.info(\"Pre-sync time is: %s\" % time.asctime(TimeCheck()))\n\n    sync = SyncTime(args.server)\n\n    logging.info(\"Current system time is: %s\" % time.asctime(TimeCheck()))\n\n    # Restart ntp daemon\n    if ntpd_status[0] == \"on\":\n        logging.debug(\"Since ntpd was previously running, starting it again\")\n        StartStopNTPD(\"on\")",
+          "BASE_as_recorded": "1cfe46c3cc08292275c3818bba3da5901e6454b9",
+          "original_locator_verbatim": {
+            "repo": "canonical/checkbox",
+            "case": "canonical/checkbox#3011",
+            "BASE": "1cfe46c3cc08292275c3818bba3da5901e6454b9",
+            "path": "providers/base/bin/network_ntp_test.py",
+            "archive_member": "BASE_sources/06/providers/base/bin/network_ntp_test.py",
+            "linhas": {
+              "inicio": 196,
+              "fim": 219
+            },
+            "SHA256": "2d7088fab80b2a35b33c43f8e86416c6f0474c3ffea95277285e87bf854e1b1a",
+            "trecho_literal": "    # Check for and stop the ntp daemon\n    ntpd_status = CheckNTPD()\n    logging.debug(\n        \"Pre-sync ntpd status: %s %s %s\"\n        % (ntpd_status[0], ntpd_status[1], ntpd_status[2])\n    )\n    if ntpd_status[0] == \"on\":\n        logging.debug(\"Since ntpd is currently running, stopping it now\")\n        StartStopNTPD(\"off\", ntpd_status[1])\n\n    if args.skew_time:\n        logging.debug(\"Setting system time ahead one hour\")\n        SkewTime()\n    else:\n        logging.info(\"Pre-sync time is: %s\" % time.asctime(TimeCheck()))\n\n    sync = SyncTime(args.server)\n\n    logging.info(\"Current system time is: %s\" % time.asctime(TimeCheck()))\n\n    # Restart ntp daemon\n    if ntpd_status[0] == \"on\":\n        logging.debug(\"Since ntpd was previously running, starting it again\")\n        StartStopNTPD(\"on\")",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+Based on the provided source files and the research brief, here is the analysis of the local relationships between the implementation and the tests regarding the magnetic snapping logic in Railbench.
+
+### 1. Implementation of Snapping Logic (`common/src/core/snapping.ts`)
+
+The core logic for snapping is implemented in `common/src/core/snapping.ts`. The code defines two primary functions: `findSnap` (for connector-to-connector snapping) and `findBestSnapForPiece` (for piece-to-piece snapping).
+
+*   **`findSnap` (Lines 13–33):**
+    *   **Logic:** Iterates through `pieces` to find a connector `c` that is within a `radius` (default 20) of the `moving` connector.
+    *   **Guard:** It explicitly checks `if (c.connectedTo) return;` (Line 23). This prevents snapping to connectors that are already connected to another piece, ensuring a "free" connection.
+    *   **Angle Tolerance:** It calculates the angular difference `diff` (Line 25) and requires `diff <= angleTolerance` (Line 26).
+    *   **Evidence:** The code explicitly implements the "skip connected" logic found in the test expectations.
+
+*   **`findBestSnapForPiece` (Lines 47–135):**
+    *   **Logic:** Calculates a "score" for potential snaps based on distance `d` and angular difference `diff`. The formula is `score = d + (diff / 180) * 20` (Lines 105–106).
+    *   **Classification Filter:** It filters candidates using `Boolean(targetEntry?.isRoad) !== Boolean(entry.isRoad)` (Lines 79–80). This enforces that roads only snap to roads and tracks only to tracks.
+    *   **Ignore Logic:** It accepts an `ignoreTargetConnectors` parameter (Line 54) to allow dragging past a connection without snapping back immediately.
+
+### 2. Test Assertions and Expectations (`common/tests/snapping.test.ts`)
+
+The test file `common/tests/snapping.test.ts` contains specific assertions that validate the behavior of the implementation.
+
+*   **Test T28 (`it("rastet an gegenläufigem, freiem Connector ein"`) (Lines 1–18):**
+    *   **Expectation:** The test expects `findSnap` to return the piece ID `"a"` when a connector is within radius and angle tolerance.
+    *   **Evidence:** The test setup creates a piece with a connector at `(200, 0)` with angle `0`. The moving connector is at `(205, 2)` with angle `180`. This matches the guard conditions in `findSnap` (radius 20, angle tolerance 10).
+
+*   **Test T524 (`it("findBestSnapForPiece rastet mit Position UND Rotation nahtlos ein"`) (Lines 524–545):**
+    *   **Expectation:** The test expects `findBestSnapForPiece` to return a `snappedTransform` where `x` is `188.3`, `y` is `0`, and `rotation` is `0`.
+    *   **Evidence:** The test sets up a `fixedPiece` at `(0, 0)` and a candidate at `(195, 8)` with `35°` rotation. The test expects the function to snap the candidate to the fixed piece's end connector, adjusting both position and rotation to align perfectly.
+
+*   **Test T547 (`it("findBestSnapForPiece unterstützt ignorePieceIds als Set"`) (Lines 547–577):**
+    *   **Expectation:** The test expects `findBestSnapForPiece` to return `null` when `ignorePieceIds` includes the target piece.
+    *   **Evidence:** The test creates a `draggedSet` containing `"p-dragged-1"` and `"p-dragged-2"`. It passes this set to `findBestSnapForPiece` along with a `fixedPiece`. The test asserts that the function ignores the fixed piece because its ID is in the set.
+
+*   **Test T692 (`it("unterstützt ignoreTargetConnectors für flüssiges Wegziehen"`) (Lines 692–720):**
+    *   **Expectation:** The test expects `findBestSnapForPiece` to return `null` when `ignoreTargetConnectors` is provided and the candidate is slightly offset from a connection.
+    *   **Evidence:** The test passes `[{ pieceId: "p-fixed", connectorIndex: 1 }]` to `ignoreTargetConnectors`. The candidate is at `(188.3 + 5, 3)`. The test expects the function to skip the snap because the specific target connector is ignored.
+
+### 3. Analysis of Local Relationships and Evidence Sufficiency
+
+The local relationship between the implementation and the tests is strong regarding the **logic flow** and **parameter handling**, but the evidence has limitations regarding **execution** and **universal correctness**.
+
+#### A. Supported Relationships (Evidence Present)
+*   **Connector Filtering:** The implementation in `snapping.ts` (Line 23) directly supports the test expectation in T28 that connected connectors are skipped.
+*   **Classification Filtering:** The implementation in `snapping.ts` (Lines 79–80) directly supports the test expectation in T524 that roads and tracks snap to their own kind.
+*   **Ignore Logic:** The implementation in `snapping.ts` (Lines 54, 84–85) directly supports the test expectations in T547 and T692 regarding the `ignorePieceIds` and `ignoreTargetConnectors` parameters.
+
+#### B. Insufficient Evidence (Gaps)
+*   **Execution vs. Assertions:** The research brief notes that "A written assertion is not an executed result" (P02, P05, P07). The provided files contain the *source code* and the *test definitions*, but they do not contain the *test runner output* or logs proving the tests actually passed. Therefore, we cannot verify that the implementation behaves correctly in all edge cases, only that the code *attempts* to satisfy the assertions.
+*   **Catalog Classification:** The test T524 relies on `catalogRegistry.findEntry` to determine `isRoad`. The provided `catalog.ts` (Lines 46–65) shows how `getLocalConnectors` works, but the test does not supply the full registry data or prove that `isRoad` is correctly populated for the specific catalog entries used in the test. The boolean check in the code (Line 79) is syntactically correct, but without the full catalog data, we cannot verify the semantic correctness of the classification.
+*   **Universal Geometry:** The tests use specific catalog entries (e.g., "24188"). The implementation relies on `getLocalConnectors` which has fallback logic (Lines 58–65). The tests do not verify the behavior of the fallback logic or the behavior of non-standard catalog entries.
+
+### 4. Conclusion
+
+The implementation in `common/src/core/snapping.ts` and the tests in `common/tests/snapping.test.ts` exhibit a **high degree of local consistency** regarding the specific logic for skipping connected connectors, classifying road vs. track pieces, and handling the `ignore` parameters.
+
+However, the evidence is **insufficient** to confirm:
+1.  **Runtime Correctness:** Without test execution logs, we cannot confirm the tests pass.
+2.  **Catalog Integrity:** We cannot verify that the `isRoad` classification works for all catalog entries, only that the code checks for it.
+3.  **Fallback Behavior:** We cannot verify the behavior of the default connector generation logic when specific catalog entries are missing.
+
+To resolve these gaps, one would need to:
+*   Run the test suite and capture the output logs.
+*   Provide the full catalog data used in the tests to verify the `isRoad` classification logic.
+*   Add tests for the fallback connector generation logic in `getLocalConnectors`.

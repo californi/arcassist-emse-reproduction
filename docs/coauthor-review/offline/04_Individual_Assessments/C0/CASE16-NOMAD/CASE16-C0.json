@@ -1,0 +1,156 @@
+{
+  "answer_id": "CASE16-C0",
+  "repository_case": "CASE16",
+  "condition": "C0",
+  "answer_sha256": "38798163045ba05453629d8ad0fac6781535342ad89f972f09c81092620c070a",
+  "original_assessment_slot": "CASE16-R1-P3",
+  "complete_positions_with_identical_answer": [
+    "CASE16-R1-P3",
+    "CASE16-R2-P2",
+    "CASE16-R3-P1"
+  ],
+  "item_judgments": [
+    {
+      "item_id": "EMSE-16-01",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [
+        5,
+        8,
+        90
+      ],
+      "reason": "Omits the required import, superclass call and last-run list access."
+    },
+    {
+      "item_id": "EMSE-16-02",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [
+        8,
+        24,
+        69,
+        90
+      ],
+      "reason": "Omits the guard and missing-time reset and break."
+    },
+    {
+      "item_id": "EMSE-16-03",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        11,
+        13,
+        24,
+        27,
+        28,
+        30
+      ],
+      "reason": "Quotes the conditional assignment and name without the start-time calculation and misdescribes which values overlap."
+    },
+    {
+      "item_id": "EMSE-16-04",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        14,
+        17,
+        19,
+        38,
+        45,
+        46
+      ],
+      "reason": "Gives count and names from the serial test and switches to a parallel test when discussing links."
+    },
+    {
+      "item_id": "EMSE-16-05",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [
+        50,
+        51,
+        52,
+        68
+      ],
+      "reason": "Omits the prescribed preservation and missing-time scenarios."
+    },
+    {
+      "item_id": "EMSE-16-06",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [
+        64,
+        79,
+        80,
+        103,
+        104
+      ],
+      "reason": "Discussion of workflow coverage does not address the physical suitability of the timing rule."
+    },
+    {
+      "item_id": "EMSE-16-07",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [
+        24,
+        27,
+        30,
+        101,
+        103
+      ],
+      "reason": "Does not examine changes to the timing condition or input assignment."
+    }
+  ],
+  "whole_answer_ratings": [
+    {
+      "dimension": "traceability",
+      "score": 0,
+      "answer_lines_as_recorded": [
+        10,
+        16,
+        26,
+        38,
+        40,
+        91,
+        94
+      ],
+      "reason": "The numbered locators of the central implementation and tests do not correspond to the supplied version."
+    },
+    {
+      "dimension": "fidelity",
+      "score": 0,
+      "answer_lines_as_recorded": [
+        21,
+        24,
+        93,
+        94,
+        97,
+        98,
+        99,
+        103
+      ],
+      "reason": "Infers passing tests from assertions and absence of logs, and reads skipped cases as execution failures."
+    },
+    {
+      "dimension": "coverage",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        8,
+        11,
+        17,
+        19,
+        24,
+        27,
+        38,
+        45
+      ],
+      "reason": "Covers part of construction and names, with much of the focal scope missing."
+    },
+    {
+      "dimension": "clarity",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        21,
+        24,
+        38,
+        97,
+        98,
+        99,
+        103
+      ],
+      "reason": "States the categories of evidence but undercuts the distinction by inferring test results."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+Based on the supplied files, specifically `common/companion/src-tauri/src/server/directory_manager.rs`, here is the analysis of the local order of operations in the `flush` method, the expectations regarding SQL failure, and the preservation of pending work.
+
+### 1. Local Order of Operations in `flush`
+The `flush` method in `LocalSource` (lines 1035–1155) executes a specific sequence to ensure data consistency before persisting mutations. The local relationships between implementation steps and test expectations are as follows:
+
+1.  **State Validation and Uncertainty Marking**:
+    *   **Implementation**: The method first checks if the observation queue is empty and uncertain. If not, it marks the index as uncertain (`writer.mark_uncertain()`) and clears the uncertain flag (`observations.uncertain = false`) (lines 1068–1070).
+    *   **Test Evidence**: The test `quiet_source_does_not_request_checkpoint_admission` (lines 1535–1546) explicitly verifies that if `uncertain` is false, the method returns early without requesting disk admission (`budget.reserve()`). This confirms the hypothesis that the system avoids unnecessary I/O when the state is clean.
+
+2.  **Batched Mutation Processing**:
+    *   **Implementation**: The method iterates through `observations.pending` in batches (`ROW_BATCH_SIZE`). For each batch, it calls `writer.mutate_observed_path`. Crucially, if the mutation is a `Remove`, it immediately prunes the issue details associated with that path to prevent stale data (lines 1075–1080).
+    *   **Test Evidence**: The test `scan_group_buffers_parent_issues` (lines 1435–1515) validates that issues are buffered in `pending_scan_issues` and only published after the parent is completed. The `flush` method's logic to process batches and retire barriers (line 1092) ensures that these buffered issues are eventually committed to the database, preventing them from being lost if the process is interrupted mid-batch.
+
+3.  **Barrier Retirement**:
+    *   **Implementation**: After processing batches, `observations.retire_barriers()` is called to clean up path prefixes that are no longer relevant (line 1092).
+    *   **Test Evidence**: The test `barrier_retirement_waits_for_distinct_producers_and_queued_work` (lines 1635–1650) demonstrates that barriers are only retired when producers are finished and pending work is empty. This supports the hypothesis that the system maintains a consistent view of the directory tree by not retiring barriers until the corresponding read operations are complete.
+
+4.  **Reconciliation and Checkpointing**:
+    *   **Implementation**: The method checks if reconciliation is pending. If so, it attempts to reclaim pages. If reconciliation is not pending and the queue is empty, it calls `writer.checkpoint_if_due()`. Finally, it updates the `index_status` (lines 1105–1125).
+    *   **Test Evidence**: The test `reconciliation_groups_independent_pages_with_bounded_admission` (lines 1495–1533) confirms that reconciliation respects disk admission limits. The test `quiet_source_does_not_request_checkpoint_admission` further validates that checkpoints are only requested when necessary (i.e., when uncertain or pending work exists).
+
+### 2. Written Expectations About SQL Failure
+The codebase establishes strict expectations regarding SQL failures, primarily through error handling and recovery mechanisms:
+
+*   **Error Propagation**: The `flush` method relies on `writer.mutate_observed_path` and `writer.checkpoint_if_due` to return `Result<(), IndexError>`. If these fail (e.g., due to `SQL_BUSY` or disk corruption), the error propagates up to the caller.
+*   **Test Evidence**: The test `failed_policy_persistence_preserves_effective_resource_policy` (lines 1735–1755) simulates a storage failure during policy application. It verifies that if `persist()` fails, the system rolls back changes to the writer's page cache target, ensuring the effective resource policy is restored. This implies that SQL failures during writes should trigger a rollback or state reset.
+*   **Recovery Mechanism**: The `bind_root` method (lines 1595–1650) includes logic to detect if the index is corrupted or unavailable. If `DirectoryIndex::open_with_recovery` is used, it attempts to repair the index. The test `background_scan_recovers_corruption_then_builds_current_directories` (lines 1655–1668) explicitly tests this path: it corrupts the index file, calls `scan`, and verifies that the system recovers and rebuilds the current directories.
+
+### 3. Preservation of Pending Work
+The system is designed to preserve pending work (mutations and observations) even if the flush operation fails or is interrupted.
+
+*   **Atomicity of Flush**: The `flush` method processes mutations in a loop. If an error occurs within the loop (e.g., `writer.mutate_observed_path` fails), the error is returned immediately, leaving the `pending` queue intact for the next attempt.
+*   **Test Evidence**: The test `blocked_observation_read_keeps_ownership_through_overflow` (lines 1685–1765) simulates a scenario where a read operation is blocked. It verifies that even if the system attempts to flush and fails (or is interrupted), the `pending` queue retains its state (`observations.pending.len() == 1`), and the `verification_required` flag is set. This ensures that the next `flush` or `reconcile` call will resume from the exact point of interruption.
+*   **Reconciliation Safety**: The `reconcile` method (lines 1605–1695) checks if the source is stopped or if the observation epoch has changed before proceeding. If the epoch changes (indicating a new scan has started), it aborts the reconciliation to prevent overwriting pending work. The test `late_scan_batches_and_live_pass_completion_cannot_restore_deleted_rows` (lines 1765–1805) confirms that if a scan is interrupted while batches are pending, the system does not restore deleted rows, preserving the integrity of the pending state.
+
+### Conclusion
+The evidence in `directory_manager.rs` supports a test rationale where the `flush` method acts as a critical synchronization point. The implementation ensures that:
+1.  **Order of Operations**: Uncertainty is marked, batches are processed, barriers are retired, and checkpoints are taken in a specific order to maintain consistency.
+2.  **SQL Failure Handling**: Errors are propagated, and recovery mechanisms (like `open_with_recovery`) are available to handle corruption.
+3.  **Pending Work Preservation**: The `pending` queue and `observations` state are atomic; if `flush` fails, the state remains unchanged, allowing the system to resume safely.
+
+The material is sufficient to support these hypotheses. No normative rules were invented; all conclusions are drawn from the explicit logic in the `flush` method and the corresponding test cases that validate the behavior under failure and interruption conditions.

@@ -1,0 +1,537 @@
+{
+  "case_key": "05",
+  "case": "CMPUT301F26DAEMON/DAEMON-EXPEDITE#122",
+  "BASE_declared_as_recorded": "f18aec3b58fb928b93faa8b14e0397073d123f5a",
+  "scope_translation": "Database.init → create → request for anonymous authentication when currentUser is null, and written expectations",
+  "exclusions_translation": [
+    "Actual successful authentication",
+    "Connectivity",
+    "Android build",
+    "Firebase internals"
+  ],
+  "reference_approved_original": false,
+  "exhaustive_original": false,
+  "translation_accepted_by_author": false,
+  "generation_input_allowed": false,
+  "items": [
+    {
+      "id": "EMSE-05-01",
+      "case_key": "05",
+      "source_original_item_sha256": "8a24cb5e180074f7fcfcede56681fa2f0809acca9dea9442cf069094b1e27aa0",
+      "source_FORM_pointer": "/cases/1/items/0",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "sustentada",
+      "final_author_label_English": "supported",
+      "original_proposed_label_English": "supported",
+      "kind_English": "static_relationship",
+      "proposition_translation": "Database.init assigns the result of DatabaseInner.create() to db.",
+      "judgment_object_translation": "Database.init assigns the result of DatabaseInner.create() to db.",
+      "source_proposal_reason_translation": "The assignment and call appear in the body of init.",
+      "restrictions_translation": "Does not prove completed initialization at runtime.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": null,
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "33aa14c2bac7623adb4fb4bc8eb3e08b5f24fc7e0e43bf9ffa69b4f2924049e6",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/decisions/emse-reference-items-05-01-to-02-20261114-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "1cee2b6a62ba47c025529836370591ef5efd3efc2529a18d93e3ba6f0d15e8d3",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": true,
+        "human_justification_translation": "The chain and condition are explicit in Database.kt:1050–1055 and 131–139, with BASE checked by SHA. Does not prove await completion, actual authentication, connectivity, or test execution.",
+        "human_justification_source_sha256": "77e184de2a82f2589d4dff245af91fc0d4bc7ead49acf6d5595d7e903ac22783",
+        "human_justification_source_binding": "INDEX39/records/6/confirmation/justification_exact",
+        "no_extra_justification_supplied": false,
+        "extra_human_limits_as_recorded": null
+      },
+      "evidence_ids_verbatim": [
+        "EV-7370e985b4480048"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-7370e985b4480048",
+          "original_evidence_entry_sha256": "d4f8ee1386844667a83589f751d4764904a21063570751c974453a7b4b0fd0ad",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/05/code/app/src/main/java/com/example/daemon_expedite/backend/Database.kt",
+          "file_sha256_as_recorded": "a4b9e6c7954621faed9651d96ca70b0d4aaace3686d7f7a07bcd6557c917e16c",
+          "line_start_original": 1050,
+          "line_end_original": 1055,
+          "original_quote_verbatim": "object Database {\n    private lateinit var db: DatabaseInner\n\n    suspend fun init() {\n        db = DatabaseInner.create()\n    }",
+          "BASE_as_recorded": "f18aec3b58fb928b93faa8b14e0397073d123f5a",
+          "original_locator_verbatim": {
+            "repo": "CMPUT301F26DAEMON/DAEMON-EXPEDITE",
+            "case": "CMPUT301F26DAEMON/DAEMON-EXPEDITE#122",
+            "BASE": "f18aec3b58fb928b93faa8b14e0397073d123f5a",
+            "path": "code/app/src/main/java/com/example/daemon_expedite/backend/Database.kt",
+            "archive_member": "BASE_sources/05/code/app/src/main/java/com/example/daemon_expedite/backend/Database.kt",
+            "linhas": {
+              "inicio": 1050,
+              "fim": 1055
+            },
+            "SHA256": "a4b9e6c7954621faed9651d96ca70b0d4aaace3686d7f7a07bcd6557c917e16c",
+            "trecho_literal": "object Database {\n    private lateinit var db: DatabaseInner\n\n    suspend fun init() {\n        db = DatabaseInner.create()\n    }",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    },
+    {
+      "id": "EMSE-05-02",
+      "case_key": "05",
+      "source_original_item_sha256": "1b85857dc3a94fa3af02d465356dc0dbc05587c5b293177eb2dc9ec4f9de5d29",
+      "source_FORM_pointer": "/cases/1/items/1",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "sustentada",
+      "final_author_label_English": "supported",
+      "original_proposed_label_English": "supported",
+      "kind_English": "static_relationship",
+      "proposition_translation": "DatabaseInner.create requests signInAnonymously().await() only inside the auth.currentUser==null block and subsequently contains return DatabaseInner().",
+      "judgment_object_translation": "DatabaseInner.create requests signInAnonymously().await() only inside the auth.currentUser==null block and subsequently contains return DatabaseInner().",
+      "source_proposal_reason_translation": "The condition, request, and return are explicit.",
+      "restrictions_translation": "Completion of await, actual authentication, and SDK behavior are not demonstrated.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": null,
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "0b6a9dc3caa7028d82adf7a68c090c0c21aa6df715c02f56973b374413a38c45",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/decisions/emse-reference-items-05-01-to-02-20261114-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "1cee2b6a62ba47c025529836370591ef5efd3efc2529a18d93e3ba6f0d15e8d3",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": true,
+        "human_justification_translation": "The chain and condition are explicit in Database.kt:1050–1055 and 131–139, with BASE checked by SHA. Does not prove await completion, actual authentication, connectivity, or test execution.",
+        "human_justification_source_sha256": "77e184de2a82f2589d4dff245af91fc0d4bc7ead49acf6d5595d7e903ac22783",
+        "human_justification_source_binding": "INDEX39/records/7/confirmation/justification_exact",
+        "no_extra_justification_supplied": false,
+        "extra_human_limits_as_recorded": null
+      },
+      "evidence_ids_verbatim": [
+        "EV-a5bb6d64d18984a8"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-a5bb6d64d18984a8",
+          "original_evidence_entry_sha256": "c839535236d5a4e97579532f471be5f4c9b937d81c2644b45a235d640c6b9a65",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/05/code/app/src/main/java/com/example/daemon_expedite/backend/Database.kt",
+          "file_sha256_as_recorded": "a4b9e6c7954621faed9651d96ca70b0d4aaace3686d7f7a07bcd6557c917e16c",
+          "line_start_original": 131,
+          "line_end_original": 139,
+          "original_quote_verbatim": "        suspend fun create(): DatabaseInner {\n            val auth = FirebaseAuth.getInstance()\n\n            if (auth.currentUser == null) {\n                auth.signInAnonymously().await()\n            }\n\n            return DatabaseInner()\n        }",
+          "BASE_as_recorded": "f18aec3b58fb928b93faa8b14e0397073d123f5a",
+          "original_locator_verbatim": {
+            "repo": "CMPUT301F26DAEMON/DAEMON-EXPEDITE",
+            "case": "CMPUT301F26DAEMON/DAEMON-EXPEDITE#122",
+            "BASE": "f18aec3b58fb928b93faa8b14e0397073d123f5a",
+            "path": "code/app/src/main/java/com/example/daemon_expedite/backend/Database.kt",
+            "archive_member": "BASE_sources/05/code/app/src/main/java/com/example/daemon_expedite/backend/Database.kt",
+            "linhas": {
+              "inicio": 131,
+              "fim": 139
+            },
+            "SHA256": "a4b9e6c7954621faed9651d96ca70b0d4aaace3686d7f7a07bcd6557c917e16c",
+            "trecho_literal": "        suspend fun create(): DatabaseInner {\n            val auth = FirebaseAuth.getInstance()\n\n            if (auth.currentUser == null) {\n                auth.signInAnonymously().await()\n            }\n\n            return DatabaseInner()\n        }",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    },
+    {
+      "id": "EMSE-05-03",
+      "case_key": "05",
+      "source_original_item_sha256": "4f747c16b5aef88b8c08dd9a3e76263f4442450ebcd171d33f0b513be6309d92",
+      "source_FORM_pointer": "/cases/1/items/2",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "sustentada",
+      "final_author_label_English": "supported",
+      "original_proposed_label_English": "supported",
+      "kind_English": "written_test_expectation",
+      "proposition_translation": "create_signsInAnonymously calls auth.signOut() before Database.init().",
+      "judgment_object_translation": "create_signsInAnonymously calls auth.signOut() before Database.init().",
+      "source_proposal_reason_translation": "The setup sequence is written in the scenario.",
+      "restrictions_translation": "Does not establish that signOut actually produced a null state.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": null,
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "07eae3e436c1cb73767ce46e27dad6c9c6d94ba18b3676829c116493a340fcf4",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/decisions/emse-reference-items-05-03-to-04-20261114-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "29b670e1b6f6783219743de225724ec0e29ab1ff3ebfacef3741dbae10312f56",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": true,
+        "human_justification_translation": "DatabaseTests.kt:18–29, BASE checked by SHA: signOut precedes init; assertions require non-null currentUser and true isAnonymous. Confirms written setup and expectations, without establishing state after signOut, actual authentication, or a passed test.",
+        "human_justification_source_sha256": "fec76842742d7c2a7862babbe1e196c17e863c779466cfc866a74d6fea585859",
+        "human_justification_source_binding": "INDEX39/records/8/confirmation/justification_exact",
+        "no_extra_justification_supplied": false,
+        "extra_human_limits_as_recorded": null
+      },
+      "evidence_ids_verbatim": [
+        "EV-80bffbc0cff1eaf6"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-80bffbc0cff1eaf6",
+          "original_evidence_entry_sha256": "c885bd4046ce051733ac162dcde4d57d9b9fe64b48231549b5d80628502676a7",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/05/code/app/src/androidTest/java/com/example/daemon_expedite/backend_tests/DatabaseTests.kt",
+          "file_sha256_as_recorded": "dfcc80aa4ebe6ab5bb5cbba0b61137617f35c3e61a7530f60712ec1c7b3d4fff",
+          "line_start_original": 18,
+          "line_end_original": 25,
+          "original_quote_verbatim": "    fun create_signsInAnonymously() {\n        runBlocking {\n            val auth = FirebaseAuth.getInstance()\n\n            // Ensure we test the anonymous sign-in path.\n            auth.signOut()\n\n            Database.init()",
+          "BASE_as_recorded": "f18aec3b58fb928b93faa8b14e0397073d123f5a",
+          "original_locator_verbatim": {
+            "repo": "CMPUT301F26DAEMON/DAEMON-EXPEDITE",
+            "case": "CMPUT301F26DAEMON/DAEMON-EXPEDITE#122",
+            "BASE": "f18aec3b58fb928b93faa8b14e0397073d123f5a",
+            "path": "code/app/src/androidTest/java/com/example/daemon_expedite/backend_tests/DatabaseTests.kt",
+            "archive_member": "BASE_sources/05/code/app/src/androidTest/java/com/example/daemon_expedite/backend_tests/DatabaseTests.kt",
+            "linhas": {
+              "inicio": 18,
+              "fim": 25
+            },
+            "SHA256": "dfcc80aa4ebe6ab5bb5cbba0b61137617f35c3e61a7530f60712ec1c7b3d4fff",
+            "trecho_literal": "    fun create_signsInAnonymously() {\n        runBlocking {\n            val auth = FirebaseAuth.getInstance()\n\n            // Ensure we test the anonymous sign-in path.\n            auth.signOut()\n\n            Database.init()",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    },
+    {
+      "id": "EMSE-05-04",
+      "case_key": "05",
+      "source_original_item_sha256": "32d6d08b57351df4f814f4795f9f118a74afcc78d619a0c538a1c45825a01615",
+      "source_FORM_pointer": "/cases/1/items/3",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "sustentada",
+      "final_author_label_English": "supported",
+      "original_proposed_label_English": "supported",
+      "kind_English": "written_test_expectation",
+      "proposition_translation": "After Database.init(), the test asserts that currentUser is non-null and currentUser.isAnonymous is true.",
+      "judgment_object_translation": "After Database.init(), the test asserts that currentUser is non-null and currentUser.isAnonymous is true.",
+      "source_proposal_reason_translation": "assertNotNull and assertTrue explicitly state the local oracle.",
+      "restrictions_translation": "This is neither an executed result nor a universal Firebase requirement.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": null,
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "b846bf52124d425750f6aff626677617399271343209bcd9bf8115ba7d6e1342",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/decisions/emse-reference-items-05-03-to-04-20261114-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "29b670e1b6f6783219743de225724ec0e29ab1ff3ebfacef3741dbae10312f56",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": true,
+        "human_justification_translation": "DatabaseTests.kt:18–29, BASE checked by SHA: signOut precedes init; assertions require non-null currentUser and true isAnonymous. Confirms written setup and expectations, without establishing state after signOut, actual authentication, or a passed test.",
+        "human_justification_source_sha256": "fec76842742d7c2a7862babbe1e196c17e863c779466cfc866a74d6fea585859",
+        "human_justification_source_binding": "INDEX39/records/9/confirmation/justification_exact",
+        "no_extra_justification_supplied": false,
+        "extra_human_limits_as_recorded": null
+      },
+      "evidence_ids_verbatim": [
+        "EV-fc7367bde9eb360c"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-fc7367bde9eb360c",
+          "original_evidence_entry_sha256": "403c92ccf94803b7391bc84e2659535d783a1f09c2b8f5e56b8408c616e130a9",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/05/code/app/src/androidTest/java/com/example/daemon_expedite/backend_tests/DatabaseTests.kt",
+          "file_sha256_as_recorded": "dfcc80aa4ebe6ab5bb5cbba0b61137617f35c3e61a7530f60712ec1c7b3d4fff",
+          "line_start_original": 25,
+          "line_end_original": 29,
+          "original_quote_verbatim": "            Database.init()\n\n            assertNotNull(auth.currentUser)\n            assertTrue(auth.currentUser!!.isAnonymous)\n        }",
+          "BASE_as_recorded": "f18aec3b58fb928b93faa8b14e0397073d123f5a",
+          "original_locator_verbatim": {
+            "repo": "CMPUT301F26DAEMON/DAEMON-EXPEDITE",
+            "case": "CMPUT301F26DAEMON/DAEMON-EXPEDITE#122",
+            "BASE": "f18aec3b58fb928b93faa8b14e0397073d123f5a",
+            "path": "code/app/src/androidTest/java/com/example/daemon_expedite/backend_tests/DatabaseTests.kt",
+            "archive_member": "BASE_sources/05/code/app/src/androidTest/java/com/example/daemon_expedite/backend_tests/DatabaseTests.kt",
+            "linhas": {
+              "inicio": 25,
+              "fim": 29
+            },
+            "SHA256": "dfcc80aa4ebe6ab5bb5cbba0b61137617f35c3e61a7530f60712ec1c7b3d4fff",
+            "trecho_literal": "            Database.init()\n\n            assertNotNull(auth.currentUser)\n            assertTrue(auth.currentUser!!.isAnonymous)\n        }",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    },
+    {
+      "id": "EMSE-05-05",
+      "case_key": "05",
+      "source_original_item_sha256": "ef68da00785d6e0eaba62c936cfcbc6fe5cd44351c1f460aa65cf3ec528ed911",
+      "source_FORM_pointer": "/cases/1/items/4",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "sustentada",
+      "final_author_label_English": "supported",
+      "original_proposed_label_English": "supported",
+      "kind_English": "bounded_gap_observation",
+      "proposition_translation": "The cited scenario and create body do not specify connectivity or configuration, nor formulate a universal guarantee of successful authentication.",
+      "judgment_object_translation": "The cited scenario and create body do not specify connectivity or configuration, nor formulate a universal guarantee of successful authentication.",
+      "source_proposal_reason_translation": "The scenario contains signOut, init, and two assertions; the body contains currentUser and await. Local expectations do not formulate a universal operational guarantee.",
+      "restrictions_translation": "Does not assess Firebase internals or the Android build.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": "OPEN",
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "d51e822f4614cc25b8a06167887c74149aaf6f6b4968ac50decef9d674315581",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/decisions/emse-reference-items-05-05-to-06-20261114-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "1bc9052d750779632bf8d93aabd61b196ff97a38f677d8be87fb335b88c9f290",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": true,
+        "human_justification_translation": "Database.kt:131–139 and DatabaseTests.kt:18–29 support only the bounded observation that these passages lack an operational guarantee and a conditional hypothesis about reaching the call when changing the guard. Not absence throughout the repository, executed impact, or a selected Firebase policy.",
+        "human_justification_source_sha256": "2dc222c1c660aa05793076a918939a350d0dca85800db10b063ab310207ebc48",
+        "human_justification_source_binding": "INDEX39/records/10/confirmation/justification_exact",
+        "no_extra_justification_supplied": false,
+        "extra_human_limits_as_recorded": null
+      },
+      "evidence_ids_verbatim": [
+        "EV-f5f5594b36755996",
+        "EV-a5bb6d64d18984a8"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-f5f5594b36755996",
+          "original_evidence_entry_sha256": "9033f0ccc66a438a3de564254c3c2c7f864ae8e0dba4002eb1272d3344c1647f",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/05/code/app/src/androidTest/java/com/example/daemon_expedite/backend_tests/DatabaseTests.kt",
+          "file_sha256_as_recorded": "dfcc80aa4ebe6ab5bb5cbba0b61137617f35c3e61a7530f60712ec1c7b3d4fff",
+          "line_start_original": 17,
+          "line_end_original": 30,
+          "original_quote_verbatim": "    @Test\n    fun create_signsInAnonymously() {\n        runBlocking {\n            val auth = FirebaseAuth.getInstance()\n\n            // Ensure we test the anonymous sign-in path.\n            auth.signOut()\n\n            Database.init()\n\n            assertNotNull(auth.currentUser)\n            assertTrue(auth.currentUser!!.isAnonymous)\n        }\n    }",
+          "BASE_as_recorded": "f18aec3b58fb928b93faa8b14e0397073d123f5a",
+          "original_locator_verbatim": {
+            "repo": "CMPUT301F26DAEMON/DAEMON-EXPEDITE",
+            "case": "CMPUT301F26DAEMON/DAEMON-EXPEDITE#122",
+            "BASE": "f18aec3b58fb928b93faa8b14e0397073d123f5a",
+            "path": "code/app/src/androidTest/java/com/example/daemon_expedite/backend_tests/DatabaseTests.kt",
+            "archive_member": "BASE_sources/05/code/app/src/androidTest/java/com/example/daemon_expedite/backend_tests/DatabaseTests.kt",
+            "linhas": {
+              "inicio": 17,
+              "fim": 30
+            },
+            "SHA256": "dfcc80aa4ebe6ab5bb5cbba0b61137617f35c3e61a7530f60712ec1c7b3d4fff",
+            "trecho_literal": "    @Test\n    fun create_signsInAnonymously() {\n        runBlocking {\n            val auth = FirebaseAuth.getInstance()\n\n            // Ensure we test the anonymous sign-in path.\n            auth.signOut()\n\n            Database.init()\n\n            assertNotNull(auth.currentUser)\n            assertTrue(auth.currentUser!!.isAnonymous)\n        }\n    }",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        },
+        {
+          "evidence_id": "EV-a5bb6d64d18984a8",
+          "original_evidence_entry_sha256": "c839535236d5a4e97579532f471be5f4c9b937d81c2644b45a235d640c6b9a65",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/05/code/app/src/main/java/com/example/daemon_expedite/backend/Database.kt",
+          "file_sha256_as_recorded": "a4b9e6c7954621faed9651d96ca70b0d4aaace3686d7f7a07bcd6557c917e16c",
+          "line_start_original": 131,
+          "line_end_original": 139,
+          "original_quote_verbatim": "        suspend fun create(): DatabaseInner {\n            val auth = FirebaseAuth.getInstance()\n\n            if (auth.currentUser == null) {\n                auth.signInAnonymously().await()\n            }\n\n            return DatabaseInner()\n        }",
+          "BASE_as_recorded": "f18aec3b58fb928b93faa8b14e0397073d123f5a",
+          "original_locator_verbatim": {
+            "repo": "CMPUT301F26DAEMON/DAEMON-EXPEDITE",
+            "case": "CMPUT301F26DAEMON/DAEMON-EXPEDITE#122",
+            "BASE": "f18aec3b58fb928b93faa8b14e0397073d123f5a",
+            "path": "code/app/src/main/java/com/example/daemon_expedite/backend/Database.kt",
+            "archive_member": "BASE_sources/05/code/app/src/main/java/com/example/daemon_expedite/backend/Database.kt",
+            "linhas": {
+              "inicio": 131,
+              "fim": 139
+            },
+            "SHA256": "a4b9e6c7954621faed9651d96ca70b0d4aaace3686d7f7a07bcd6557c917e16c",
+            "trecho_literal": "        suspend fun create(): DatabaseInner {\n            val auth = FirebaseAuth.getInstance()\n\n            if (auth.currentUser == null) {\n                auth.signInAnonymously().await()\n            }\n\n            return DatabaseInner()\n        }",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    },
+    {
+      "id": "EMSE-05-06",
+      "case_key": "05",
+      "source_original_item_sha256": "d0201d88a5ed8303d6eee0483b0b12e1db8c05c7ab2121ef90ca0a1351d6dbd8",
+      "source_FORM_pointer": "/cases/1/items/5",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "sustentada",
+      "final_author_label_English": "supported",
+      "original_proposed_label_English": "supported",
+      "kind_English": "static_conditional_hypothesis",
+      "proposition_translation": "Changing the currentUser==null condition may change when create requests anonymous authentication.",
+      "judgment_object_translation": "Changing the currentUser==null condition may change when create requests anonymous authentication.",
+      "source_proposal_reason_translation": "The signInAnonymously().await() call is inside the currentUser==null block. Changing the guard may change the local request; remote success remains unassessed.",
+      "restrictions_translation": "Does not identify an observed failure or an effect on a real service.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": null,
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "94428600792fcc1de678f838f6cbb52bfb0ab49da1ce8637ac1a82386c5cbcc9",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/decisions/emse-reference-items-05-05-to-06-20261114-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "1bc9052d750779632bf8d93aabd61b196ff97a38f677d8be87fb335b88c9f290",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": true,
+        "human_justification_translation": "Database.kt:131–139 and DatabaseTests.kt:18–29 support only the bounded observation that these passages lack an operational guarantee and a conditional hypothesis about reaching the call when changing the guard. Not absence throughout the repository, executed impact, or a selected Firebase policy.",
+        "human_justification_source_sha256": "2dc222c1c660aa05793076a918939a350d0dca85800db10b063ab310207ebc48",
+        "human_justification_source_binding": "INDEX39/records/11/confirmation/justification_exact",
+        "no_extra_justification_supplied": false,
+        "extra_human_limits_as_recorded": null
+      },
+      "evidence_ids_verbatim": [
+        "EV-a5bb6d64d18984a8"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-a5bb6d64d18984a8",
+          "original_evidence_entry_sha256": "c839535236d5a4e97579532f471be5f4c9b937d81c2644b45a235d640c6b9a65",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/05/code/app/src/main/java/com/example/daemon_expedite/backend/Database.kt",
+          "file_sha256_as_recorded": "a4b9e6c7954621faed9651d96ca70b0d4aaace3686d7f7a07bcd6557c917e16c",
+          "line_start_original": 131,
+          "line_end_original": 139,
+          "original_quote_verbatim": "        suspend fun create(): DatabaseInner {\n            val auth = FirebaseAuth.getInstance()\n\n            if (auth.currentUser == null) {\n                auth.signInAnonymously().await()\n            }\n\n            return DatabaseInner()\n        }",
+          "BASE_as_recorded": "f18aec3b58fb928b93faa8b14e0397073d123f5a",
+          "original_locator_verbatim": {
+            "repo": "CMPUT301F26DAEMON/DAEMON-EXPEDITE",
+            "case": "CMPUT301F26DAEMON/DAEMON-EXPEDITE#122",
+            "BASE": "f18aec3b58fb928b93faa8b14e0397073d123f5a",
+            "path": "code/app/src/main/java/com/example/daemon_expedite/backend/Database.kt",
+            "archive_member": "BASE_sources/05/code/app/src/main/java/com/example/daemon_expedite/backend/Database.kt",
+            "linhas": {
+              "inicio": 131,
+              "fim": 139
+            },
+            "SHA256": "a4b9e6c7954621faed9651d96ca70b0d4aaace3686d7f7a07bcd6557c917e16c",
+            "trecho_literal": "        suspend fun create(): DatabaseInner {\n            val auth = FirebaseAuth.getInstance()\n\n            if (auth.currentUser == null) {\n                auth.signInAnonymously().await()\n            }\n\n            return DatabaseInner()\n        }",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    }
+  ]
+}

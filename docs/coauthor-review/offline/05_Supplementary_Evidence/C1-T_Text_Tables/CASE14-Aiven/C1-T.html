@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Case 14 — English propositions</title><style>body{font:17px/1.45 monospace;color:#111;background:white;margin:24px}h1{font-size:22px}table,tbody{display:block}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}tr[data-proposition-id]{display:block;border:1px solid #111;margin:24px 0;padding:16px;max-width:1300px}td{display:grid;grid-template-columns:230px 1fr;border-top:1px solid #ddd;padding:8px 0}td::before{content:attr(data-label);padding-right:16px}pre{font:inherit;tab-size:4;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}footer{max-width:1200px}</style></head><body><h1>Case 14 / C1-T and C1-V candidates; not adopted or frozen.</h1><p>IDs, order, columns, and borders only locate propositions; they add no relations.</p><table id="propositions"><thead><tr><th>id</th><th>proposition</th><th>direction</th><th>polarity</th><th>guard</th><th>qualifier</th><th>uncertainty</th><th>evidence_kind</th><th>path</th><th>file_sha256</th><th>line_range</th><th>verbatim</th></tr></thead><tbody><tr data-proposition-id="P01"><td data-field="id" data-label="id"><pre>P01</pre></td><td data-field="proposition" data-label="proposition"><pre>getTechnicalEmailsYaml adds technicalEmails only when includeTechnicalEmails is true; the base literal does not contain that field.</pre></td><td data-field="direction" data-label="direction"><pre>getTechnicalEmailsYaml -&gt; baseYaml; true guard -&gt; technicalEmails block</pre></td><td data-field="polarity" data-label="polarity"><pre>positive for true; field omitted when false</pre></td><td data-field="guard" data-label="guard"><pre>if includeTechnicalEmails</pre></td><td data-field="qualifier" data-label="qualifier"><pre>The false path retains the literal without the field; this is not the same representation as an explicit empty list.</pre></td><td data-field="uncertainty" data-label="uncertainty"><pre>The effect of the manifest on the controller/API is not supplied in COMMON.</pre></td><td data-field="evidence_kind" data-label="evidence_kind"><pre>written code</pre></td><td data-field="path" data-label="path"><pre>common/tests/service_opts_test.go</pre></td><td data-field="file_sha256" data-label="file_sha256"><pre>75475b07b529e79807959baac4e3a454e0403b83d49e30eebcad3bb49e4a6009</pre></td><td data-field="line_range" data-label="line_range"><pre>16-39</pre></td><td data-field="verbatim" data-label="verbatim"><pre>func getTechnicalEmailsYaml(project, name, cloudName string, includeTechnicalEmails bool) string {
+	baseYaml := `
+apiVersion: aiven.io/v1alpha1
+kind: Grafana
+metadata:
+  name: %[2]s
+spec:
+  authSecretRef:
+    name: aiven-token
+    key: token
+
+  project: %[1]s
+  cloudName: %[3]s
+  plan: startup-1
+`
+	if includeTechnicalEmails {
+		baseYaml += `
+  technicalEmails:
+    - email: &quot;test@example.com&quot;
+`
+	}
+
+	return fmt.Sprintf(baseYaml, project, name, cloudName)
+}</pre></td></tr><tr data-proposition-id="P02"><td data-field="id" data-label="id"><pre>P02</pre></td><td data-field="proposition" data-label="proposition"><pre>The test contains the helper with true, Apply, GetRunning, ServiceGet, and expectations of length one and the selected email address.</pre></td><td data-field="direction" data-label="direction"><pre>test -&gt; helper(true) -&gt; Apply/GetRunning; test -&gt; ServiceGet -&gt; expectations</pre></td><td data-field="polarity" data-label="polarity"><pre>positive: written assert.Len(...,1) and assert.Equal</pre></td><td data-field="guard" data-label="guard"><pre>Test flow; require.NoError is written at the calls.</pre></td><td data-field="qualifier" data-label="qualifier"><pre>The expectations concern Grafana.Spec and the ServiceGet return; they are not observed results.</pre></td><td data-field="uncertainty" data-label="uncertainty"><pre>Implementations of the helpers, controller, API, and execution are not supplied.</pre></td><td data-field="evidence_kind" data-label="evidence_kind"><pre>written test calls and assertions</pre></td><td data-field="path" data-label="path"><pre>common/tests/service_opts_test.go</pre></td><td data-field="file_sha256" data-label="file_sha256"><pre>75475b07b529e79807959baac4e3a454e0403b83d49e30eebcad3bb49e4a6009</pre></td><td data-field="line_range" data-label="line_range"><pre>50-69</pre></td><td data-field="verbatim" data-label="verbatim"><pre>	yml := getTechnicalEmailsYaml(cfg.Project, name, cfg.PrimaryCloudName, true)
+	s := NewSession(ctx, k8sClient)
+
+	// Cleans test afterward
+	defer s.Destroy(t)
+
+	// WHEN
+	// Applies given manifest
+	require.NoError(t, s.Apply(yml))
+
+	// Waits kube objects
+	grafana := new(v1alpha1.Grafana)
+	require.NoError(t, s.GetRunning(grafana, name))
+
+	// THEN
+	// Technical emails are set
+	grafanaAvn, err := avnGen.ServiceGet(ctx, cfg.Project, name)
+	require.NoError(t, err)
+	assert.Len(t, grafana.Spec.TechnicalEmails, 1)
+	assert.Equal(t, &quot;test@example.com&quot;, grafanaAvn.TechEmails[0].Email)</pre></td></tr><tr data-proposition-id="P03"><td data-field="id" data-label="id"><pre>P03</pre></td><td data-field="proposition" data-label="proposition"><pre>The test contains a new manifest with includeTechnicalEmails false, followed by Apply and GetRunning.</pre></td><td data-field="direction" data-label="direction"><pre>test -&gt; helper(false) -&gt; Apply(updatedYml) -&gt; GetRunning</pre></td><td data-field="polarity" data-label="polarity"><pre>omission produced by the helper; positive written calls</pre></td><td data-field="guard" data-label="guard"><pre>false parameter in the helper; require.NoError at the calls.</pre></td><td data-field="qualifier" data-label="qualifier"><pre>The comment says removed; the operation written in the helper omits the field.</pre></td><td data-field="uncertainty" data-label="uncertainty"><pre>This does not determine how Apply/controller interpret the omission.</pre></td><td data-field="evidence_kind" data-label="evidence_kind"><pre>written test calls</pre></td><td data-field="path" data-label="path"><pre>common/tests/service_opts_test.go</pre></td><td data-field="file_sha256" data-label="file_sha256"><pre>75475b07b529e79807959baac4e3a454e0403b83d49e30eebcad3bb49e4a6009</pre></td><td data-field="line_range" data-label="line_range"><pre>71-79</pre></td><td data-field="verbatim" data-label="verbatim"><pre>	// WHEN
+	// Technical emails are removed from manifest
+	updatedYml := getTechnicalEmailsYaml(cfg.Project, name, cfg.PrimaryCloudName, false)
+
+	// Applies updated manifest
+	require.NoError(t, s.Apply(updatedYml))
+
+	// Waits kube objects
+	require.NoError(t, s.GetRunning(grafana, name))</pre></td></tr><tr data-proposition-id="P04"><td data-field="id" data-label="id"><pre>P04</pre></td><td data-field="proposition" data-label="proposition"><pre>The test contains ServiceGet and assert.Empty(grafanaAvnUpdated.TechEmails).</pre></td><td data-field="direction" data-label="direction"><pre>test -&gt; ServiceGet -&gt; Empty(TechEmails) expectation</pre></td><td data-field="polarity" data-label="polarity"><pre>written expectation of emptiness</pre></td><td data-field="guard" data-label="guard"><pre>After the update flow; require.NoError(err) is written.</pre></td><td data-field="qualifier" data-label="qualifier"><pre>The assertion concerns the returned field; it does not equate YAML omission, an explicit empty list, and actual removal.</pre></td><td data-field="uncertainty" data-label="uncertainty"><pre>No execution or backend contract was used to confirm removal.</pre></td><td data-field="evidence_kind" data-label="evidence_kind"><pre>written test assertions</pre></td><td data-field="path" data-label="path"><pre>common/tests/service_opts_test.go</pre></td><td data-field="file_sha256" data-label="file_sha256"><pre>75475b07b529e79807959baac4e3a454e0403b83d49e30eebcad3bb49e4a6009</pre></td><td data-field="line_range" data-label="line_range"><pre>81-85</pre></td><td data-field="verbatim" data-label="verbatim"><pre>	// THEN
+	// Technical emails are removed from service
+	grafanaAvnUpdated, err := avnGen.ServiceGet(ctx, cfg.Project, name)
+	require.NoError(t, err)
+	assert.Empty(t, grafanaAvnUpdated.TechEmails)</pre></td></tr></tbody></table><footer>Static reading. Assertions are written expectations, not execution results or a normative API contract. Authorial equivalence of this English version is pending.</footer></body></html>

@@ -1,0 +1,694 @@
+{
+  "case_key": "17",
+  "case": "sambee-app/sambee#473",
+  "BASE_declared_as_recorded": "725ac17bcd5d57a4cf70128dfbaaae32d85eddbe",
+  "scope_translation": "Local operation order in Rust flush and written SQL-failure/pending-item-preservation test expectations",
+  "exclusions_translation": [
+    "Internal index rollback",
+    "Filesystem correctness",
+    "Connection with the React editor",
+    "Execution result"
+  ],
+  "reference_approved_original": false,
+  "exhaustive_original": false,
+  "translation_accepted_by_author": false,
+  "generation_input_allowed": false,
+  "items": [
+    {
+      "id": "EMSE-17-01",
+      "case_key": "17",
+      "source_original_item_sha256": "8526504266edde9dd3ad3adbf972fc79dc039d947884a7a4cb0e022da200c31e",
+      "source_FORM_pointer": "/cases/6/items/0",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "sustentada",
+      "final_author_label_English": "supported",
+      "original_proposed_label_English": "supported",
+      "kind_English": "static_relationship",
+      "proposition_translation": "In the flush loop, writer.mutate_observed_path(mutation)? precedes the byte reduction and pending.pop_front().",
+      "judgment_object_translation": "In the flush loop, writer.mutate_observed_path(mutation)? precedes the byte reduction and pending.pop_front().",
+      "source_proposal_reason_translation": "The textual order of operations is explicit.",
+      "restrictions_translation": "Does not describe the internal directory_index transaction or runtime success.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": null,
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "57cfa4cd93b359298e9384877800d2405d1fbdf4524ea4a06d7f50e05618c39e",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/decisions/emse-Sambee17-01-02-author-20261114-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "bb26c8d426a9f88d14cdff2d5caf8ab11dfd597019eb5e943a4ef43a0c30f61b",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": true,
+        "human_justification_translation": "The fallible mutate_observed_path call appears before the Remove/retain branch, subtraction from observations.bytes, and pending.pop_front; classification is restricted to the written local order.",
+        "human_justification_source_sha256": "202d7d61ef850b5778ee1762588e68d2f2f43b2b0b4e7e8589d67fdcffc18d6d",
+        "human_justification_source_binding": "INDEX39/records/38/confirmation/justification_exact",
+        "no_extra_justification_supplied": false,
+        "extra_human_limits_as_recorded": [
+          "No executed test or runtime success",
+          "No internal indexrollback orfilesystemcorrectness",
+          "No universalstatepreservation",
+          "No globalreference/corpusfreeze"
+        ]
+      },
+      "evidence_ids_verbatim": [
+        "EV-f0d4ed5048e86d5c"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-f0d4ed5048e86d5c",
+          "original_evidence_entry_sha256": "712efa38f83354c1261a1ed6b46d8a76d06a018d77e1f1bfc3c4fe72b87b2c35",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/17/companion/src-tauri/src/server/directory_manager.rs",
+          "file_sha256_as_recorded": "c4a7c19563bfe2da73f6fb6a844fece26b217582ad2baa288f8d6736eb32b9dd",
+          "line_start_original": 1509,
+          "line_end_original": 1524,
+          "original_quote_verbatim": "        for _ in 0..ROW_BATCH_SIZE {\n            let Some((_, mutation, bytes)) = observations.pending.front() else {\n                break;\n            };\n            writer.mutate_observed_path(mutation)?;\n            let bytes = *bytes;\n            if let DirectoryMutation::Remove { path } = mutation {\n                let prefix = format!(\"{path}/\");\n                let path = path.clone();\n                observations\n                    .issue_details\n                    .retain(|(parent, _code)| parent != &path && !parent.starts_with(&prefix));\n            }\n            observations.bytes -= bytes;\n            observations.pending.pop_front();\n        }",
+          "BASE_as_recorded": "725ac17bcd5d57a4cf70128dfbaaae32d85eddbe",
+          "original_locator_verbatim": {
+            "repo": "sambee-app/sambee",
+            "case": "sambee-app/sambee#473",
+            "BASE": "725ac17bcd5d57a4cf70128dfbaaae32d85eddbe",
+            "path": "companion/src-tauri/src/server/directory_manager.rs",
+            "archive_member": "BASE_sources/17/companion/src-tauri/src/server/directory_manager.rs",
+            "linhas": {
+              "inicio": 1509,
+              "fim": 1524
+            },
+            "SHA256": "c4a7c19563bfe2da73f6fb6a844fece26b217582ad2baa288f8d6736eb32b9dd",
+            "trecho_literal": "        for _ in 0..ROW_BATCH_SIZE {\n            let Some((_, mutation, bytes)) = observations.pending.front() else {\n                break;\n            };\n            writer.mutate_observed_path(mutation)?;\n            let bytes = *bytes;\n            if let DirectoryMutation::Remove { path } = mutation {\n                let prefix = format!(\"{path}/\");\n                let path = path.clone();\n                observations\n                    .issue_details\n                    .retain(|(parent, _code)| parent != &path && !parent.starts_with(&prefix));\n            }\n            observations.bytes -= bytes;\n            observations.pending.pop_front();\n        }",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    },
+    {
+      "id": "EMSE-17-02",
+      "case_key": "17",
+      "source_original_item_sha256": "2bbf3d3036c0544d951b1e1fa31591c869a3fd35705fd0b4cf95e29e8edeeb50",
+      "source_FORM_pointer": "/cases/6/items/1",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "sustentada",
+      "final_author_label_English": "supported",
+      "original_proposed_label_English": "supported",
+      "kind_English": "static_fact",
+      "proposition_translation": "For a Remove mutation, filtering issue_details by path/prefix follows the fallible mutate_observed_path call.",
+      "judgment_object_translation": "For a Remove mutation, filtering issue_details by path/prefix follows the fallible mutate_observed_path call.",
+      "source_proposal_reason_translation": "The retain call lies between the call and removal of the pending item.",
+      "restrictions_translation": "Not equivalent to proof of index rollback or filesystem correctness.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": null,
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "d84719750583a57c31d9ec0a9163774e81d7cdd4861816cee3ceb02ba2a2c6e6",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/decisions/emse-Sambee17-01-02-author-20261114-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "bb26c8d426a9f88d14cdff2d5caf8ab11dfd597019eb5e943a4ef43a0c30f61b",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": true,
+        "human_justification_translation": "The fallible mutate_observed_path call appears before the Remove/retain branch, subtraction from observations.bytes, and pending.pop_front; classification is restricted to the written local order.",
+        "human_justification_source_sha256": "202d7d61ef850b5778ee1762588e68d2f2f43b2b0b4e7e8589d67fdcffc18d6d",
+        "human_justification_source_binding": "INDEX39/records/39/confirmation/justification_exact",
+        "no_extra_justification_supplied": false,
+        "extra_human_limits_as_recorded": [
+          "No executed test or runtime success",
+          "No internal indexrollback orfilesystemcorrectness",
+          "No universalstatepreservation",
+          "No globalreference/corpusfreeze"
+        ]
+      },
+      "evidence_ids_verbatim": [
+        "EV-065c8cf3c8d6ae6d"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-065c8cf3c8d6ae6d",
+          "original_evidence_entry_sha256": "6dd27db3c601758cbea94ba9c2e602fdcbd58ec7ff5b19e6e121a2c5cc47cb81",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/17/companion/src-tauri/src/server/directory_manager.rs",
+          "file_sha256_as_recorded": "c4a7c19563bfe2da73f6fb6a844fece26b217582ad2baa288f8d6736eb32b9dd",
+          "line_start_original": 1513,
+          "line_end_original": 1523,
+          "original_quote_verbatim": "            writer.mutate_observed_path(mutation)?;\n            let bytes = *bytes;\n            if let DirectoryMutation::Remove { path } = mutation {\n                let prefix = format!(\"{path}/\");\n                let path = path.clone();\n                observations\n                    .issue_details\n                    .retain(|(parent, _code)| parent != &path && !parent.starts_with(&prefix));\n            }\n            observations.bytes -= bytes;\n            observations.pending.pop_front();",
+          "BASE_as_recorded": "725ac17bcd5d57a4cf70128dfbaaae32d85eddbe",
+          "original_locator_verbatim": {
+            "repo": "sambee-app/sambee",
+            "case": "sambee-app/sambee#473",
+            "BASE": "725ac17bcd5d57a4cf70128dfbaaae32d85eddbe",
+            "path": "companion/src-tauri/src/server/directory_manager.rs",
+            "archive_member": "BASE_sources/17/companion/src-tauri/src/server/directory_manager.rs",
+            "linhas": {
+              "inicio": 1513,
+              "fim": 1523
+            },
+            "SHA256": "c4a7c19563bfe2da73f6fb6a844fece26b217582ad2baa288f8d6736eb32b9dd",
+            "trecho_literal": "            writer.mutate_observed_path(mutation)?;\n            let bytes = *bytes;\n            if let DirectoryMutation::Remove { path } = mutation {\n                let prefix = format!(\"{path}/\");\n                let path = path.clone();\n                observations\n                    .issue_details\n                    .retain(|(parent, _code)| parent != &path && !parent.starts_with(&prefix));\n            }\n            observations.bytes -= bytes;\n            observations.pending.pop_front();",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    },
+    {
+      "id": "EMSE-17-03",
+      "case_key": "17",
+      "source_original_item_sha256": "278df8eb98305207b47d1db746f6353ece63a2cacf3c7f6a958adc59be456224",
+      "source_FORM_pointer": "/cases/6/items/2",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "sustentada",
+      "final_author_label_English": "supported",
+      "original_proposed_label_English": "supported",
+      "kind_English": "written_test_expectation",
+      "proposition_translation": "The issue_details_preserved_when_subtree_deletion_rolls_back test installs a failing SQL trigger and expects flush to return Err(IndexError::Sql(_)).",
+      "judgment_object_translation": "The issue_details_preserved_when_subtree_deletion_rolls_back test installs a failing SQL trigger and expects flush to return Err(IndexError::Sql(_)).",
+      "source_proposal_reason_translation": "The injection and matches! delimit the written scenario.",
+      "restrictions_translation": "SQL was not executed; the test name does not prove internal rollback.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": null,
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "70b6ce11723597edb3f1bf539bf3fd8ce5649d94dc256534ec070f5912f37252",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/production/deliveries/emse-author-inventory41-additive-20261117-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "e18739ba4fae08fc04dcb334fb0bd306b433b43b31bd6d734183a3e56d7c7260",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": false,
+        "human_justification_translation": null,
+        "human_justification_source_sha256": null,
+        "human_justification_source_binding": null,
+        "no_extra_justification_supplied": true,
+        "extra_human_limits_as_recorded": null
+      },
+      "evidence_ids_verbatim": [
+        "EV-2b169e0d059080ad",
+        "EV-49f1b0211441d6bc"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-2b169e0d059080ad",
+          "original_evidence_entry_sha256": "ff6ba730df9d518a1a4df07a1dfcde9522262a508f1fd0c950131e3967b2c89b",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/17/companion/src-tauri/src/server/directory_manager.rs",
+          "file_sha256_as_recorded": "c4a7c19563bfe2da73f6fb6a844fece26b217582ad2baa288f8d6736eb32b9dd",
+          "line_start_original": 3958,
+          "line_end_original": 3969,
+          "original_quote_verbatim": "    #[test]\n    fn issue_details_preserved_when_subtree_deletion_rolls_back() {\n        let temporary = tempfile::tempdir().unwrap();\n        let path = temporary.path().join(\"root\");\n        std::fs::create_dir_all(path.join(\"private/child\")).unwrap();\n        let manager = LocalDirectoryManager::new(temporary.path().join(\"storage\")).unwrap();\n        let source = LocalSource::new(path, manager.storage_directory());\n        source.scan(&manager.budget).unwrap();\n        let samples = HashSet::from([\n            (\"private\".to_owned(), \"access_denied\"),\n            (\"private/child\".to_owned(), \"access_denied\"),\n        ]);",
+          "BASE_as_recorded": "725ac17bcd5d57a4cf70128dfbaaae32d85eddbe",
+          "original_locator_verbatim": {
+            "repo": "sambee-app/sambee",
+            "case": "sambee-app/sambee#473",
+            "BASE": "725ac17bcd5d57a4cf70128dfbaaae32d85eddbe",
+            "path": "companion/src-tauri/src/server/directory_manager.rs",
+            "archive_member": "BASE_sources/17/companion/src-tauri/src/server/directory_manager.rs",
+            "linhas": {
+              "inicio": 3958,
+              "fim": 3969
+            },
+            "SHA256": "c4a7c19563bfe2da73f6fb6a844fece26b217582ad2baa288f8d6736eb32b9dd",
+            "trecho_literal": "    #[test]\n    fn issue_details_preserved_when_subtree_deletion_rolls_back() {\n        let temporary = tempfile::tempdir().unwrap();\n        let path = temporary.path().join(\"root\");\n        std::fs::create_dir_all(path.join(\"private/child\")).unwrap();\n        let manager = LocalDirectoryManager::new(temporary.path().join(\"storage\")).unwrap();\n        let source = LocalSource::new(path, manager.storage_directory());\n        source.scan(&manager.budget).unwrap();\n        let samples = HashSet::from([\n            (\"private\".to_owned(), \"access_denied\"),\n            (\"private/child\".to_owned(), \"access_denied\"),\n        ]);",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        },
+        {
+          "evidence_id": "EV-49f1b0211441d6bc",
+          "original_evidence_entry_sha256": "401420c06e2e0c81a03072195588904104e33a079c82f290bc1fe4e7256a92eb",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/17/companion/src-tauri/src/server/directory_manager.rs",
+          "file_sha256_as_recorded": "c4a7c19563bfe2da73f6fb6a844fece26b217582ad2baa288f8d6736eb32b9dd",
+          "line_start_original": 3981,
+          "line_end_original": 3985,
+          "original_quote_verbatim": "        let connection = open_directory_database(&source.index_path, OpenFlags::SQLITE_OPEN_READ_WRITE).unwrap();\n        connection.execute_batch(\n            \"CREATE TRIGGER reject_sample_deletion BEFORE DELETE ON directories WHEN OLD.path = 'private' BEGIN SELECT RAISE(ABORT, 'injected deletion failure'); END\",\n        ).unwrap();\n        assert!(matches!(source.flush(&manager.budget), Err(IndexError::Sql(_))));",
+          "BASE_as_recorded": "725ac17bcd5d57a4cf70128dfbaaae32d85eddbe",
+          "original_locator_verbatim": {
+            "repo": "sambee-app/sambee",
+            "case": "sambee-app/sambee#473",
+            "BASE": "725ac17bcd5d57a4cf70128dfbaaae32d85eddbe",
+            "path": "companion/src-tauri/src/server/directory_manager.rs",
+            "archive_member": "BASE_sources/17/companion/src-tauri/src/server/directory_manager.rs",
+            "linhas": {
+              "inicio": 3981,
+              "fim": 3985
+            },
+            "SHA256": "c4a7c19563bfe2da73f6fb6a844fece26b217582ad2baa288f8d6736eb32b9dd",
+            "trecho_literal": "        let connection = open_directory_database(&source.index_path, OpenFlags::SQLITE_OPEN_READ_WRITE).unwrap();\n        connection.execute_batch(\n            \"CREATE TRIGGER reject_sample_deletion BEFORE DELETE ON directories WHEN OLD.path = 'private' BEGIN SELECT RAISE(ABORT, 'injected deletion failure'); END\",\n        ).unwrap();\n        assert!(matches!(source.flush(&manager.budget), Err(IndexError::Sql(_))));",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    },
+    {
+      "id": "EMSE-17-04",
+      "case_key": "17",
+      "source_original_item_sha256": "7b48dfaeb8e400e2438cd3f01b7f0eb0cce6976e90051301874b236a758b99ca",
+      "source_FORM_pointer": "/cases/6/items/3",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "sustentada",
+      "final_author_label_English": "supported",
+      "original_proposed_label_English": "supported",
+      "kind_English": "written_test_expectation",
+      "proposition_translation": "After the flush call expected to fail, the test asserts that issue_details equals samples, pending is non-empty, and contains_directory for private/child is true.",
+      "judgment_object_translation": "After the flush call expected to fail, the test asserts that issue_details equals samples, pending is non-empty, and contains_directory for private/child is true.",
+      "source_proposal_reason_translation": "These are three distinct local observations asserted by the test.",
+      "restrictions_translation": "Does not generalize to all pending items, failures, or transactions.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": null,
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "988fc8de36600768fa7a2915191bccfda3a096535d9a5e29a0cfdd4b55311c92",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/production/deliveries/emse-author-inventory42-additive-20261117-v2/DECISAO.json",
+        "decision_document_sha256_as_recorded": "9de86a7e127505c815d0ad3a39b14fcb9de353ed4ba48d8a64e5ace125e82647",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": false,
+        "human_justification_translation": null,
+        "human_justification_source_sha256": null,
+        "human_justification_source_binding": null,
+        "no_extra_justification_supplied": true,
+        "extra_human_limits_as_recorded": null
+      },
+      "evidence_ids_verbatim": [
+        "EV-fc7ca7346a006fbf"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-fc7ca7346a006fbf",
+          "original_evidence_entry_sha256": "41d8a5dd02697a7c17f037f282f2b5d15badd521a186b418a7ec6f83b4d11a62",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/17/companion/src-tauri/src/server/directory_manager.rs",
+          "file_sha256_as_recorded": "c4a7c19563bfe2da73f6fb6a844fece26b217582ad2baa288f8d6736eb32b9dd",
+          "line_start_original": 3985,
+          "line_end_original": 3993,
+          "original_quote_verbatim": "        assert!(matches!(source.flush(&manager.budget), Err(IndexError::Sql(_))));\n        assert_eq!(lock(&source.observations).unwrap().issue_details, samples);\n        assert!(!lock(&source.observations).unwrap().pending.is_empty());\n        assert!(lock(&source.writer)\n            .unwrap()\n            .as_ref()\n            .unwrap()\n            .contains_directory(1, \"private/child\")\n            .unwrap());",
+          "BASE_as_recorded": "725ac17bcd5d57a4cf70128dfbaaae32d85eddbe",
+          "original_locator_verbatim": {
+            "repo": "sambee-app/sambee",
+            "case": "sambee-app/sambee#473",
+            "BASE": "725ac17bcd5d57a4cf70128dfbaaae32d85eddbe",
+            "path": "companion/src-tauri/src/server/directory_manager.rs",
+            "archive_member": "BASE_sources/17/companion/src-tauri/src/server/directory_manager.rs",
+            "linhas": {
+              "inicio": 3985,
+              "fim": 3993
+            },
+            "SHA256": "c4a7c19563bfe2da73f6fb6a844fece26b217582ad2baa288f8d6736eb32b9dd",
+            "trecho_literal": "        assert!(matches!(source.flush(&manager.budget), Err(IndexError::Sql(_))));\n        assert_eq!(lock(&source.observations).unwrap().issue_details, samples);\n        assert!(!lock(&source.observations).unwrap().pending.is_empty());\n        assert!(lock(&source.writer)\n            .unwrap()\n            .as_ref()\n            .unwrap()\n            .contains_directory(1, \"private/child\")\n            .unwrap());",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    },
+    {
+      "id": "EMSE-17-05",
+      "case_key": "17",
+      "source_original_item_sha256": "fffff2afdfc9a24800be47a68011e67dad27787d2e12777623237cbf5c04411c",
+      "source_FORM_pointer": "/cases/6/items/4",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "sustentada",
+      "final_author_label_English": "supported",
+      "original_proposed_label_English": "supported",
+      "kind_English": "written_test_expectation",
+      "proposition_translation": "After removing the trigger, the test calls flush with unwrap and asserts that issue_details is empty.",
+      "judgment_object_translation": "After removing the trigger, the test calls flush with unwrap and asserts that issue_details is empty.",
+      "source_proposal_reason_translation": "The second phase has an explicit expectation.",
+      "restrictions_translation": "Not confirmation of execution or elimination of every possible error.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": null,
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "640450ae9721bba0f21395d9eacd55e09c4370a9f34601b8a189c39efc779cc6",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/production/deliveries/emse-author-inventory43-additive-20261117-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "211f9561e805ecc1699134afd2c5375eacf393d074aab033ccef99e0eff3a61c",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": false,
+        "human_justification_translation": null,
+        "human_justification_source_sha256": null,
+        "human_justification_source_binding": null,
+        "no_extra_justification_supplied": true,
+        "extra_human_limits_as_recorded": null
+      },
+      "evidence_ids_verbatim": [
+        "EV-4de4583389a8b620"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-4de4583389a8b620",
+          "original_evidence_entry_sha256": "4f4417a5392bd0d279b2cf567a8743ea52d977daa2fa8a3d33186ee964f1f455",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/17/companion/src-tauri/src/server/directory_manager.rs",
+          "file_sha256_as_recorded": "c4a7c19563bfe2da73f6fb6a844fece26b217582ad2baa288f8d6736eb32b9dd",
+          "line_start_original": 3994,
+          "line_end_original": 3997,
+          "original_quote_verbatim": "        connection.execute_batch(\"DROP TRIGGER reject_sample_deletion\").unwrap();\n        source.flush(&manager.budget).unwrap();\n        assert!(lock(&source.observations).unwrap().issue_details.is_empty());\n    }",
+          "BASE_as_recorded": "725ac17bcd5d57a4cf70128dfbaaae32d85eddbe",
+          "original_locator_verbatim": {
+            "repo": "sambee-app/sambee",
+            "case": "sambee-app/sambee#473",
+            "BASE": "725ac17bcd5d57a4cf70128dfbaaae32d85eddbe",
+            "path": "companion/src-tauri/src/server/directory_manager.rs",
+            "archive_member": "BASE_sources/17/companion/src-tauri/src/server/directory_manager.rs",
+            "linhas": {
+              "inicio": 3994,
+              "fim": 3997
+            },
+            "SHA256": "c4a7c19563bfe2da73f6fb6a844fece26b217582ad2baa288f8d6736eb32b9dd",
+            "trecho_literal": "        connection.execute_batch(\"DROP TRIGGER reject_sample_deletion\").unwrap();\n        source.flush(&manager.budget).unwrap();\n        assert!(lock(&source.observations).unwrap().issue_details.is_empty());\n    }",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    },
+    {
+      "id": "EMSE-17-06",
+      "case_key": "17",
+      "source_original_item_sha256": "fe15098e618ffa7c8476409edb8a922eed1fdce901342b1de0f95841007804c0",
+      "source_FORM_pointer": "/cases/6/items/5",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "sustentada",
+      "final_author_label_English": "supported",
+      "original_proposed_label_English": "supported",
+      "kind_English": "bounded_gap_observation",
+      "proposition_translation": "The cited local flush body and SQL scenario do not expose the writer's internal transactional mechanism or formulate a universal index rollback contract.",
+      "judgment_object_translation": "The cited local flush body and SQL scenario do not expose the writer's internal transactional mechanism or formulate a universal index rollback contract.",
+      "source_proposal_reason_translation": "The body calls writer.mutate_observed_path with ?; the scenario injects a trigger and asserts particular observations. It contains neither the transaction implementation nor a universal contract.",
+      "restrictions_translation": "Does not extend the excerpt to the React editor; a TextEditor connection is not demonstrated.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": "OPEN",
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "09d5ee13da4b5b89955af363975b96fb8b33d82149400397032e8d11fc3bc970",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/production/deliveries/emse-author-inventory44-additive-20261117-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "b63c0ee6d3ed98da013d6b7f30d7ecde1b4cc4829151f9aed104fc8a969b71b9",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": false,
+        "human_justification_translation": null,
+        "human_justification_source_sha256": null,
+        "human_justification_source_binding": null,
+        "no_extra_justification_supplied": true,
+        "extra_human_limits_as_recorded": null
+      },
+      "evidence_ids_verbatim": [
+        "EV-f0d4ed5048e86d5c",
+        "EV-017f37a8018202aa"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-f0d4ed5048e86d5c",
+          "original_evidence_entry_sha256": "712efa38f83354c1261a1ed6b46d8a76d06a018d77e1f1bfc3c4fe72b87b2c35",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/17/companion/src-tauri/src/server/directory_manager.rs",
+          "file_sha256_as_recorded": "c4a7c19563bfe2da73f6fb6a844fece26b217582ad2baa288f8d6736eb32b9dd",
+          "line_start_original": 1509,
+          "line_end_original": 1524,
+          "original_quote_verbatim": "        for _ in 0..ROW_BATCH_SIZE {\n            let Some((_, mutation, bytes)) = observations.pending.front() else {\n                break;\n            };\n            writer.mutate_observed_path(mutation)?;\n            let bytes = *bytes;\n            if let DirectoryMutation::Remove { path } = mutation {\n                let prefix = format!(\"{path}/\");\n                let path = path.clone();\n                observations\n                    .issue_details\n                    .retain(|(parent, _code)| parent != &path && !parent.starts_with(&prefix));\n            }\n            observations.bytes -= bytes;\n            observations.pending.pop_front();\n        }",
+          "BASE_as_recorded": "725ac17bcd5d57a4cf70128dfbaaae32d85eddbe",
+          "original_locator_verbatim": {
+            "repo": "sambee-app/sambee",
+            "case": "sambee-app/sambee#473",
+            "BASE": "725ac17bcd5d57a4cf70128dfbaaae32d85eddbe",
+            "path": "companion/src-tauri/src/server/directory_manager.rs",
+            "archive_member": "BASE_sources/17/companion/src-tauri/src/server/directory_manager.rs",
+            "linhas": {
+              "inicio": 1509,
+              "fim": 1524
+            },
+            "SHA256": "c4a7c19563bfe2da73f6fb6a844fece26b217582ad2baa288f8d6736eb32b9dd",
+            "trecho_literal": "        for _ in 0..ROW_BATCH_SIZE {\n            let Some((_, mutation, bytes)) = observations.pending.front() else {\n                break;\n            };\n            writer.mutate_observed_path(mutation)?;\n            let bytes = *bytes;\n            if let DirectoryMutation::Remove { path } = mutation {\n                let prefix = format!(\"{path}/\");\n                let path = path.clone();\n                observations\n                    .issue_details\n                    .retain(|(parent, _code)| parent != &path && !parent.starts_with(&prefix));\n            }\n            observations.bytes -= bytes;\n            observations.pending.pop_front();\n        }",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        },
+        {
+          "evidence_id": "EV-017f37a8018202aa",
+          "original_evidence_entry_sha256": "df7d83f5b29a449b9fe5df24e22c02b0d835e1de4a7e9d25a8bb12a38f524f2e",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/17/companion/src-tauri/src/server/directory_manager.rs",
+          "file_sha256_as_recorded": "c4a7c19563bfe2da73f6fb6a844fece26b217582ad2baa288f8d6736eb32b9dd",
+          "line_start_original": 3981,
+          "line_end_original": 3997,
+          "original_quote_verbatim": "        let connection = open_directory_database(&source.index_path, OpenFlags::SQLITE_OPEN_READ_WRITE).unwrap();\n        connection.execute_batch(\n            \"CREATE TRIGGER reject_sample_deletion BEFORE DELETE ON directories WHEN OLD.path = 'private' BEGIN SELECT RAISE(ABORT, 'injected deletion failure'); END\",\n        ).unwrap();\n        assert!(matches!(source.flush(&manager.budget), Err(IndexError::Sql(_))));\n        assert_eq!(lock(&source.observations).unwrap().issue_details, samples);\n        assert!(!lock(&source.observations).unwrap().pending.is_empty());\n        assert!(lock(&source.writer)\n            .unwrap()\n            .as_ref()\n            .unwrap()\n            .contains_directory(1, \"private/child\")\n            .unwrap());\n        connection.execute_batch(\"DROP TRIGGER reject_sample_deletion\").unwrap();\n        source.flush(&manager.budget).unwrap();\n        assert!(lock(&source.observations).unwrap().issue_details.is_empty());\n    }",
+          "BASE_as_recorded": "725ac17bcd5d57a4cf70128dfbaaae32d85eddbe",
+          "original_locator_verbatim": {
+            "repo": "sambee-app/sambee",
+            "case": "sambee-app/sambee#473",
+            "BASE": "725ac17bcd5d57a4cf70128dfbaaae32d85eddbe",
+            "path": "companion/src-tauri/src/server/directory_manager.rs",
+            "archive_member": "BASE_sources/17/companion/src-tauri/src/server/directory_manager.rs",
+            "linhas": {
+              "inicio": 3981,
+              "fim": 3997
+            },
+            "SHA256": "c4a7c19563bfe2da73f6fb6a844fece26b217582ad2baa288f8d6736eb32b9dd",
+            "trecho_literal": "        let connection = open_directory_database(&source.index_path, OpenFlags::SQLITE_OPEN_READ_WRITE).unwrap();\n        connection.execute_batch(\n            \"CREATE TRIGGER reject_sample_deletion BEFORE DELETE ON directories WHEN OLD.path = 'private' BEGIN SELECT RAISE(ABORT, 'injected deletion failure'); END\",\n        ).unwrap();\n        assert!(matches!(source.flush(&manager.budget), Err(IndexError::Sql(_))));\n        assert_eq!(lock(&source.observations).unwrap().issue_details, samples);\n        assert!(!lock(&source.observations).unwrap().pending.is_empty());\n        assert!(lock(&source.writer)\n            .unwrap()\n            .as_ref()\n            .unwrap()\n            .contains_directory(1, \"private/child\")\n            .unwrap());\n        connection.execute_batch(\"DROP TRIGGER reject_sample_deletion\").unwrap();\n        source.flush(&manager.budget).unwrap();\n        assert!(lock(&source.observations).unwrap().issue_details.is_empty());\n    }",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    },
+    {
+      "id": "EMSE-17-07",
+      "case_key": "17",
+      "source_original_item_sha256": "3aa96ce6f6c3fd8c53679e9024255003126a48442194a1db45888a0526457faf",
+      "source_FORM_pointer": "/cases/6/items/6",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "sustentada",
+      "final_author_label_English": "supported",
+      "original_proposed_label_English": "supported",
+      "kind_English": "static_conditional_hypothesis",
+      "proposition_translation": "Moving pop_front before the fallible operation may affect the pending-item preservation expected in the SQL scenario.",
+      "judgment_object_translation": "Moving pop_front before the fallible operation may affect the pending-item preservation expected in the SQL scenario.",
+      "source_proposal_reason_translation": "The fallible operation precedes pop_front; removing the item earlier may change the pending item available if the operation returns an error. The scenario observes non-empty pending. This change was not executed.",
+      "restrictions_translation": "No mutation was made or executed; no inference of observed causality.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": null,
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "3575ff2eecf9cac3ee5dd426b4812b9bbd3beffe58f1bf11c8b633745fb5722a",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/production/deliveries/emse-author-inventory45-additive-20261117-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "e38e10896b29724005d7453bd9089a1fa8f0024dbfa6922f9b84600f7dd58a13",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": false,
+        "human_justification_translation": null,
+        "human_justification_source_sha256": null,
+        "human_justification_source_binding": null,
+        "no_extra_justification_supplied": true,
+        "extra_human_limits_as_recorded": null
+      },
+      "evidence_ids_verbatim": [
+        "EV-f0d4ed5048e86d5c",
+        "EV-b84a0ff8ef9bcb41"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-f0d4ed5048e86d5c",
+          "original_evidence_entry_sha256": "712efa38f83354c1261a1ed6b46d8a76d06a018d77e1f1bfc3c4fe72b87b2c35",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/17/companion/src-tauri/src/server/directory_manager.rs",
+          "file_sha256_as_recorded": "c4a7c19563bfe2da73f6fb6a844fece26b217582ad2baa288f8d6736eb32b9dd",
+          "line_start_original": 1509,
+          "line_end_original": 1524,
+          "original_quote_verbatim": "        for _ in 0..ROW_BATCH_SIZE {\n            let Some((_, mutation, bytes)) = observations.pending.front() else {\n                break;\n            };\n            writer.mutate_observed_path(mutation)?;\n            let bytes = *bytes;\n            if let DirectoryMutation::Remove { path } = mutation {\n                let prefix = format!(\"{path}/\");\n                let path = path.clone();\n                observations\n                    .issue_details\n                    .retain(|(parent, _code)| parent != &path && !parent.starts_with(&prefix));\n            }\n            observations.bytes -= bytes;\n            observations.pending.pop_front();\n        }",
+          "BASE_as_recorded": "725ac17bcd5d57a4cf70128dfbaaae32d85eddbe",
+          "original_locator_verbatim": {
+            "repo": "sambee-app/sambee",
+            "case": "sambee-app/sambee#473",
+            "BASE": "725ac17bcd5d57a4cf70128dfbaaae32d85eddbe",
+            "path": "companion/src-tauri/src/server/directory_manager.rs",
+            "archive_member": "BASE_sources/17/companion/src-tauri/src/server/directory_manager.rs",
+            "linhas": {
+              "inicio": 1509,
+              "fim": 1524
+            },
+            "SHA256": "c4a7c19563bfe2da73f6fb6a844fece26b217582ad2baa288f8d6736eb32b9dd",
+            "trecho_literal": "        for _ in 0..ROW_BATCH_SIZE {\n            let Some((_, mutation, bytes)) = observations.pending.front() else {\n                break;\n            };\n            writer.mutate_observed_path(mutation)?;\n            let bytes = *bytes;\n            if let DirectoryMutation::Remove { path } = mutation {\n                let prefix = format!(\"{path}/\");\n                let path = path.clone();\n                observations\n                    .issue_details\n                    .retain(|(parent, _code)| parent != &path && !parent.starts_with(&prefix));\n            }\n            observations.bytes -= bytes;\n            observations.pending.pop_front();\n        }",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        },
+        {
+          "evidence_id": "EV-b84a0ff8ef9bcb41",
+          "original_evidence_entry_sha256": "67e3421458a9bcd5b7b3b32dc6d0ad4c9356e3d76481bbeb57587368614f9658",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/17/companion/src-tauri/src/server/directory_manager.rs",
+          "file_sha256_as_recorded": "c4a7c19563bfe2da73f6fb6a844fece26b217582ad2baa288f8d6736eb32b9dd",
+          "line_start_original": 3985,
+          "line_end_original": 3987,
+          "original_quote_verbatim": "        assert!(matches!(source.flush(&manager.budget), Err(IndexError::Sql(_))));\n        assert_eq!(lock(&source.observations).unwrap().issue_details, samples);\n        assert!(!lock(&source.observations).unwrap().pending.is_empty());",
+          "BASE_as_recorded": "725ac17bcd5d57a4cf70128dfbaaae32d85eddbe",
+          "original_locator_verbatim": {
+            "repo": "sambee-app/sambee",
+            "case": "sambee-app/sambee#473",
+            "BASE": "725ac17bcd5d57a4cf70128dfbaaae32d85eddbe",
+            "path": "companion/src-tauri/src/server/directory_manager.rs",
+            "archive_member": "BASE_sources/17/companion/src-tauri/src/server/directory_manager.rs",
+            "linhas": {
+              "inicio": 3985,
+              "fim": 3987
+            },
+            "SHA256": "c4a7c19563bfe2da73f6fb6a844fece26b217582ad2baa288f8d6736eb32b9dd",
+            "trecho_literal": "        assert!(matches!(source.flush(&manager.budget), Err(IndexError::Sql(_))));\n        assert_eq!(lock(&source.observations).unwrap().issue_details, samples);\n        assert!(!lock(&source.observations).unwrap().pending.is_empty());",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "answer_id": "CASE16-C1-T",
+  "repository_case": "CASE16",
+  "condition": "C1-T",
+  "answer_sha256": "902a83bee2f10172e0c7f362016e8f1e65719944feda875bb05b19ff2456f103",
+  "original_assessment_slot": "CASE16-R1-P4",
+  "complete_positions_with_identical_answer": [
+    "CASE16-R1-P4",
+    "CASE16-R2-P3",
+    "CASE16-R3-P2"
+  ],
+  "item_judgments": [
+    {
+      "item_id": "EMSE-16-01",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [
+        1,
+        4
+      ],
+      "reason": "Omits the import, superclass call and last-run list access."
+    },
+    {
+      "item_id": "EMSE-16-02",
+      "stance": "SUPPORTED",
+      "answer_lines_as_recorded": [
+        4,
+        5,
+        15,
+        16
+      ],
+      "reason": "States the pre-existing-task guard and clearing and breaking for a missing time."
+    },
+    {
+      "item_id": "EMSE-16-03",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        7,
+        24,
+        30
+      ],
+      "reason": "Gives an overlap discussion and names but omits time calculation and misstates the comparison controlling inputs."
+    },
+    {
+      "item_id": "EMSE-16-04",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "reason": "Gives count, names and main links but omits the loop exclusion and per-task link counts."
+    },
+    {
+      "item_id": "EMSE-16-05",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        10,
+        11,
+        19,
+        20
+      ],
+      "reason": "Gives both expectations with the predefined name, but does not identify the single-field removal."
+    },
+    {
+      "item_id": "EMSE-16-06",
+      "stance": "SUPPORTED",
+      "answer_lines_as_recorded": [
+        28,
+        29,
+        30,
+        31,
+        32,
+        35,
+        38
+      ],
+      "reason": "Lists what the test checks and says suitability of the timing tolerance is unverified even in the fixtures."
+    },
+    {
+      "item_id": "EMSE-16-07",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [
+        7,
+        23,
+        24,
+        38
+      ],
+      "reason": "Does not state a consequence of changing the condition or input assignment."
+    }
+  ],
+  "whole_answer_ratings": [
+    {
+      "dimension": "traceability",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        5,
+        6,
+        7,
+        8,
+        11,
+        15,
+        17,
+        20,
+        28
+      ],
+      "reason": "The key guard and serial-test ranges are recoverable, with imprecise locators for several claims."
+    },
+    {
+      "dimension": "fidelity",
+      "score": 0,
+      "answer_lines_as_recorded": [
+        7,
+        23,
+        24,
+        28,
+        35
+      ],
+      "reason": "Incorrectly makes equality or time overlap the sole condition for chaining."
+    },
+    {
+      "dimension": "coverage",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        5,
+        7,
+        11,
+        15,
+        20,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "reason": "Covers the guard and some assertions and omits count qualifiers, read paths and the change hypothesis."
+    },
+    {
+      "dimension": "clarity",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        7,
+        22,
+        24,
+        35,
+        38,
+        41
+      ],
+      "reason": "Useful sections separate tasks from assertions, with an ambiguous account of time overlap."
+    }
+  ]
+}

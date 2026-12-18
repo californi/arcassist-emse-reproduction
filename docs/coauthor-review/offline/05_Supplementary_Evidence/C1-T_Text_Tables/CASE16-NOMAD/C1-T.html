@@ -1,0 +1,169 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Case 16 — English propositions</title><style>body{font:17px/1.45 monospace;color:#111;background:white;margin:24px}h1{font-size:22px}table,tbody{display:block}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}tr[data-proposition-id]{display:block;border:1px solid #111;margin:24px 0;padding:16px;max-width:1300px}td{display:grid;grid-template-columns:230px 1fr;border-top:1px solid #ddd;padding:8px 0}td::before{content:attr(data-label);padding-right:16px}pre{font:inherit;tab-size:4;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}footer{max-width:1200px}</style></head><body><h1>Case 16 / C1-T and C1-V candidates; not adopted or frozen.</h1><p>IDs, order, columns, and borders only locate propositions; they add no relations.</p><table id="propositions"><thead><tr><th>id</th><th>proposition</th><th>direction</th><th>polarity</th><th>guard</th><th>qualifier</th><th>uncertainty</th><th>evidence_kind</th><th>path</th><th>repository_path</th><th>file_sha256</th><th>original_file_sha256_as_recorded</th><th>line_range</th><th>verbatim</th></tr></thead><tbody><tr data-proposition-id="P01"><td data-field="id" data-label="id"><pre>P01</pre></td><td data-field="proposition" data-label="proposition"><pre>normalize calls super, initializes lists, and tries to read calculation/system/method from the last run; it returns if there are no calculations.</pre></td><td data-field="direction" data-label="direction"><pre>SimulationWorkflow.normalize -&gt; super.normalize; archive.run[-1] -&gt; lists</pre></td><td data-field="polarity" data-label="polarity"><pre>conditionally positive; returns if the list is empty</pre></td><td data-field="guard" data-label="guard"><pre>try/except; if not self._calculations:return</pre></td><td data-field="qualifier" data-label="qualifier"><pre>The exception only logs a warning and proceeds to the guard; this does not demonstrate a simulation.</pre></td><td data-field="uncertainty" data-label="uncertainty"><pre>No actual normalized file or scientific execution.</pre></td><td data-field="evidence_kind" data-label="evidence_kind"><pre>written code</pre></td><td data-field="path" data-label="path"><pre>common/simulationworkflowschema/general.py</pre></td><td data-field="repository_path" data-label="repository_path"><pre>simulationworkflowschema/general.py</pre></td><td data-field="file_sha256" data-label="file_sha256"><pre>d84ccdbef9eb0dd0cd52e5c1dcef43d22a9e8504d4f8b65c6006eb4bd74f57a9</pre></td><td data-field="original_file_sha256_as_recorded" data-label="original_file_sha256_as_recorded"><pre>d84ccdbef9eb0dd0cd52e5c1dcef43d22a9e8504d4f8b65c6006eb4bd74f57a9</pre></td><td data-field="line_range" data-label="line_range"><pre>128-143</pre></td><td data-field="verbatim" data-label="verbatim"><pre>128:     def normalize(self, archive, logger):
+129:         super().normalize(archive, logger)
+130: 
+131:         self._calculations: list[ArchiveSection] = []  # noqa
+132:         self._systems: list[ArchiveSection] = []  # noqa
+133:         self._methods: list[ArchiveSection] = []  # noqa
+134:         try:
+135:             self._calculations = archive.run[-1].calculation
+136:             self._systems = archive.run[-1].system
+137:             self._methods = archive.run[-1].method
+138:         except Exception:
+139:             logger.warning(&#x27;System, method and calculation required for normalization.&#x27;)
+140:             pass
+141: 
+142:         if not self._calculations:
+143:             return</pre></td></tr><tr data-proposition-id="P02"><td data-field="id" data-label="id"><pre>P02</pre></td><td data-field="proposition" data-label="proposition"><pre>Only if inputs/outputs are empty, it creates system/method links and last-calculation/results links when present.</pre></td><td data-field="direction" data-label="direction"><pre>workflow.inputs/outputs &lt;- Link(section=source)</pre></td><td data-field="polarity" data-label="polarity"><pre>conditionally positive; existing-list preservation by guard</pre></td><td data-field="guard" data-label="guard"><pre>if not self.inputs; if self._systems; method is not None; if not self.outputs</pre></td><td data-field="qualifier" data-label="qualifier"><pre>The guard does not mean that preexisting links are validated.</pre></td><td data-field="uncertainty" data-label="uncertainty"><pre>Reference resolution and physical results are not validated.</pre></td><td data-field="evidence_kind" data-label="evidence_kind"><pre>written code</pre></td><td data-field="path" data-label="path"><pre>common/simulationworkflowschema/general.py</pre></td><td data-field="repository_path" data-label="repository_path"><pre>simulationworkflowschema/general.py</pre></td><td data-field="file_sha256" data-label="file_sha256"><pre>d84ccdbef9eb0dd0cd52e5c1dcef43d22a9e8504d4f8b65c6006eb4bd74f57a9</pre></td><td data-field="original_file_sha256_as_recorded" data-label="original_file_sha256_as_recorded"><pre>d84ccdbef9eb0dd0cd52e5c1dcef43d22a9e8504d4f8b65c6006eb4bd74f57a9</pre></td><td data-field="line_range" data-label="line_range"><pre>145-174</pre></td><td data-field="verbatim" data-label="verbatim"><pre>145:         if not self.inputs:
+146:             if self._systems:
+147:                 self.m_add_sub_section(
+148:                     Workflow.inputs,
+149:                     Link(name=INPUT_SYSTEM_NAME, section=self._systems[0]),
+150:                 )
+151: 
+152:             if self.method is not None:
+153:                 self.m_add_sub_section(
+154:                     Workflow.inputs,
+155:                     Link(name=WORKFLOW_METHOD_NAME, section=self.method),
+156:                 )
+157: 
+158:         for link in self.inputs:
+159:             if isinstance(link.section, System):
+160:                 self.input_structure = link.section
+161:                 break
+162: 
+163:         if not self.outputs:
+164:             if self._calculations:
+165:                 self.m_add_sub_section(
+166:                     Workflow.outputs,
+167:                     Link(name=OUTPUT_CALCULATION_NAME, section=self._calculations[-1]),
+168:                 )
+169: 
+170:             if self.results is not None:
+171:                 self.m_add_sub_section(
+172:                     Workflow.outputs,
+173:                     Link(name=WORKFLOW_RESULTS_NAME, section=self.results),
+174:                 )</pre></td></tr><tr data-proposition-id="P03"><td data-field="id" data-label="id"><pre>P03</pre></td><td data-field="proposition" data-label="proposition"><pre>It starts construction only without existing tasks; if a calculation lacks time_physical or time_calculation, it clears local tasks and stops; times guide chaining.</pre></td><td data-field="direction" data-label="direction"><pre>calculations -&gt; local tasks -&gt; conditional inputs</pre></td><td data-field="polarity" data-label="polarity"><pre>negative for missing time; conditionally positive for creation</pre></td><td data-field="guard" data-label="guard"><pre>if not self.tasks; time_physical is None or time_calculation is None; start_time and np.isclose</pre></td><td data-field="qualifier" data-label="qualifier"><pre>Written behavior; the serial comment is not observed parallel execution.</pre></td><td data-field="uncertainty" data-label="uncertainty"><pre>Libraries and np.isclose tolerance have not been executed or extended.</pre></td><td data-field="evidence_kind" data-label="evidence_kind"><pre>written code</pre></td><td data-field="path" data-label="path"><pre>common/simulationworkflowschema/general.py</pre></td><td data-field="repository_path" data-label="repository_path"><pre>simulationworkflowschema/general.py</pre></td><td data-field="file_sha256" data-label="file_sha256"><pre>d84ccdbef9eb0dd0cd52e5c1dcef43d22a9e8504d4f8b65c6006eb4bd74f57a9</pre></td><td data-field="original_file_sha256_as_recorded" data-label="original_file_sha256_as_recorded"><pre>d84ccdbef9eb0dd0cd52e5c1dcef43d22a9e8504d4f8b65c6006eb4bd74f57a9</pre></td><td data-field="line_range" data-label="line_range"><pre>176-205</pre></td><td data-field="verbatim" data-label="verbatim"><pre>176:         if not self.tasks:
+177:             current_step = 1
+178:             current_time = None
+179:             inputs = []
+180:             add_inputs, add_outputs = False, False
+181:             tasks = []
+182:             for n, calc in enumerate(self._calculations):
+183:                 if calc.time_physical is None or calc.time_calculation is None:
+184:                     # all calculation sections should have time info inorder to create workflow tasks
+185:                     tasks = []
+186:                     break
+187: 
+188:                 task = Task(outputs=[Link(name=OUTPUT_CALCULATION_NAME, section=calc)])
+189:                 # successive tasks in serial if overlap in time duration exists
+190:                 if current_time is None:
+191:                     current_time = calc.time_physical
+192:                 start_time = calc.time_physical - calc.time_calculation
+193:                 if start_time and (
+194:                     start_time &gt; current_time or np.isclose(start_time, current_time)
+195:                 ):
+196:                     task.inputs = inputs
+197:                     inputs = []
+198:                     current_step += 1
+199:                 else:
+200:                     if tasks:
+201:                         for input in tasks[-1].inputs:
+202:                             if input.name == INPUT_METHOD_NAME:
+203:                                 continue
+204:                             task.m_add_sub_section(Task.inputs, input)
+205:                 if calc.method_ref:</pre></td></tr><tr data-proposition-id="P04"><td data-field="id" data-label="id"><pre>P04</pre></td><td data-field="proposition" data-label="proposition"><pre>It assigns method/system links and Step names, adds boundary inputs/outputs under guards, and finally sets self.tasks=tasks.</pre></td><td data-field="direction" data-label="direction"><pre>calc/links -&gt; task -&gt; workflow.tasks; workflow.inputs -&gt; task.inputs</pre></td><td data-field="polarity" data-label="polarity"><pre>conditionally positive</pre></td><td data-field="guard" data-label="guard"><pre>method_ref/system_ref;first calculation/last;names Step 1/Step current_step</pre></td><td data-field="qualifier" data-label="qualifier"><pre>The local list, names, and links are routine declarations, not scientific validity.</pre></td><td data-field="uncertainty" data-label="uncertainty"><pre>No simulation is observed, and no guarantee covers all schemas.</pre></td><td data-field="evidence_kind" data-label="evidence_kind"><pre>written code</pre></td><td data-field="path" data-label="path"><pre>common/simulationworkflowschema/general.py</pre></td><td data-field="repository_path" data-label="repository_path"><pre>simulationworkflowschema/general.py</pre></td><td data-field="file_sha256" data-label="file_sha256"><pre>d84ccdbef9eb0dd0cd52e5c1dcef43d22a9e8504d4f8b65c6006eb4bd74f57a9</pre></td><td data-field="original_file_sha256_as_recorded" data-label="original_file_sha256_as_recorded"><pre>d84ccdbef9eb0dd0cd52e5c1dcef43d22a9e8504d4f8b65c6006eb4bd74f57a9</pre></td><td data-field="line_range" data-label="line_range"><pre>205-241</pre></td><td data-field="verbatim" data-label="verbatim"><pre>205:                 if calc.method_ref:
+206:                     task.m_add_sub_section(
+207:                         Task.inputs,
+208:                         Link(name=INPUT_METHOD_NAME, section=calc.method_ref),
+209:                     )
+210:                 if calc.system_ref:
+211:                     inputs.append(Link(name=INPUT_SYSTEM_NAME, section=calc.system_ref))
+212:                     task.m_add_sub_section(
+213:                         Task.outputs,
+214:                         Link(name=OUTPUT_SYSTEM_NAME, section=calc.system_ref),
+215:                     )
+216:                 else:
+217:                     inputs.append(Link(name=INPUT_CALCULATION_NAME, section=calc))
+218:                 task.name = f&#x27;Step {current_step}&#x27;
+219:                 tasks.append(task)
+220:                 current_time = max(current_time, calc.time_physical)
+221:                 # add input if first calc in tasks
+222:                 add_inputs = add_inputs or n == 0
+223:                 # add output if last calc in tasks
+224:                 add_outputs = add_outputs or n == len(self._calculations) - 1
+225:             for task in tasks:
+226:                 # add workflow inputs to first parallel tasks
+227:                 if task.name == &#x27;Step 1&#x27; and add_inputs:
+228:                     task.inputs.extend(
+229:                         [input for input in self.inputs if input not in task.inputs]
+230:                     )
+231:                 # add outputs of last parallel tasks to workflow outputs
+232:                 if task.name == f&#x27;Step {current_step}&#x27; and add_outputs:
+233:                     self.outputs.extend(
+234:                         [
+235:                             output
+236:                             for output in task.outputs
+237:                             if output not in self.outputs
+238:                         ]
+239:                     )
+240: 
+241:             self.tasks = tasks</pre></td></tr><tr data-proposition-id="P05"><td data-field="id" data-label="id"><pre>P05</pre></td><td data-field="proposition" data-label="proposition"><pre>The serial fixture uses 10 calculations with times; test_tasks_serial contains 10 tasks, Step names, one input/one output, chaining, and boundary links.</pre></td><td data-field="direction" data-label="direction"><pre>fixture -&gt; normalize -&gt; tasks/links expectations</pre></td><td data-field="polarity" data-label="polarity"><pre>positive: assertions of counts, names, and equality</pre></td><td data-field="guard" data-label="guard"><pre>t=1..10;time_calculation=1;loop workflow.tasks[:-1]</pre></td><td data-field="qualifier" data-label="qualifier"><pre>The same assertion does not state the name and cardinality for the last item outside the loop.</pre></td><td data-field="uncertainty" data-label="uncertainty"><pre>Written assertions are not test results.</pre></td><td data-field="evidence_kind" data-label="evidence_kind"><pre>written fixture and test assertions</pre></td><td data-field="path" data-label="path"><pre>common/tests/test_simulationworkflowschema.py</pre></td><td data-field="repository_path" data-label="repository_path"><pre>tests/test_simulationworkflowschema.py</pre></td><td data-field="file_sha256" data-label="file_sha256"><pre>428bad7a9913bdc5d254f8726c2f2543d98f01eac337eb19ff278a71c8461650</pre></td><td data-field="original_file_sha256_as_recorded" data-label="original_file_sha256_as_recorded"><pre>428bad7a9913bdc5d254f8726c2f2543d98f01eac337eb19ff278a71c8461650</pre></td><td data-field="line_range" data-label="line_range"><pre>759-796</pre></td><td data-field="verbatim" data-label="verbatim"><pre>759:     n_calc = 10
+760: 
+761:     @pytest.fixture(autouse=True)
+762:     def serial_simulation(self) -&gt; EntryArchive:
+763:         &quot;&quot;&quot;
+764:         Simulation with calculations done in serial.
+765:         &quot;&quot;&quot;
+766:         archive = EntryArchive()
+767:         archive.metadata = EntryMetadata(entry_type=&#x27;Workflow&#x27;)
+768:         archive.workflow2 = SimulationWorkflow(
+769:             method=SimulationWorkflowMethod(), results=SimulationWorkflowResults()
+770:         )
+771: 
+772:         archive.run.append(
+773:             Run(
+774:                 calculation=[
+775:                     Calculation(time_physical=t, time_calculation=1)
+776:                     for t in range(1, self.n_calc + 1)
+777:                 ]
+778:             )
+779:         )
+780:         return archive
+781: 
+782:     def test_tasks_serial(self, serial_simulation):
+783:         &quot;&quot;&quot;
+784:         Test tasks creation of purely serial calculation.
+785:         &quot;&quot;&quot;
+786:         workflow = serial_simulation.workflow2
+787:         workflow.normalize(serial_simulation, LOGGER)
+788:         assert len(workflow.tasks) == self.n_calc
+789: 
+790:         assert workflow.inputs[0].section == workflow.tasks[0].inputs[0].section
+791:         for n, task in enumerate(workflow.tasks[:-1]):
+792:             assert task.name == f&#x27;Step {n + 1}&#x27;
+793:             assert len(task.inputs) == 1
+794:             assert len(task.outputs) == 1
+795:             assert task.outputs[0].section == workflow.tasks[n + 1].inputs[0].section
+796:         assert workflow.outputs[0].section == workflow.tasks[-1].outputs[0].section</pre></td></tr><tr data-proposition-id="P06"><td data-field="id" data-label="id"><pre>P06</pre></td><td data-field="proposition" data-label="proposition"><pre>test_tasks_defined expects Task(1) to be retained; test_tasks_no_time removes each time field from a selected calculation and expects empty tasks.</pre></td><td data-field="direction" data-label="direction"><pre>tests -&gt; normalize -&gt; task preservation or non-creation</pre></td><td data-field="polarity" data-label="polarity"><pre>positive preservation; negative tasks when time is missing</pre></td><td data-field="guard" data-label="guard"><pre>Preexisting Task(name=1);random index selection in a separate test</pre></td><td data-field="qualifier" data-label="qualifier"><pre>No_time uses random selection; it is not exhaustive coverage of every index.</pre></td><td data-field="uncertainty" data-label="uncertainty"><pre>No execution or inference of additional tolerances.</pre></td><td data-field="evidence_kind" data-label="evidence_kind"><pre>written test assertions</pre></td><td data-field="path" data-label="path"><pre>common/tests/test_simulationworkflowschema.py</pre></td><td data-field="repository_path" data-label="repository_path"><pre>tests/test_simulationworkflowschema.py</pre></td><td data-field="file_sha256" data-label="file_sha256"><pre>428bad7a9913bdc5d254f8726c2f2543d98f01eac337eb19ff278a71c8461650</pre></td><td data-field="original_file_sha256_as_recorded" data-label="original_file_sha256_as_recorded"><pre>428bad7a9913bdc5d254f8726c2f2543d98f01eac337eb19ff278a71c8461650</pre></td><td data-field="line_range" data-label="line_range"><pre>798-820</pre></td><td data-field="verbatim" data-label="verbatim"><pre>798:     def test_tasks_defined(self, serial_simulation):
+799:         &quot;&quot;&quot;
+800:         Test tasks creation skipped if tasks are predefined
+801:         &quot;&quot;&quot;
+802:         workflow = SimulationWorkflow(tasks=[Task(name=&#x27;1&#x27;)])
+803:         serial_simulation.workflow2 = workflow
+804:         workflow.normalize(serial_simulation, LOGGER)
+805: 
+806:         assert len(serial_simulation.workflow2.tasks) == 1
+807:         assert serial_simulation.workflow2.tasks[0].name == &#x27;1&#x27;
+808: 
+809:     def test_tasks_no_time(self, serial_simulation):
+810:         &quot;&quot;&quot;
+811:         Test tasks creation skipped if at least one calculation has no time info.
+812:         &quot;&quot;&quot;
+813: 
+814:         for key in [&#x27;time_physical&#x27;, &#x27;time_calculation&#x27;]:
+815:             calc = serial_simulation.run[0].calculation[
+816:                 random.randint(0, self.n_calc - 1)
+817:             ]
+818:             calc.m_set(calc.m_get_quantity_definition(key), None)
+819:             serial_simulation.workflow2.normalize(serial_simulation, LOGGER)
+820:             assert not serial_simulation.workflow2.tasks</pre></td></tr></tbody></table><footer>Static reading. Assertions are written expectations, not execution results or a normative API contract. Authorial equivalence of this English version is pending.</footer></body></html>

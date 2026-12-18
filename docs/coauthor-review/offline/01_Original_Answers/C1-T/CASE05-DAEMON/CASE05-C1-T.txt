@@ -1,0 +1,37 @@
+Based on the supplied files, the local relationships between the implementation and the tests support a test rationale by establishing a clear **intent-to-verify** link, though the evidence remains **static** (written code) rather than **dynamic** (execution results).
+
+### 1. Support for Test Rationale: Intent and Flow
+The rationale that `DatabaseTests.kt` verifies the anonymous sign-in path is supported by the structural alignment of the test setup and the implementation logic:
+
+*   **Test Setup Matches Implementation Guard:**
+    *   **Test (Evidence):** In `DatabaseTests.kt` (lines 20–21), the test explicitly calls `auth.signOut()` followed by `Database.init()`. The comment on line 21 states: "Ensure we test the anonymous sign-in path."
+    *   **Implementation (Evidence):** In `Database.kt` (lines 133–135), the `DatabaseInner.create()` function contains a guard: `if (auth.currentUser == null) { auth.signInAnonymously().await() }`.
+    *   **Relationship:** The test's `signOut()` call ensures the `auth.currentUser` is null, which is the exact condition required to trigger the `signInAnonymously()` block in the implementation. This creates a logical dependency where the test *forces* the specific code path the test aims to verify.
+
+*   **Assertions Map to Implementation Guarantees:**
+    *   **Test (Evidence):** In `DatabaseTests.kt` (lines 26–27), the test asserts `assertNotNull(auth.currentUser)` and `assertTrue(auth.currentUser!!.isAnonymous)`.
+    *   **Implementation (Evidence):** In `Database.kt` (lines 133–135), the implementation awaits the result of `signInAnonymously()`.
+    *   **Relationship:** The assertions represent the *expected state* resulting from the implementation's logic. The test rationale relies on the hypothesis that if `signInAnonymously()` executes successfully (as implied by the `await()`), the resulting `currentUser` will be non-null and anonymous.
+
+### 2. Where Evidence is Insufficient
+While the code establishes a logical flow, the evidence is insufficient to confirm the **actual execution** or **success** of the authentication process.
+
+*   **Static Nature of Assertions:**
+    *   **Evidence:** In `DatabaseTests.kt` (lines 26–27), the assertions are written expectations (`assertNotNull`, `assertTrue`).
+    *   **Limitation:** As noted in the proposition table (P04, line 29 of `stimuli/C1-T.html`), "No test receipt or actual authentication was used." The files only show *what* the test expects, not *what* actually happened when the test ran. There is no log output, exception handling, or runtime data in the supplied files to prove the `signInAnonymously().await()` call succeeded or failed.
+
+*   **Unverified External Dependencies:**
+    *   **Evidence:** In `Database.kt` (lines 133–135), the code calls `FirebaseAuth.getInstance()` and `auth.signInAnonymously().await()`.
+    *   **Limitation:** The research brief explicitly states: "Outside this scope: ... network connectivity, an Android build, or the internal behavior of Firebase." The supplied files do not contain evidence of network connectivity, valid Firebase credentials, or the successful resolution of the `await()` promise. If the network is down or credentials are invalid, the `await()` would throw an exception, but the test file does not show any `try-catch` block or assertion for an exception in this specific test method.
+
+*   **Missing Dependency on `runBlocking`:**
+    *   **Evidence:** The test uses `runBlocking` (line 19 of `DatabaseTests.kt`) and the implementation uses `suspend` functions (lines 131–139 of `Database.kt`).
+    *   **Limitation:** While `runBlocking` is necessary to execute suspend functions, the files do not provide evidence that `runBlocking` was successfully configured or that the coroutine context was valid for the Firebase call. If `runBlocking` failed or was interrupted, the `await()` would not complete, but the static code does not capture this failure mode.
+
+### 3. Conclusion
+The local relationship supports a **hypothesis** that the test validates the anonymous sign-in path by mirroring the conditional logic in `Database.kt`. However, the evidence is insufficient to validate the **outcome** of that path. The files confirm the *intent* to test the null-check branch and the *structure* of the assertion, but they lack any evidence of the *execution* or *result* of the Firebase authentication call.
+
+**Citations:**
+*   **Test Logic:** `common/code/app/src/androidTest/java/com/example/daemon_expedite/backend_tests/DatabaseTests.kt` (lines 20–27)
+*   **Implementation Logic:** `common/code/app/src/main/java/com/example/daemon_expedite/backend/Database.kt` (lines 131–139)
+*   **Evidence Limitation Note:** `stimuli/C1-T.html` (Proposition P04, line 29)

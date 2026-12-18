@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Case 15 — English propositions</title><style>body{font:17px/1.45 monospace;color:#111;background:white;margin:24px}h1{font-size:22px}table,tbody{display:block}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}tr[data-proposition-id]{display:block;border:1px solid #111;margin:24px 0;padding:16px;max-width:1300px}td{display:grid;grid-template-columns:230px 1fr;border-top:1px solid #ddd;padding:8px 0}td::before{content:attr(data-label);padding-right:16px}pre{font:inherit;tab-size:4;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}footer{max-width:1200px}</style></head><body><h1>Case 15 / C1-T and C1-V candidates; not adopted or frozen.</h1><p>IDs, order, columns, and borders only locate propositions; they add no relations.</p><table id="propositions"><thead><tr><th>id</th><th>proposition</th><th>direction</th><th>polarity</th><th>guard</th><th>qualifier</th><th>uncertainty</th><th>evidence_kind</th><th>path</th><th>repository_path</th><th>file_sha256</th><th>original_file_sha256_as_recorded</th><th>line_range</th><th>verbatim</th></tr></thead><tbody><tr data-proposition-id="P01"><td data-field="id" data-label="id"><pre>P01</pre></td><td data-field="proposition" data-label="proposition"><pre>Policy_GuidelinesScreen receives onBack; the comment documents the back callback and future replacement by navController.</pre></td><td data-field="direction" data-label="direction"><pre>Policy_GuidelinesScreen &lt;- onBack</pre></td><td data-field="polarity" data-label="polarity"><pre>parameter declaration; intention in the comment</pre></td><td data-field="guard" data-label="guard"><pre>Parameter () -&gt; Unit</pre></td><td data-field="qualifier" data-label="qualifier"><pre>The comment does not establish implemented navigation.</pre></td><td data-field="uncertainty" data-label="uncertainty"><pre>ScreenHeader and navController are not supplied in this focal COMMON.</pre></td><td data-field="evidence_kind" data-label="evidence_kind"><pre>written signature and comment</pre></td><td data-field="path" data-label="path"><pre>common/code/app/src/main/java/com/example/campsiteapp/Policy_GuidelinesScreen.kt</pre></td><td data-field="repository_path" data-label="repository_path"><pre>code/app/src/main/java/com/example/campsiteapp/Policy_GuidelinesScreen.kt</pre></td><td data-field="file_sha256" data-label="file_sha256"><pre>11315a3a9bb91711a644e8507b0cd6560fc5694971c5c9bd72796253b879e78c</pre></td><td data-field="original_file_sha256_as_recorded" data-label="original_file_sha256_as_recorded"><pre>11315a3a9bb91711a644e8507b0cd6560fc5694971c5c9bd72796253b879e78c</pre></td><td data-field="line_range" data-label="line_range"><pre>25-32</pre></td><td data-field="verbatim" data-label="verbatim"><pre>25: /**
+26:  * Screen displaying the application policy and guidelines (US 01.11.01).
+27:  *
+28:  * @param onBack Callback triggered when the back button is pressed.
+29:  * This should be replaced with navController later on.
+30:  */
+31: @Composable
+32: fun Policy_GuidelinesScreen(onBack: () -&gt; Unit) {</pre></td></tr><tr data-proposition-id="P02"><td data-field="id" data-label="id"><pre>P02</pre></td><td data-field="proposition" data-label="proposition"><pre>The screen passes the title and onBack to ScreenHeader and starts Text inside a scrollable Column.</pre></td><td data-field="direction" data-label="direction"><pre>Policy_GuidelinesScreen -&gt; ScreenHeader(title,onBack); -&gt; Text</pre></td><td data-field="polarity" data-label="polarity"><pre>positive: written calls</pre></td><td data-field="guard" data-label="guard"><pre>Text starts in a multiline literal; Column applies verticalScroll</pre></td><td data-field="qualifier" data-label="qualifier"><pre>This does not reproduce ScreenHeader internals or establish which tags it publishes.</pre></td><td data-field="uncertainty" data-label="uncertainty"><pre>No Compose execution or navigation.</pre></td><td data-field="evidence_kind" data-label="evidence_kind"><pre>written code</pre></td><td data-field="path" data-label="path"><pre>common/code/app/src/main/java/com/example/campsiteapp/Policy_GuidelinesScreen.kt</pre></td><td data-field="repository_path" data-label="repository_path"><pre>code/app/src/main/java/com/example/campsiteapp/Policy_GuidelinesScreen.kt</pre></td><td data-field="file_sha256" data-label="file_sha256"><pre>11315a3a9bb91711a644e8507b0cd6560fc5694971c5c9bd72796253b879e78c</pre></td><td data-field="original_file_sha256_as_recorded" data-label="original_file_sha256_as_recorded"><pre>11315a3a9bb91711a644e8507b0cd6560fc5694971c5c9bd72796253b879e78c</pre></td><td data-field="line_range" data-label="line_range"><pre>63-78</pre></td><td data-field="verbatim" data-label="verbatim"><pre>63:         ScreenHeader(
+64:             title = &quot;App Policy and Guidelines&quot;,
+65:             onBack = onBack
+66:         )
+67: 
+68:         // Scrollable text area for the policy
+69:         Column(
+70:             modifier = Modifier
+71:                 .fillMaxSize()
+72:                 .padding(16.dp)
+73:                 .verticalScroll(rememberScrollState())
+74:         ) {
+75:             Text(
+76:                 // The following text is from Deepseek, &quot;give me an app policy and guidelines to paste in&quot;, 2026-11-05
+77:                 text = &quot;&quot;&quot;
+78:                     Please read our guidelines and policies carefully before using the app.</pre></td></tr><tr data-proposition-id="P03"><td data-field="id" data-label="id"><pre>P03</pre></td><td data-field="proposition" data-label="proposition"><pre>setup sets backClicked=false and installs onBack to change it to true; the test contains expectations for the existence of screenTitle and the text Fairness.</pre></td><td data-field="direction" data-label="direction"><pre>setup -&gt; Policy_GuidelinesScreen(onBack); test -&gt; node queries</pre></td><td data-field="polarity" data-label="polarity"><pre>positive: assertExists</pre></td><td data-field="guard" data-label="guard"><pre>createComposeRule; setup @Before; substring=true for text</pre></td><td data-field="qualifier" data-label="qualifier"><pre>Title/text presence is a written expectation, not coverage of the entire screen.</pre></td><td data-field="uncertainty" data-label="uncertainty"><pre>Compose/ScreenHeader dependencies and the result are unverified.</pre></td><td data-field="evidence_kind" data-label="evidence_kind"><pre>written fixture and test assertions</pre></td><td data-field="path" data-label="path"><pre>common/code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt</pre></td><td data-field="repository_path" data-label="repository_path"><pre>code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt</pre></td><td data-field="file_sha256" data-label="file_sha256"><pre>ba83a621bcec34336b3984df82abf935199446d9990d020c9e89dee7fc2123a2</pre></td><td data-field="original_file_sha256_as_recorded" data-label="original_file_sha256_as_recorded"><pre>ba83a621bcec34336b3984df82abf935199446d9990d020c9e89dee7fc2123a2</pre></td><td data-field="line_range" data-label="line_range"><pre>19-41</pre></td><td data-field="verbatim" data-label="verbatim"><pre>19:     // 1. Declare the variable here so both @Before and @Test can see it
+20:     private var backClicked = false
+21: 
+22:     @Before
+23:     fun setup() {
+24:         backClicked = false
+25: 
+26:         // Render the screen ONCE, and capture the click
+27:         composeTestRule.setContent {
+28:             Policy_GuidelinesScreen(
+29:                 onBack = { backClicked = true }
+30:             )
+31:         }
+32:     }
+33: 
+34:     @Test
+35:     fun test_content_is_displayed() {
+36:         // Verify the title exists
+37:         composeTestRule.onNodeWithTag(&quot;screenTitle&quot;).assertExists()
+38: 
+39:         // Verify the text exists
+40:         composeTestRule.onNodeWithText(&quot;1. Fairness &amp; Lottery System&quot;, substring = true)
+41:             .assertExists()</pre></td></tr><tr data-proposition-id="P04"><td data-field="id" data-label="id"><pre>P04</pre></td><td data-field="proposition" data-label="proposition"><pre>test_back_button clicks the backButton node and contains assertTrue(backClicked).</pre></td><td data-field="direction" data-label="direction"><pre>test -&gt; click(backButton) -&gt; callback expectation</pre></td><td data-field="polarity" data-label="polarity"><pre>positive: assertTrue</pre></td><td data-field="guard" data-label="guard"><pre>setup callback; backButton testTag selector</pre></td><td data-field="qualifier" data-label="qualifier"><pre>It measures the fixture flag if executed; it does not represent actual navigation.</pre></td><td data-field="uncertainty" data-label="uncertainty"><pre>Not executed; navigation destination and stack are not in this evidence.</pre></td><td data-field="evidence_kind" data-label="evidence_kind"><pre>written test assertions</pre></td><td data-field="path" data-label="path"><pre>common/code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt</pre></td><td data-field="repository_path" data-label="repository_path"><pre>code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt</pre></td><td data-field="file_sha256" data-label="file_sha256"><pre>ba83a621bcec34336b3984df82abf935199446d9990d020c9e89dee7fc2123a2</pre></td><td data-field="original_file_sha256_as_recorded" data-label="original_file_sha256_as_recorded"><pre>ba83a621bcec34336b3984df82abf935199446d9990d020c9e89dee7fc2123a2</pre></td><td data-field="line_range" data-label="line_range"><pre>43-50</pre></td><td data-field="verbatim" data-label="verbatim"><pre>43:     @Test
+44:     fun test_back_button() {
+45:         // Click the back button
+46:         composeTestRule.onNodeWithTag(&quot;backButton&quot;).performClick()
+47: 
+48:         // Verify the callback was called
+49:         assertTrue(backClicked)
+50:     }</pre></td></tr></tbody></table><footer>Static reading. Assertions are written expectations, not execution results or a normative API contract. Authorial equivalence of this English version is pending.</footer></body></html>

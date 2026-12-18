@@ -1,0 +1,117 @@
+{
+  "answer_id": "CASE05-C1-T",
+  "repository_case": "CASE05",
+  "condition": "C1-T",
+  "answer_sha256": "3b415b8e7c461426f46f9b633159b906d73ed04197e8f01f38d2045445427105",
+  "original_assessment_slot": "CASE05-R1-P1",
+  "complete_positions_with_identical_answer": [
+    "CASE05-R1-P1",
+    "CASE05-R2-P4",
+    "CASE05-R3-P3"
+  ],
+  "item_judgments": [
+    {
+      "item_id": "EMSE-05-01",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [
+        7,
+        8
+      ],
+      "reason": "The answer names Database.init() and DatabaseInner.create() but does not state the assignment of create()'s return value to db."
+    },
+    {
+      "item_id": "EMSE-05-02",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        8,
+        13
+      ],
+      "reason": "The answer states the null guard and awaited call but omits the subsequent return of DatabaseInner(). The response covers only part of the conjunctive proposition."
+    },
+    {
+      "item_id": "EMSE-05-03",
+      "stance": "SUPPORTED",
+      "answer_lines_as_recorded": [
+        7,
+        9
+      ],
+      "reason": "The answer places signOut() before Database.init(), matching the statements on source lines 23 and 25. The answer's cited range is inaccurate; this is separate from semantic stance."
+    },
+    {
+      "item_id": "EMSE-05-04",
+      "stance": "SUPPORTED",
+      "answer_lines_as_recorded": [
+        12,
+        20
+      ],
+      "reason": "The answer reports both post-initialization assertions, non-null currentUser and isAnonymous. Both assertions appear on source lines 27–28."
+    },
+    {
+      "item_id": "EMSE-05-05",
+      "stance": "SUPPORTED",
+      "answer_lines_as_recorded": [
+        17,
+        25
+      ],
+      "reason": "The answer explicitly limits the evidence to the written expectations and identifies the absence of evidence for connectivity, Firebase configuration and successful live authentication. The reference also binds Database.kt lines 131–139."
+    },
+    {
+      "item_id": "EMSE-05-06",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [
+        8,
+        9
+      ],
+      "reason": "The answer explains the current null guard but does not address how changing it could change when an anonymous sign-in is requested."
+    }
+  ],
+  "whole_answer_ratings": [
+    {
+      "dimension": "traceability",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        7,
+        12,
+        28,
+        35,
+        36
+      ],
+      "reason": "The implementation locator 131–139 is correct. The cited test setup range 20–21 misses the calls on lines 23 and 25, and 26–27 fails to cover both assertions on lines 27–28."
+    },
+    {
+      "dimension": "fidelity",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        1,
+        9,
+        17,
+        21,
+        32
+      ],
+      "reason": "The answer distinguishes written assertions from observed execution and limits the success claim. Its statement that signOut forces the null-currentUser branch overstates what can be established from the local source about the test setup."
+    },
+    {
+      "dimension": "coverage",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        7,
+        8,
+        12,
+        17,
+        25,
+        32
+      ],
+      "reason": "The answer covers the guard, the test sequence and the two assertions. It omits the assignment to db, the subsequent return of DatabaseInner(), and the effect of changing the guard."
+    },
+    {
+      "dimension": "clarity",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        11,
+        14,
+        17
+      ],
+      "reason": "The account separates static flow, written expectations and evidence limits. The heading casts the assertions as implementation guarantees, whereas the subsequent explanation makes the outcome conditional."
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Case 17 — English propositions</title><style>body{font:17px/1.45 monospace;color:#111;background:white;margin:24px}h1{font-size:22px}table,tbody{display:block}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}tr[data-proposition-id]{display:block;border:1px solid #111;margin:24px 0;padding:16px;max-width:1300px}td{display:grid;grid-template-columns:230px 1fr;border-top:1px solid #ddd;padding:8px 0}td::before{content:attr(data-label);padding-right:16px}pre{font:inherit;tab-size:4;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}footer{max-width:1200px}</style></head><body><h1>Case 17 / C1-T and C1-V candidates; not adopted or frozen.</h1><p>IDs, order, columns, and borders only locate propositions; they add no relations.</p><table id="propositions"><thead><tr><th>id</th><th>proposition</th><th>direction</th><th>polarity</th><th>guard</th><th>qualifier</th><th>uncertainty</th><th>evidence_kind</th><th>path</th><th>repository_path</th><th>file_sha256</th><th>original_file_sha256_as_recorded</th><th>line_range</th><th>verbatim</th></tr></thead><tbody><tr data-proposition-id="P01"><td data-field="id" data-label="id"><pre>P01</pre></td><td data-field="proposition" data-label="proposition"><pre>LocalSource.flush returns without draining when the initial guards allow it; it returns without a writer or with needs_fts_repair; it reserves budget and handles uncertain before the batch.</pre></td><td data-field="direction" data-label="direction"><pre>LocalSource.flush -&gt; observations/writer/budget</pre></td><td data-field="polarity" data-label="polarity"><pre>conditionally positive; early returns</pre></td><td data-field="guard" data-label="guard"><pre>uncertain,pending,reclamation,busy,active_queries;writer optional;needs_fts_repair</pre></td><td data-field="qualifier" data-label="qualifier"><pre>This is not LocalDirectoryManager.flush. reserve/lock/writer methods are calls, without proof of their internals.</pre></td><td data-field="uncertainty" data-label="uncertainty"><pre>No execution; disk/rollback guarantees are not inferred.</pre></td><td data-field="evidence_kind" data-label="evidence_kind"><pre>written code</pre></td><td data-field="path" data-label="path"><pre>common/companion/src-tauri/src/server/directory_manager.rs</pre></td><td data-field="repository_path" data-label="repository_path"><pre>companion/src-tauri/src/server/directory_manager.rs</pre></td><td data-field="file_sha256" data-label="file_sha256"><pre>c4a7c19563bfe2da73f6fb6a844fece26b217582ad2baa288f8d6736eb32b9dd</pre></td><td data-field="original_file_sha256_as_recorded" data-label="original_file_sha256_as_recorded"><pre>c4a7c19563bfe2da73f6fb6a844fece26b217582ad2baa288f8d6736eb32b9dd</pre></td><td data-field="line_range" data-label="line_range"><pre>1483-1508</pre></td><td data-field="verbatim" data-label="verbatim"><pre>1483:     fn flush(&amp;self, budget: &amp;Arc&lt;DiskBudget&gt;) -&gt; Result&lt;(), IndexError&gt; {
+1484:         let mut observations = lock(&amp;self.observations)?;
+1485:         if !observations.uncertain &amp;&amp; observations.pending.is_empty() &amp;&amp; !self.reclamation_pending.load(Ordering::Acquire) {
+1486:             if !self.busy.load(Ordering::Acquire) &amp;&amp; self.active_queries.load(Ordering::Acquire) == 0 {
+1487:                 let writer = lock(&amp;self.writer)?;
+1488:                 if let Some(writer) = writer.as_ref() {
+1489:                     if writer.reconciliation_generation()?.is_none() &amp;&amp; writer.checkpoint_due()? {
+1490:                         let _reservation = budget.reserve()?;
+1491:                         writer.checkpoint_if_due()?;
+1492:                     }
+1493:                 }
+1494:             }
+1495:             return Ok(());
+1496:         }
+1497:         let mut writer_guard = lock(&amp;self.writer)?;
+1498:         let Some(writer) = writer_guard.as_mut() else {
+1499:             return Ok(());
+1500:         };
+1501:         if writer.needs_fts_repair() {
+1502:             return Ok(());
+1503:         }
+1504:         let _reservation = budget.reserve()?;
+1505:         if observations.uncertain {
+1506:             writer.mark_uncertain()?;
+1507:             observations.uncertain = false;
+1508:         }</pre></td></tr><tr data-proposition-id="P02"><td data-field="id" data-label="id"><pre>P02</pre></td><td data-field="proposition" data-label="proposition"><pre>In the batch, mutate_observed_path(mutation)? precedes Remove issue_details cleanup, byte reduction, and pop_front.</pre></td><td data-field="direction" data-label="direction"><pre>pending.front -&gt; writer.mutate_observed_path? -&gt; cleanup/bytes/pop_front</pre></td><td data-field="polarity" data-label="polarity"><pre>positive order; error propagation by ? before later operations</pre></td><td data-field="guard" data-label="guard"><pre>ROW_BATCH_SIZE;pending.front None ends the loop;DirectoryMutation::Remove</pre></td><td data-field="qualifier" data-label="qualifier"><pre>If this call returns Err, the written flow propagates it before the later lines; this does not prove internal rollback.</pre></td><td data-field="uncertainty" data-label="uncertainty"><pre>Actual index/filesystem state and the writer implementation are not demonstrated.</pre></td><td data-field="evidence_kind" data-label="evidence_kind"><pre>written code</pre></td><td data-field="path" data-label="path"><pre>common/companion/src-tauri/src/server/directory_manager.rs</pre></td><td data-field="repository_path" data-label="repository_path"><pre>companion/src-tauri/src/server/directory_manager.rs</pre></td><td data-field="file_sha256" data-label="file_sha256"><pre>c4a7c19563bfe2da73f6fb6a844fece26b217582ad2baa288f8d6736eb32b9dd</pre></td><td data-field="original_file_sha256_as_recorded" data-label="original_file_sha256_as_recorded"><pre>c4a7c19563bfe2da73f6fb6a844fece26b217582ad2baa288f8d6736eb32b9dd</pre></td><td data-field="line_range" data-label="line_range"><pre>1509-1526</pre></td><td data-field="verbatim" data-label="verbatim"><pre>1509:         for _ in 0..ROW_BATCH_SIZE {
+1510:             let Some((_, mutation, bytes)) = observations.pending.front() else {
+1511:                 break;
+1512:             };
+1513:             writer.mutate_observed_path(mutation)?;
+1514:             let bytes = *bytes;
+1515:             if let DirectoryMutation::Remove { path } = mutation {
+1516:                 let prefix = format!(&quot;{path}/&quot;);
+1517:                 let path = path.clone();
+1518:                 observations
+1519:                     .issue_details
+1520:                     .retain(|(parent, _code)| parent != &amp;path &amp;&amp; !parent.starts_with(&amp;prefix));
+1521:             }
+1522:             observations.bytes -= bytes;
+1523:             observations.pending.pop_front();
+1524:         }
+1525:         observations.retire_barriers();
+1526:         let reconciliation_pending = writer.reconciliation_generation()?.is_some();</pre></td></tr><tr data-proposition-id="P03"><td data-field="id" data-label="id"><pre>P03</pre></td><td data-field="proposition" data-label="proposition"><pre>After the batch, reclaim/checkpoint depend on guards; it updates index_status and releases locks/reservation before Ok.</pre></td><td data-field="direction" data-label="direction"><pre>flush -&gt; reclaim_pages/checkpoint_if_due/status -&gt; Ok</pre></td><td data-field="polarity" data-label="polarity"><pre>conditionally positive</pre></td><td data-field="guard" data-label="guard"><pre>!reconciliation_pending;pending empty;!busy;active_queries0;reclamation_pending for reclaim</pre></td><td data-field="qualifier" data-label="qualifier"><pre>? may propagate failure; final Ok does not guarantee that all checkpoint guards were satisfied.</pre></td><td data-field="uncertainty" data-label="uncertainty"><pre>No execution, and no coverage of the React editor or global guarantees.</pre></td><td data-field="evidence_kind" data-label="evidence_kind"><pre>written code</pre></td><td data-field="path" data-label="path"><pre>common/companion/src-tauri/src/server/directory_manager.rs</pre></td><td data-field="repository_path" data-label="repository_path"><pre>companion/src-tauri/src/server/directory_manager.rs</pre></td><td data-field="file_sha256" data-label="file_sha256"><pre>c4a7c19563bfe2da73f6fb6a844fece26b217582ad2baa288f8d6736eb32b9dd</pre></td><td data-field="original_file_sha256_as_recorded" data-label="original_file_sha256_as_recorded"><pre>c4a7c19563bfe2da73f6fb6a844fece26b217582ad2baa288f8d6736eb32b9dd</pre></td><td data-field="line_range" data-label="line_range"><pre>1528-1547</pre></td><td data-field="verbatim" data-label="verbatim"><pre>1528:         if !reconciliation_pending
+1529:             &amp;&amp; observations.pending.is_empty()
+1530:             &amp;&amp; !self.busy.load(Ordering::Acquire)
+1531:             &amp;&amp; self.active_queries.load(Ordering::Acquire) == 0
+1532:             &amp;&amp; self.reclamation_pending.load(Ordering::Acquire)
+1533:         {
+1534:             self.reclamation_pending.store(!writer.reclaim_pages()?, Ordering::Release);
+1535:         }
+1536:         if !reconciliation_pending
+1537:             &amp;&amp; observations.pending.is_empty()
+1538:             &amp;&amp; !self.busy.load(Ordering::Acquire)
+1539:             &amp;&amp; self.active_queries.load(Ordering::Acquire) == 0
+1540:         {
+1541:             writer.checkpoint_if_due()?;
+1542:         }
+1543:         lock(&amp;self.status)?.index_status = Some(writer.status()?);
+1544:         drop(_reservation);
+1545:         drop(writer_guard);
+1546:         drop(observations);
+1547:         Ok(())</pre></td></tr><tr data-proposition-id="P04"><td data-field="id" data-label="id"><pre>P04</pre></td><td data-field="proposition" data-label="proposition"><pre>The test sets up LocalSource, issue_details samples, Remove(private), and an SQL ABORT trigger; it states that source.flush returns IndexError::Sql.</pre></td><td data-field="direction" data-label="direction"><pre>test -&gt; BEFORE DELETE trigger -&gt; flush -&gt; ErrSql expectation</pre></td><td data-field="polarity" data-label="polarity"><pre>negative: expected SQL error</pre></td><td data-field="guard" data-label="guard"><pre>temporary database;OLD.path=private;trigger reject_sample_deletion</pre></td><td data-field="qualifier" data-label="qualifier"><pre>The trigger and expectation are written in the test; the rollback name does not demonstrate the internal mechanism.</pre></td><td data-field="uncertainty" data-label="uncertainty"><pre>No SQL/filesystem execution or inference of observed causality.</pre></td><td data-field="evidence_kind" data-label="evidence_kind"><pre>written fixture and test assertions</pre></td><td data-field="path" data-label="path"><pre>common/companion/src-tauri/src/server/directory_manager.rs</pre></td><td data-field="repository_path" data-label="repository_path"><pre>companion/src-tauri/src/server/directory_manager.rs</pre></td><td data-field="file_sha256" data-label="file_sha256"><pre>c4a7c19563bfe2da73f6fb6a844fece26b217582ad2baa288f8d6736eb32b9dd</pre></td><td data-field="original_file_sha256_as_recorded" data-label="original_file_sha256_as_recorded"><pre>c4a7c19563bfe2da73f6fb6a844fece26b217582ad2baa288f8d6736eb32b9dd</pre></td><td data-field="line_range" data-label="line_range"><pre>3959-3985</pre></td><td data-field="verbatim" data-label="verbatim"><pre>3959:     fn issue_details_preserved_when_subtree_deletion_rolls_back() {
+3960:         let temporary = tempfile::tempdir().unwrap();
+3961:         let path = temporary.path().join(&quot;root&quot;);
+3962:         std::fs::create_dir_all(path.join(&quot;private/child&quot;)).unwrap();
+3963:         let manager = LocalDirectoryManager::new(temporary.path().join(&quot;storage&quot;)).unwrap();
+3964:         let source = LocalSource::new(path, manager.storage_directory());
+3965:         source.scan(&amp;manager.budget).unwrap();
+3966:         let samples = HashSet::from([
+3967:             (&quot;private&quot;.to_owned(), &quot;access_denied&quot;),
+3968:             (&quot;private/child&quot;.to_owned(), &quot;access_denied&quot;),
+3969:         ]);
+3970:         {
+3971:             let mut observations = lock(&amp;source.observations).unwrap();
+3972:             observations.issue_details = samples.clone();
+3973:             observations
+3974:                 .enqueue(
+3975:                     DirectoryMutation::Remove { path: &quot;private&quot;.into() },
+3976:                     limit(&quot;max_pending_observations&quot;).unwrap(),
+3977:                     limit(&quot;max_observation_bytes&quot;).unwrap(),
+3978:                 )
+3979:                 .unwrap();
+3980:         }
+3981:         let connection = open_directory_database(&amp;source.index_path, OpenFlags::SQLITE_OPEN_READ_WRITE).unwrap();
+3982:         connection.execute_batch(
+3983:             &quot;CREATE TRIGGER reject_sample_deletion BEFORE DELETE ON directories WHEN OLD.path = &#x27;private&#x27; BEGIN SELECT RAISE(ABORT, &#x27;injected deletion failure&#x27;); END&quot;,
+3984:         ).unwrap();
+3985:         assert!(matches!(source.flush(&amp;manager.budget), Err(IndexError::Sql(_))));</pre></td></tr><tr data-proposition-id="P05"><td data-field="id" data-label="id"><pre>P05</pre></td><td data-field="proposition" data-label="proposition"><pre>After the ErrSql expectation, the test expects unchanged samples, nonempty pending, and the child in the writer; it removes the trigger, flushes, and expects empty issue_details.</pre></td><td data-field="direction" data-label="direction"><pre>failure expectation -&gt; preservation expectations;DROP TRIGGER -&gt; flush -&gt; empty</pre></td><td data-field="polarity" data-label="polarity"><pre>positive preservation; negative pending.is_empty; positive emptiness after another flush</pre></td><td data-field="guard" data-label="guard"><pre>Same test;contains_directory(1,private/child);second flush after DROP</pre></td><td data-field="qualifier" data-label="qualifier"><pre>These are specific local expectations; no new policy is selected, and internal rollback is not asserted.</pre></td><td data-field="uncertainty" data-label="uncertainty"><pre>No executed result; this does not prove universal atomicity or filesystem correctness.</pre></td><td data-field="evidence_kind" data-label="evidence_kind"><pre>written test assertions</pre></td><td data-field="path" data-label="path"><pre>common/companion/src-tauri/src/server/directory_manager.rs</pre></td><td data-field="repository_path" data-label="repository_path"><pre>companion/src-tauri/src/server/directory_manager.rs</pre></td><td data-field="file_sha256" data-label="file_sha256"><pre>c4a7c19563bfe2da73f6fb6a844fece26b217582ad2baa288f8d6736eb32b9dd</pre></td><td data-field="original_file_sha256_as_recorded" data-label="original_file_sha256_as_recorded"><pre>c4a7c19563bfe2da73f6fb6a844fece26b217582ad2baa288f8d6736eb32b9dd</pre></td><td data-field="line_range" data-label="line_range"><pre>3985-3997</pre></td><td data-field="verbatim" data-label="verbatim"><pre>3985:         assert!(matches!(source.flush(&amp;manager.budget), Err(IndexError::Sql(_))));
+3986:         assert_eq!(lock(&amp;source.observations).unwrap().issue_details, samples);
+3987:         assert!(!lock(&amp;source.observations).unwrap().pending.is_empty());
+3988:         assert!(lock(&amp;source.writer)
+3989:             .unwrap()
+3990:             .as_ref()
+3991:             .unwrap()
+3992:             .contains_directory(1, &quot;private/child&quot;)
+3993:             .unwrap());
+3994:         connection.execute_batch(&quot;DROP TRIGGER reject_sample_deletion&quot;).unwrap();
+3995:         source.flush(&amp;manager.budget).unwrap();
+3996:         assert!(lock(&amp;source.observations).unwrap().issue_details.is_empty());
+3997:     }</pre></td></tr></tbody></table><footer>Static reading. Assertions are written expectations, not execution results or a normative API contract. Authorial equivalence of this English version is pending.</footer></body></html>

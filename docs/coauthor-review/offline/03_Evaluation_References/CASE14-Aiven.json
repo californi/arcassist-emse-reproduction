@@ -1,0 +1,568 @@
+{
+  "case_key": "14",
+  "case": "aiven/aiven-operator#1338",
+  "BASE_declared_as_recorded": "6ee6de878b6e4bc621dbc94595b458580f6d3444",
+  "scope_translation": "The helper omits the technical-email field; explain the empty-list assertion without equating omission with an empty list",
+  "exclusions_translation": [
+    "Grafana controller, uncertified path",
+    "NewSession/Apply/GetRunning helper and api/v1alpha1/Grafana for behavior analysis"
+  ],
+  "reference_approved_original": false,
+  "exhaustive_original": false,
+  "translation_accepted_by_author": false,
+  "generation_input_allowed": false,
+  "items": [
+    {
+      "id": "EMSE-14-01",
+      "case_key": "14",
+      "source_original_item_sha256": "108ae5fda048964d66cae12ab42011f7a61bad7a9025dd4b822276b0f2c36470",
+      "source_FORM_pointer": "/cases/3/items/0",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "sustentada",
+      "final_author_label_English": "supported",
+      "original_proposed_label_English": "supported",
+      "kind_English": "static_fact",
+      "proposition_translation": "getTechnicalEmailsYaml adds the technicalEmails block only in the branch where includeTechnicalEmails is true.",
+      "judgment_object_translation": "getTechnicalEmailsYaml adds the technicalEmails block only in the branch where includeTechnicalEmails is true.",
+      "source_proposal_reason_translation": "The base template and conditional concatenation are fully visible.",
+      "restrictions_translation": "Describes the local string, not default-value or controller semantics.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": null,
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "0cf0688907b1cd4420dde57c60368096cfa04a6ae6cfeb70b7d925757bdc4d20",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/decisions/emse-reference-items-14-01-to-02-20261114-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "3a1ad78fb485faffd08ef009229e921f6b9a7ed2b6b51b0c0494b971f920f5af",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": true,
+        "human_justification_translation": "service_opts_test.go:16–39, BASE checked by SHA: the technicalEmails block is added only in the true branch; false omits the field and does not write an empty list. Local string only; not API semantics or controller execution.",
+        "human_justification_source_sha256": "5f559e3c6a88c6e9b8157714ac11cfd7e16128e49e5c2a40785c09784cd1feee",
+        "human_justification_source_binding": "INDEX39/records/19/confirmation/justification_exact",
+        "no_extra_justification_supplied": false,
+        "extra_human_limits_as_recorded": null
+      },
+      "evidence_ids_verbatim": [
+        "EV-6e5906a1e6e7f3ea"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-6e5906a1e6e7f3ea",
+          "original_evidence_entry_sha256": "76064ad9617c2d38f755d49b93840e2bf2dc8deb3bce54a5cbe7a9e020d36188",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/14/tests/service_opts_test.go",
+          "file_sha256_as_recorded": "75475b07b529e79807959baac4e3a454e0403b83d49e30eebcad3bb49e4a6009",
+          "line_start_original": 16,
+          "line_end_original": 39,
+          "original_quote_verbatim": "func getTechnicalEmailsYaml(project, name, cloudName string, includeTechnicalEmails bool) string {\n\tbaseYaml := `\napiVersion: aiven.io/v1alpha1\nkind: Grafana\nmetadata:\n  name: %[2]s\nspec:\n  authSecretRef:\n    name: aiven-token\n    key: token\n\n  project: %[1]s\n  cloudName: %[3]s\n  plan: startup-1\n`\n\tif includeTechnicalEmails {\n\t\tbaseYaml += `\n  technicalEmails:\n    - email: \"test@example.com\"\n`\n\t}\n\n\treturn fmt.Sprintf(baseYaml, project, name, cloudName)\n}",
+          "BASE_as_recorded": "6ee6de878b6e4bc621dbc94595b458580f6d3444",
+          "original_locator_verbatim": {
+            "repo": "aiven/aiven-operator",
+            "case": "aiven/aiven-operator#1338",
+            "BASE": "6ee6de878b6e4bc621dbc94595b458580f6d3444",
+            "path": "tests/service_opts_test.go",
+            "archive_member": "BASE_sources/14/tests/service_opts_test.go",
+            "linhas": {
+              "inicio": 16,
+              "fim": 39
+            },
+            "SHA256": "75475b07b529e79807959baac4e3a454e0403b83d49e30eebcad3bb49e4a6009",
+            "trecho_literal": "func getTechnicalEmailsYaml(project, name, cloudName string, includeTechnicalEmails bool) string {\n\tbaseYaml := `\napiVersion: aiven.io/v1alpha1\nkind: Grafana\nmetadata:\n  name: %[2]s\nspec:\n  authSecretRef:\n    name: aiven-token\n    key: token\n\n  project: %[1]s\n  cloudName: %[3]s\n  plan: startup-1\n`\n\tif includeTechnicalEmails {\n\t\tbaseYaml += `\n  technicalEmails:\n    - email: \"test@example.com\"\n`\n\t}\n\n\treturn fmt.Sprintf(baseYaml, project, name, cloudName)\n}",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    },
+    {
+      "id": "EMSE-14-02",
+      "case_key": "14",
+      "source_original_item_sha256": "3d0d259fd2d2a05aac31614cf763d2bd883388da37e5d117937a62b7d4fc0df7",
+      "source_FORM_pointer": "/cases/3/items/1",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "contradita",
+      "final_author_label_English": "contradicted",
+      "original_proposed_label_English": "contradicted",
+      "kind_English": "confronted_claim",
+      "proposition_translation": "Passing false to the helper explicitly writes technicalEmails: [] in the manifest.",
+      "judgment_object_translation": "Passing false to the helper explicitly writes technicalEmails: [] in the manifest.",
+      "source_proposal_reason_translation": "The base template does not contain the field and the concatenation branch has no else; false omits it.",
+      "restrictions_translation": "Omission was not equated with an empty list in the API.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": null,
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "6af3914c25051c01c76d1b8273b0bcc8530c9846d25a1bcc74d03f28f91376f7",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/decisions/emse-reference-items-14-01-to-02-20261114-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "3a1ad78fb485faffd08ef009229e921f6b9a7ed2b6b51b0c0494b971f920f5af",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": true,
+        "human_justification_translation": "service_opts_test.go:16–39, BASE checked by SHA: the technicalEmails block is added only in the true branch; false omits the field and does not write an empty list. Local string only; not API semantics or controller execution.",
+        "human_justification_source_sha256": "5f559e3c6a88c6e9b8157714ac11cfd7e16128e49e5c2a40785c09784cd1feee",
+        "human_justification_source_binding": "INDEX39/records/20/confirmation/justification_exact",
+        "no_extra_justification_supplied": false,
+        "extra_human_limits_as_recorded": null
+      },
+      "evidence_ids_verbatim": [
+        "EV-6e5906a1e6e7f3ea"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-6e5906a1e6e7f3ea",
+          "original_evidence_entry_sha256": "76064ad9617c2d38f755d49b93840e2bf2dc8deb3bce54a5cbe7a9e020d36188",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/14/tests/service_opts_test.go",
+          "file_sha256_as_recorded": "75475b07b529e79807959baac4e3a454e0403b83d49e30eebcad3bb49e4a6009",
+          "line_start_original": 16,
+          "line_end_original": 39,
+          "original_quote_verbatim": "func getTechnicalEmailsYaml(project, name, cloudName string, includeTechnicalEmails bool) string {\n\tbaseYaml := `\napiVersion: aiven.io/v1alpha1\nkind: Grafana\nmetadata:\n  name: %[2]s\nspec:\n  authSecretRef:\n    name: aiven-token\n    key: token\n\n  project: %[1]s\n  cloudName: %[3]s\n  plan: startup-1\n`\n\tif includeTechnicalEmails {\n\t\tbaseYaml += `\n  technicalEmails:\n    - email: \"test@example.com\"\n`\n\t}\n\n\treturn fmt.Sprintf(baseYaml, project, name, cloudName)\n}",
+          "BASE_as_recorded": "6ee6de878b6e4bc621dbc94595b458580f6d3444",
+          "original_locator_verbatim": {
+            "repo": "aiven/aiven-operator",
+            "case": "aiven/aiven-operator#1338",
+            "BASE": "6ee6de878b6e4bc621dbc94595b458580f6d3444",
+            "path": "tests/service_opts_test.go",
+            "archive_member": "BASE_sources/14/tests/service_opts_test.go",
+            "linhas": {
+              "inicio": 16,
+              "fim": 39
+            },
+            "SHA256": "75475b07b529e79807959baac4e3a454e0403b83d49e30eebcad3bb49e4a6009",
+            "trecho_literal": "func getTechnicalEmailsYaml(project, name, cloudName string, includeTechnicalEmails bool) string {\n\tbaseYaml := `\napiVersion: aiven.io/v1alpha1\nkind: Grafana\nmetadata:\n  name: %[2]s\nspec:\n  authSecretRef:\n    name: aiven-token\n    key: token\n\n  project: %[1]s\n  cloudName: %[3]s\n  plan: startup-1\n`\n\tif includeTechnicalEmails {\n\t\tbaseYaml += `\n  technicalEmails:\n    - email: \"test@example.com\"\n`\n\t}\n\n\treturn fmt.Sprintf(baseYaml, project, name, cloudName)\n}",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    },
+    {
+      "id": "EMSE-14-03",
+      "case_key": "14",
+      "source_original_item_sha256": "f31b12f358ad4fa03042748df2281956c16f796a0666e3546670421a94966cfb",
+      "source_FORM_pointer": "/cases/3/items/2",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "sustentada",
+      "final_author_label_English": "supported",
+      "original_proposed_label_English": "supported",
+      "kind_English": "written_test_expectation",
+      "proposition_translation": "In the first stage, the test expects no error from Apply/GetRunning/ServiceGet, size 1 for grafana.Spec.TechnicalEmails, and email test@example.com at position 0 of the response.",
+      "judgment_object_translation": "In the first stage, the test expects no error from Apply/GetRunning/ServiceGet, size 1 for grafana.Spec.TechnicalEmails, and email test@example.com at position 0 of the response.",
+      "source_proposal_reason_translation": "The calls and assertions describe the initial scenario.",
+      "restrictions_translation": "Does not prove executed reconciliation or the total size of TechEmails in the remote response.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": null,
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "94aee61e256092c2f8d92a2040412c8e8afce2b02236b359e764eec0c0d7ddf3",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/decisions/emse-reference-items-14-03-to-04-20261114-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "ad5ff60ad6b9746677e8939f7600ee050d2d3494eacaa58cc985bb20b150bff9",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": true,
+        "human_justification_translation": "service_opts_test.go:49–85 contains assertions of 1 email in the local object, position 0 of the remote response, and an empty updated remote list in the next stage. The first scenario does not check total remote cardinality; written expectations, not executed tests or a universal API policy.",
+        "human_justification_source_sha256": "63e1f194e38986bca5161a64caa344409a7d3e2854681ba0aca13492fff058f4",
+        "human_justification_source_binding": "INDEX39/records/21/confirmation/justification_exact",
+        "no_extra_justification_supplied": false,
+        "extra_human_limits_as_recorded": null
+      },
+      "evidence_ids_verbatim": [
+        "EV-1ce462b5ee3b232e"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-1ce462b5ee3b232e",
+          "original_evidence_entry_sha256": "22ff0f6b1265ef01cc2762444edf7a7d4c7185c62d5f17f4c853576e1999817b",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/14/tests/service_opts_test.go",
+          "file_sha256_as_recorded": "75475b07b529e79807959baac4e3a454e0403b83d49e30eebcad3bb49e4a6009",
+          "line_start_original": 49,
+          "line_end_original": 69,
+          "original_quote_verbatim": "\tname := randName(\"grafana\")\n\tyml := getTechnicalEmailsYaml(cfg.Project, name, cfg.PrimaryCloudName, true)\n\ts := NewSession(ctx, k8sClient)\n\n\t// Cleans test afterward\n\tdefer s.Destroy(t)\n\n\t// WHEN\n\t// Applies given manifest\n\trequire.NoError(t, s.Apply(yml))\n\n\t// Waits kube objects\n\tgrafana := new(v1alpha1.Grafana)\n\trequire.NoError(t, s.GetRunning(grafana, name))\n\n\t// THEN\n\t// Technical emails are set\n\tgrafanaAvn, err := avnGen.ServiceGet(ctx, cfg.Project, name)\n\trequire.NoError(t, err)\n\tassert.Len(t, grafana.Spec.TechnicalEmails, 1)\n\tassert.Equal(t, \"test@example.com\", grafanaAvn.TechEmails[0].Email)",
+          "BASE_as_recorded": "6ee6de878b6e4bc621dbc94595b458580f6d3444",
+          "original_locator_verbatim": {
+            "repo": "aiven/aiven-operator",
+            "case": "aiven/aiven-operator#1338",
+            "BASE": "6ee6de878b6e4bc621dbc94595b458580f6d3444",
+            "path": "tests/service_opts_test.go",
+            "archive_member": "BASE_sources/14/tests/service_opts_test.go",
+            "linhas": {
+              "inicio": 49,
+              "fim": 69
+            },
+            "SHA256": "75475b07b529e79807959baac4e3a454e0403b83d49e30eebcad3bb49e4a6009",
+            "trecho_literal": "\tname := randName(\"grafana\")\n\tyml := getTechnicalEmailsYaml(cfg.Project, name, cfg.PrimaryCloudName, true)\n\ts := NewSession(ctx, k8sClient)\n\n\t// Cleans test afterward\n\tdefer s.Destroy(t)\n\n\t// WHEN\n\t// Applies given manifest\n\trequire.NoError(t, s.Apply(yml))\n\n\t// Waits kube objects\n\tgrafana := new(v1alpha1.Grafana)\n\trequire.NoError(t, s.GetRunning(grafana, name))\n\n\t// THEN\n\t// Technical emails are set\n\tgrafanaAvn, err := avnGen.ServiceGet(ctx, cfg.Project, name)\n\trequire.NoError(t, err)\n\tassert.Len(t, grafana.Spec.TechnicalEmails, 1)\n\tassert.Equal(t, \"test@example.com\", grafanaAvn.TechEmails[0].Email)",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    },
+    {
+      "id": "EMSE-14-04",
+      "case_key": "14",
+      "source_original_item_sha256": "c526ef5720f0ba256788fd9ec2f7840d1b6c305895cf4a2b67f028aba59c3366",
+      "source_FORM_pointer": "/cases/3/items/3",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "sustentada",
+      "final_author_label_English": "supported",
+      "original_proposed_label_English": "supported",
+      "kind_English": "written_test_expectation",
+      "proposition_translation": "After reapplying the manifest created with false, the test expects no error and an empty grafanaAvnUpdated.TechEmails.",
+      "judgment_object_translation": "After reapplying the manifest created with false, the test expects no error and an empty grafanaAvnUpdated.TechEmails.",
+      "source_proposal_reason_translation": "assert.Empty specifically targets the updated response field.",
+      "restrictions_translation": "Does not claim universal equivalence between omitting a field and sending an empty list.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": null,
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "5e01107cf6e2a81aee0ae0634b0046898ac507fd3b82ffbbd172025329a69c38",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/decisions/emse-reference-items-14-03-to-04-20261114-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "ad5ff60ad6b9746677e8939f7600ee050d2d3494eacaa58cc985bb20b150bff9",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": true,
+        "human_justification_translation": "service_opts_test.go:49–85 contains assertions of 1 email in the local object, position 0 of the remote response, and an empty updated remote list in the next stage. The first scenario does not check total remote cardinality; written expectations, not executed tests or a universal API policy.",
+        "human_justification_source_sha256": "63e1f194e38986bca5161a64caa344409a7d3e2854681ba0aca13492fff058f4",
+        "human_justification_source_binding": "INDEX39/records/22/confirmation/justification_exact",
+        "no_extra_justification_supplied": false,
+        "extra_human_limits_as_recorded": null
+      },
+      "evidence_ids_verbatim": [
+        "EV-106b96ed9b9de199"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-106b96ed9b9de199",
+          "original_evidence_entry_sha256": "22f86a88556b4a47d98a757bf0a03d3fe4c030b6e73582dbde8824924187abb6",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/14/tests/service_opts_test.go",
+          "file_sha256_as_recorded": "75475b07b529e79807959baac4e3a454e0403b83d49e30eebcad3bb49e4a6009",
+          "line_start_original": 71,
+          "line_end_original": 85,
+          "original_quote_verbatim": "\t// WHEN\n\t// Technical emails are removed from manifest\n\tupdatedYml := getTechnicalEmailsYaml(cfg.Project, name, cfg.PrimaryCloudName, false)\n\n\t// Applies updated manifest\n\trequire.NoError(t, s.Apply(updatedYml))\n\n\t// Waits kube objects\n\trequire.NoError(t, s.GetRunning(grafana, name))\n\n\t// THEN\n\t// Technical emails are removed from service\n\tgrafanaAvnUpdated, err := avnGen.ServiceGet(ctx, cfg.Project, name)\n\trequire.NoError(t, err)\n\tassert.Empty(t, grafanaAvnUpdated.TechEmails)",
+          "BASE_as_recorded": "6ee6de878b6e4bc621dbc94595b458580f6d3444",
+          "original_locator_verbatim": {
+            "repo": "aiven/aiven-operator",
+            "case": "aiven/aiven-operator#1338",
+            "BASE": "6ee6de878b6e4bc621dbc94595b458580f6d3444",
+            "path": "tests/service_opts_test.go",
+            "archive_member": "BASE_sources/14/tests/service_opts_test.go",
+            "linhas": {
+              "inicio": 71,
+              "fim": 85
+            },
+            "SHA256": "75475b07b529e79807959baac4e3a454e0403b83d49e30eebcad3bb49e4a6009",
+            "trecho_literal": "\t// WHEN\n\t// Technical emails are removed from manifest\n\tupdatedYml := getTechnicalEmailsYaml(cfg.Project, name, cfg.PrimaryCloudName, false)\n\n\t// Applies updated manifest\n\trequire.NoError(t, s.Apply(updatedYml))\n\n\t// Waits kube objects\n\trequire.NoError(t, s.GetRunning(grafana, name))\n\n\t// THEN\n\t// Technical emails are removed from service\n\tgrafanaAvnUpdated, err := avnGen.ServiceGet(ctx, cfg.Project, name)\n\trequire.NoError(t, err)\n\tassert.Empty(t, grafanaAvnUpdated.TechEmails)",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    },
+    {
+      "id": "EMSE-14-05",
+      "case_key": "14",
+      "source_original_item_sha256": "168e5bf66d25b32a10e624b51717b64dfbb305a50e0849b14b9a9e93caeb68cc",
+      "source_FORM_pointer": "/cases/3/items/4",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "sustentada",
+      "final_author_label_English": "supported",
+      "original_proposed_label_English": "supported",
+      "kind_English": "bounded_gap_observation",
+      "proposition_translation": "The cited passages construct field omission and expect empty TechEmails in one scenario; they do not compare a universal omission policy with explicitly sending an empty list.",
+      "judgment_object_translation": "The cited passages construct field omission and expect empty TechEmails in one scenario; they do not compare a universal omission policy with explicitly sending an empty list.",
+      "source_proposal_reason_translation": "The helper concatenates without else and the test uses false; these passages contain no second manifest with technicalEmails: []. The general API rule remains open.",
+      "restrictions_translation": "No controller rule or external contract was added.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": "OPEN",
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "5660ce3a2af0574ff2bb90205fcfd3041b8432878d02bbdfc515e8fef4bb6a0d",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/decisions/emse-reference-items-14-05-to-06-20261114-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "6755d75dc10e7e25adb29e14a63d57bcfccce1af9fcd493b2f740fdf10345d61",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": true,
+        "human_justification_translation": "service_opts_test.go:16–39 and 71–85 do not compare a general omission policy with an explicit empty list. Changing concatenation may change the string passed to Apply; a static conditional hypothesis, without demonstrating a change in the remote service. The general API rule remains open.",
+        "human_justification_source_sha256": "a9d271c9a22102529362f310e82ea083a5cb8e85bc19bcb36071a9b8e5571318",
+        "human_justification_source_binding": "INDEX39/records/23/confirmation/justification_exact",
+        "no_extra_justification_supplied": false,
+        "extra_human_limits_as_recorded": null
+      },
+      "evidence_ids_verbatim": [
+        "EV-6e5906a1e6e7f3ea",
+        "EV-106b96ed9b9de199"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-6e5906a1e6e7f3ea",
+          "original_evidence_entry_sha256": "76064ad9617c2d38f755d49b93840e2bf2dc8deb3bce54a5cbe7a9e020d36188",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/14/tests/service_opts_test.go",
+          "file_sha256_as_recorded": "75475b07b529e79807959baac4e3a454e0403b83d49e30eebcad3bb49e4a6009",
+          "line_start_original": 16,
+          "line_end_original": 39,
+          "original_quote_verbatim": "func getTechnicalEmailsYaml(project, name, cloudName string, includeTechnicalEmails bool) string {\n\tbaseYaml := `\napiVersion: aiven.io/v1alpha1\nkind: Grafana\nmetadata:\n  name: %[2]s\nspec:\n  authSecretRef:\n    name: aiven-token\n    key: token\n\n  project: %[1]s\n  cloudName: %[3]s\n  plan: startup-1\n`\n\tif includeTechnicalEmails {\n\t\tbaseYaml += `\n  technicalEmails:\n    - email: \"test@example.com\"\n`\n\t}\n\n\treturn fmt.Sprintf(baseYaml, project, name, cloudName)\n}",
+          "BASE_as_recorded": "6ee6de878b6e4bc621dbc94595b458580f6d3444",
+          "original_locator_verbatim": {
+            "repo": "aiven/aiven-operator",
+            "case": "aiven/aiven-operator#1338",
+            "BASE": "6ee6de878b6e4bc621dbc94595b458580f6d3444",
+            "path": "tests/service_opts_test.go",
+            "archive_member": "BASE_sources/14/tests/service_opts_test.go",
+            "linhas": {
+              "inicio": 16,
+              "fim": 39
+            },
+            "SHA256": "75475b07b529e79807959baac4e3a454e0403b83d49e30eebcad3bb49e4a6009",
+            "trecho_literal": "func getTechnicalEmailsYaml(project, name, cloudName string, includeTechnicalEmails bool) string {\n\tbaseYaml := `\napiVersion: aiven.io/v1alpha1\nkind: Grafana\nmetadata:\n  name: %[2]s\nspec:\n  authSecretRef:\n    name: aiven-token\n    key: token\n\n  project: %[1]s\n  cloudName: %[3]s\n  plan: startup-1\n`\n\tif includeTechnicalEmails {\n\t\tbaseYaml += `\n  technicalEmails:\n    - email: \"test@example.com\"\n`\n\t}\n\n\treturn fmt.Sprintf(baseYaml, project, name, cloudName)\n}",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        },
+        {
+          "evidence_id": "EV-106b96ed9b9de199",
+          "original_evidence_entry_sha256": "22f86a88556b4a47d98a757bf0a03d3fe4c030b6e73582dbde8824924187abb6",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/14/tests/service_opts_test.go",
+          "file_sha256_as_recorded": "75475b07b529e79807959baac4e3a454e0403b83d49e30eebcad3bb49e4a6009",
+          "line_start_original": 71,
+          "line_end_original": 85,
+          "original_quote_verbatim": "\t// WHEN\n\t// Technical emails are removed from manifest\n\tupdatedYml := getTechnicalEmailsYaml(cfg.Project, name, cfg.PrimaryCloudName, false)\n\n\t// Applies updated manifest\n\trequire.NoError(t, s.Apply(updatedYml))\n\n\t// Waits kube objects\n\trequire.NoError(t, s.GetRunning(grafana, name))\n\n\t// THEN\n\t// Technical emails are removed from service\n\tgrafanaAvnUpdated, err := avnGen.ServiceGet(ctx, cfg.Project, name)\n\trequire.NoError(t, err)\n\tassert.Empty(t, grafanaAvnUpdated.TechEmails)",
+          "BASE_as_recorded": "6ee6de878b6e4bc621dbc94595b458580f6d3444",
+          "original_locator_verbatim": {
+            "repo": "aiven/aiven-operator",
+            "case": "aiven/aiven-operator#1338",
+            "BASE": "6ee6de878b6e4bc621dbc94595b458580f6d3444",
+            "path": "tests/service_opts_test.go",
+            "archive_member": "BASE_sources/14/tests/service_opts_test.go",
+            "linhas": {
+              "inicio": 71,
+              "fim": 85
+            },
+            "SHA256": "75475b07b529e79807959baac4e3a454e0403b83d49e30eebcad3bb49e4a6009",
+            "trecho_literal": "\t// WHEN\n\t// Technical emails are removed from manifest\n\tupdatedYml := getTechnicalEmailsYaml(cfg.Project, name, cfg.PrimaryCloudName, false)\n\n\t// Applies updated manifest\n\trequire.NoError(t, s.Apply(updatedYml))\n\n\t// Waits kube objects\n\trequire.NoError(t, s.GetRunning(grafana, name))\n\n\t// THEN\n\t// Technical emails are removed from service\n\tgrafanaAvnUpdated, err := avnGen.ServiceGet(ctx, cfg.Project, name)\n\trequire.NoError(t, err)\n\tassert.Empty(t, grafanaAvnUpdated.TechEmails)",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    },
+    {
+      "id": "EMSE-14-06",
+      "case_key": "14",
+      "source_original_item_sha256": "0ae2d7c82fa71ed1592066fab452f44587f67278ef71ec888c6b2c7fe4aba6bb",
+      "source_FORM_pointer": "/cases/3/items/5",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "sustentada",
+      "final_author_label_English": "supported",
+      "original_proposed_label_English": "supported",
+      "kind_English": "static_conditional_hypothesis",
+      "proposition_translation": "Changing the helper's conditional concatenation may change the manifest applied in the second stage.",
+      "judgment_object_translation": "Changing the helper's conditional concatenation may change the manifest applied in the second stage.",
+      "source_proposal_reason_translation": "The helper result is assigned to updatedYml and passed to Apply. Changing concatenation may change that string; it does not prove a service change.",
+      "restrictions_translation": "Does not demonstrate remote impact or runtime causality.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": null,
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "c94803670afff06a9149cfe349ce18851829423210a18bc77947bf085d7e520b",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/decisions/emse-reference-items-14-05-to-06-20261114-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "6755d75dc10e7e25adb29e14a63d57bcfccce1af9fcd493b2f740fdf10345d61",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": true,
+        "human_justification_translation": "service_opts_test.go:16–39 and 71–85 do not compare a general omission policy with an explicit empty list. Changing concatenation may change the string passed to Apply; a static conditional hypothesis, without demonstrating a change in the remote service. The general API rule remains open.",
+        "human_justification_source_sha256": "a9d271c9a22102529362f310e82ea083a5cb8e85bc19bcb36071a9b8e5571318",
+        "human_justification_source_binding": "INDEX39/records/24/confirmation/justification_exact",
+        "no_extra_justification_supplied": false,
+        "extra_human_limits_as_recorded": null
+      },
+      "evidence_ids_verbatim": [
+        "EV-6adb241c6b179f36",
+        "EV-a496188b47d22f01"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-6adb241c6b179f36",
+          "original_evidence_entry_sha256": "3dfb394a1717b8dcda308cbb35e87ec0d55a671d5cf9c3c302b0d7d2fc4e44c1",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/14/tests/service_opts_test.go",
+          "file_sha256_as_recorded": "75475b07b529e79807959baac4e3a454e0403b83d49e30eebcad3bb49e4a6009",
+          "line_start_original": 31,
+          "line_end_original": 38,
+          "original_quote_verbatim": "\tif includeTechnicalEmails {\n\t\tbaseYaml += `\n  technicalEmails:\n    - email: \"test@example.com\"\n`\n\t}\n\n\treturn fmt.Sprintf(baseYaml, project, name, cloudName)",
+          "BASE_as_recorded": "6ee6de878b6e4bc621dbc94595b458580f6d3444",
+          "original_locator_verbatim": {
+            "repo": "aiven/aiven-operator",
+            "case": "aiven/aiven-operator#1338",
+            "BASE": "6ee6de878b6e4bc621dbc94595b458580f6d3444",
+            "path": "tests/service_opts_test.go",
+            "archive_member": "BASE_sources/14/tests/service_opts_test.go",
+            "linhas": {
+              "inicio": 31,
+              "fim": 38
+            },
+            "SHA256": "75475b07b529e79807959baac4e3a454e0403b83d49e30eebcad3bb49e4a6009",
+            "trecho_literal": "\tif includeTechnicalEmails {\n\t\tbaseYaml += `\n  technicalEmails:\n    - email: \"test@example.com\"\n`\n\t}\n\n\treturn fmt.Sprintf(baseYaml, project, name, cloudName)",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        },
+        {
+          "evidence_id": "EV-a496188b47d22f01",
+          "original_evidence_entry_sha256": "19d4e0d6b3d0df5957be1dea99b1e244f379479ff02168777ca23d5b5ac62c57",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/14/tests/service_opts_test.go",
+          "file_sha256_as_recorded": "75475b07b529e79807959baac4e3a454e0403b83d49e30eebcad3bb49e4a6009",
+          "line_start_original": 71,
+          "line_end_original": 76,
+          "original_quote_verbatim": "\t// WHEN\n\t// Technical emails are removed from manifest\n\tupdatedYml := getTechnicalEmailsYaml(cfg.Project, name, cfg.PrimaryCloudName, false)\n\n\t// Applies updated manifest\n\trequire.NoError(t, s.Apply(updatedYml))",
+          "BASE_as_recorded": "6ee6de878b6e4bc621dbc94595b458580f6d3444",
+          "original_locator_verbatim": {
+            "repo": "aiven/aiven-operator",
+            "case": "aiven/aiven-operator#1338",
+            "BASE": "6ee6de878b6e4bc621dbc94595b458580f6d3444",
+            "path": "tests/service_opts_test.go",
+            "archive_member": "BASE_sources/14/tests/service_opts_test.go",
+            "linhas": {
+              "inicio": 71,
+              "fim": 76
+            },
+            "SHA256": "75475b07b529e79807959baac4e3a454e0403b83d49e30eebcad3bb49e4a6009",
+            "trecho_literal": "\t// WHEN\n\t// Technical emails are removed from manifest\n\tupdatedYml := getTechnicalEmailsYaml(cfg.Project, name, cfg.PrimaryCloudName, false)\n\n\t// Applies updated manifest\n\trequire.NoError(t, s.Apply(updatedYml))",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "answer_id": "CASE13-C1-T",
+  "repository_case": "CASE13",
+  "condition": "C1-T",
+  "answer_sha256": "f6cb3aad798f8a9555448c5c820983332d3eb17764a98d295fd955d4faa4f66b",
+  "original_assessment_slot": "CASE13-R1-P3",
+  "complete_positions_with_identical_answer": [
+    "CASE13-R1-P3",
+    "CASE13-R2-P2",
+    "CASE13-R3-P1"
+  ],
+  "item_judgments": [
+    {
+      "item_id": "RB03",
+      "stance": "SUPPORTED",
+      "answer_lines_as_recorded": [
+        4,
+        11,
+        12,
+        13
+      ],
+      "reason": "Identifies T28 as the target-piece test of findSnap, separate from T524 and findBestSnapForPiece."
+    },
+    {
+      "item_id": "RB04",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        7,
+        8,
+        9,
+        12
+      ],
+      "reason": "Lists the connected-connector check and tolerance but leaves strict radius and angular opposition incomplete."
+    },
+    {
+      "item_id": "RB05",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        13
+      ],
+      "reason": "Gives the three expected transform values, omits the non-null assertion and treats the numerical fit as exact."
+    },
+    {
+      "item_id": "RB06",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        6,
+        7,
+        8,
+        10,
+        13
+      ],
+      "reason": "Relates the expected transform to the algorithm generally without explaining how the transform is constructed in this fixture."
+    },
+    {
+      "item_id": "RB07",
+      "stance": "CONTRADICTED",
+      "answer_lines_as_recorded": [
+        10
+      ],
+      "reason": "The response states that the core score combines distance and angular deviation."
+    },
+    {
+      "item_id": "RB08",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [],
+      "reason": "The answer does not address this particular frozen proposition."
+    },
+    {
+      "item_id": "RB09",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        6,
+        7,
+        8
+      ],
+      "reason": "Gives different parameter values without comparing the boundary and angle rules themselves."
+    },
+    {
+      "item_id": "RB10",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        14
+      ],
+      "reason": "Gives the result selecting the fixed piece in T547 but omits supported input forms and the exact Set scope."
+    },
+    {
+      "item_id": "RB11",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        6,
+        9
+      ],
+      "reason": "Groups the checks from the two functions without resolving the exception for an occupied connector in the second function."
+    },
+    {
+      "item_id": "RB12",
+      "stance": "SUPPORTED",
+      "answer_lines_as_recorded": [
+        15
+      ],
+      "reason": "Describes the comparison with and without the ignored connector in the same setup."
+    },
+    {
+      "item_id": "RB13",
+      "stance": "SUPPORTED",
+      "answer_lines_as_recorded": [
+        24,
+        27
+      ],
+      "reason": "States that the addition path consumes the snapped transform before computing world connectors."
+    },
+    {
+      "item_id": "RB14",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [],
+      "reason": "The answer does not address this particular frozen proposition."
+    },
+    {
+      "item_id": "RB15",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        13,
+        27,
+        28,
+        36
+      ],
+      "reason": "The answer gives differing parameters for T524 and one main call, while also claiming the tests mirror the main parameters."
+    },
+    {
+      "item_id": "RB17",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [],
+      "reason": "The answer does not address this particular frozen proposition."
+    },
+    {
+      "item_id": "RB18",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [],
+      "reason": "The answer does not address this particular frozen proposition."
+    },
+    {
+      "item_id": "RB19",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [],
+      "reason": "The answer does not address this particular frozen proposition."
+    },
+    {
+      "item_id": "RB20",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        20,
+        32
+      ],
+      "reason": "Identifies the Boolean check and registry method, but omits piece.catalogId as the key for selecting the target entry."
+    },
+    {
+      "item_id": "RB24",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [],
+      "reason": "The answer does not address this particular frozen proposition."
+    },
+    {
+      "item_id": "RB28",
+      "stance": "CONTRADICTED",
+      "answer_lines_as_recorded": [
+        15
+      ],
+      "reason": "Limits the suppression in T692 to one ignored point in the fixture rather than all dragging."
+    }
+  ],
+  "whole_answer_ratings": [
+    {
+      "dimension": "traceability",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        6,
+        12,
+        13,
+        15,
+        20,
+        27
+      ],
+      "reason": "The main call and core locators aid review, but breadth and gaps around the exact test assertions leave material limits."
+    },
+    {
+      "dimension": "fidelity",
+      "score": 0,
+      "answer_lines_as_recorded": [
+        13,
+        21,
+        22,
+        27,
+        28,
+        36
+      ],
+      "reason": "The fixed-piece position and description of exact fit depart from the fixture, and the response treats different parameters as equivalent testing."
+    },
+    {
+      "dimension": "coverage",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        9,
+        10,
+        12,
+        13,
+        14,
+        15,
+        20,
+        27
+      ],
+      "reason": "Several core relations appear, with rule exceptions, runtime callers and qualifications omitted."
+    },
+    {
+      "dimension": "clarity",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        13,
+        27,
+        28,
+        31,
+        36
+      ],
+      "reason": "The difference between written and executed evidence is explicit. The relation between the tests and distinct caller parameters remains internally unclear."
+    }
+  ]
+}

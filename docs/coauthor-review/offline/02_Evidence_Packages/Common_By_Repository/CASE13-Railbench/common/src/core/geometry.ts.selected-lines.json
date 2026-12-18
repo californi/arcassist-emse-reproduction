@@ -1,0 +1,658 @@
+{
+  "repository_relative_path": "src/core/geometry.ts",
+  "source_file_SHA256": "1d8c4e0870c946586ebce3cb1c60fed7c0ff9458f65e39e9ef99f5e4bbc297b4",
+  "ranges": [
+    [
+      4,
+      20
+    ],
+    [
+      281,
+      335
+    ],
+    [
+      349,
+      435
+    ]
+  ],
+  "selected_lines": [
+    {
+      "line": 4,
+      "text": "export const deg2rad = (d: number) => (d * Math.PI) / 180;"
+    },
+    {
+      "line": 5,
+      "text": "export const rad2deg = (r: number) => (r * 180) / Math.PI;"
+    },
+    {
+      "line": 6,
+      "text": "export const normAngle = (a: number) => ((a % 360) + 360) % 360;"
+    },
+    {
+      "line": 7,
+      "text": ""
+    },
+    {
+      "line": 8,
+      "text": "export function rotate(p: Vec2, deg: number): Vec2 {"
+    },
+    {
+      "line": 9,
+      "text": "  const r = deg2rad(deg);"
+    },
+    {
+      "line": 10,
+      "text": "  return {"
+    },
+    {
+      "line": 11,
+      "text": "    x: p.x * Math.cos(r) - p.y * Math.sin(r),"
+    },
+    {
+      "line": 12,
+      "text": "    y: p.x * Math.sin(r) + p.y * Math.cos(r),"
+    },
+    {
+      "line": 13,
+      "text": "  };"
+    },
+    {
+      "line": 14,
+      "text": "}"
+    },
+    {
+      "line": 15,
+      "text": ""
+    },
+    {
+      "line": 16,
+      "text": "export const dist = (a: Vec2, b: Vec2) => Math.hypot(a.x - b.x, a.y - b.y);"
+    },
+    {
+      "line": 17,
+      "text": ""
+    },
+    {
+      "line": 18,
+      "text": "export function transformPoint(p: Vec2, t: { x: number; y: number; rotation: number }): Vec2 {"
+    },
+    {
+      "line": 19,
+      "text": "  const rot = rotate(p, t.rotation);"
+    },
+    {
+      "line": 20,
+      "text": "  return { x: t.x + rot.x, y: t.y + rot.y };"
+    },
+    {
+      "line": 281,
+      "text": "export function getPieceLocalCenter(entry: CatalogEntry): Vec2 {"
+    },
+    {
+      "line": 282,
+      "text": "  const kind = entry.kind;"
+    },
+    {
+      "line": 283,
+      "text": ""
+    },
+    {
+      "line": 284,
+      "text": "  if (entry.isRoad) {"
+    },
+    {
+      "line": 285,
+      "text": "    if (kind === \"straight\" || kind === \"accessory\" || kind === \"turnout-left\" || kind === \"turnout-right\" || kind === \"crossing\") {"
+    },
+    {
+      "line": 286,
+      "text": "      const l = entry.length ?? 200;"
+    },
+    {
+      "line": 287,
+      "text": "      return { x: l / 2, y: 0 };"
+    },
+    {
+      "line": 288,
+      "text": "    }"
+    },
+    {
+      "line": 289,
+      "text": "    if (kind === \"curve\") {"
+    },
+    {
+      "line": 290,
+      "text": "      const r = entry.radius ?? 200;"
+    },
+    {
+      "line": 291,
+      "text": "      const a = entry.angle ?? 90;"
+    },
+    {
+      "line": 292,
+      "text": "      const halfRad = deg2rad(a / 2);"
+    },
+    {
+      "line": 293,
+      "text": "      return {"
+    },
+    {
+      "line": 294,
+      "text": "        x: r * Math.sin(halfRad),"
+    },
+    {
+      "line": 295,
+      "text": "        y: r * (1 - Math.cos(halfRad)),"
+    },
+    {
+      "line": 296,
+      "text": "      };"
+    },
+    {
+      "line": 297,
+      "text": "    }"
+    },
+    {
+      "line": 298,
+      "text": "  }"
+    },
+    {
+      "line": 299,
+      "text": ""
+    },
+    {
+      "line": 300,
+      "text": "  if (kind === \"curved-turnout-left\" || (kind === \"turnout-left\" && entry.radius && !entry.length)) {"
+    },
+    {
+      "line": 301,
+      "text": "    const r = ((entry.radius ?? 360) + (entry.branchRadius ?? 437.5)) / 2;"
+    },
+    {
+      "line": 302,
+      "text": "    const a = ((entry.angle ?? 30) + (entry.branchAngle ?? 30)) / 2;"
+    },
+    {
+      "line": 303,
+      "text": "    const halfRad = deg2rad(a / 2);"
+    },
+    {
+      "line": 304,
+      "text": "    return {"
+    },
+    {
+      "line": 305,
+      "text": "      x: r * Math.sin(halfRad),"
+    },
+    {
+      "line": 306,
+      "text": "      y: r * (1 - Math.cos(halfRad)),"
+    },
+    {
+      "line": 307,
+      "text": "    };"
+    },
+    {
+      "line": 308,
+      "text": "  }"
+    },
+    {
+      "line": 309,
+      "text": "  if (kind === \"curved-turnout-right\" || (kind === \"turnout-right\" && entry.radius && !entry.length)) {"
+    },
+    {
+      "line": 310,
+      "text": "    const r = ((entry.radius ?? 360) + (entry.branchRadius ?? 437.5)) / 2;"
+    },
+    {
+      "line": 311,
+      "text": "    const a = ((entry.angle ?? 30) + (entry.branchAngle ?? 30)) / 2;"
+    },
+    {
+      "line": 312,
+      "text": "    const halfRad = deg2rad(a / 2);"
+    },
+    {
+      "line": 313,
+      "text": "    return {"
+    },
+    {
+      "line": 314,
+      "text": "      x: r * Math.sin(halfRad),"
+    },
+    {
+      "line": 315,
+      "text": "      y: -r * (1 - Math.cos(halfRad)),"
+    },
+    {
+      "line": 316,
+      "text": "    };"
+    },
+    {
+      "line": 317,
+      "text": "  }"
+    },
+    {
+      "line": 318,
+      "text": "  if (kind === \"straight\" || kind === \"accessory\" || kind === \"turnout-left\" || kind === \"turnout-right\" || kind === \"three-way\" || kind === \"dkw\") {"
+    },
+    {
+      "line": 319,
+      "text": "    const l = entry.length ?? 188.3;"
+    },
+    {
+      "line": 320,
+      "text": "    return { x: l / 2, y: 0 };"
+    },
+    {
+      "line": 321,
+      "text": "  }"
+    },
+    {
+      "line": 322,
+      "text": "  if (kind === \"curve\") {"
+    },
+    {
+      "line": 323,
+      "text": "    const r = entry.radius ?? 437.5;"
+    },
+    {
+      "line": 324,
+      "text": "    const a = entry.angle ?? 30;"
+    },
+    {
+      "line": 325,
+      "text": "    const halfRad = deg2rad(a / 2);"
+    },
+    {
+      "line": 326,
+      "text": "    return {"
+    },
+    {
+      "line": 327,
+      "text": "      x: r * Math.sin(halfRad),"
+    },
+    {
+      "line": 328,
+      "text": "      y: r * (1 - Math.cos(halfRad)),"
+    },
+    {
+      "line": 329,
+      "text": "    };"
+    },
+    {
+      "line": 330,
+      "text": "  }"
+    },
+    {
+      "line": 331,
+      "text": "  if (kind === \"crossing\" || kind === \"turntable\") {"
+    },
+    {
+      "line": 332,
+      "text": "    return { x: 0, y: 0 };"
+    },
+    {
+      "line": 333,
+      "text": "  }"
+    },
+    {
+      "line": 334,
+      "text": "  return { x: 50, y: 0 };"
+    },
+    {
+      "line": 335,
+      "text": "}"
+    },
+    {
+      "line": 349,
+      "text": "/** Ermittelt den geometrischen Mittelpunkt in Weltkoordinaten. */"
+    },
+    {
+      "line": 350,
+      "text": "export function getPieceCenterWorld(entry: CatalogEntry, transform: Transform): Vec2 {"
+    },
+    {
+      "line": 351,
+      "text": "  const localCenter = getPieceLocalCenter(entry);"
+    },
+    {
+      "line": 352,
+      "text": "  return transformPoint(localCenter, transform);"
+    },
+    {
+      "line": 353,
+      "text": "}"
+    },
+    {
+      "line": 354,
+      "text": ""
+    },
+    {
+      "line": 355,
+      "text": "/** Dreht ein Gleisstück um seinen eigenen geometrischen Mittelpunkt (Centrum). */"
+    },
+    {
+      "line": 356,
+      "text": "export function rotatePieceAroundCenter("
+    },
+    {
+      "line": 357,
+      "text": "  entry: CatalogEntry,"
+    },
+    {
+      "line": 358,
+      "text": "  currentTransform: Transform,"
+    },
+    {
+      "line": 359,
+      "text": "  deltaDeg: number,"
+    },
+    {
+      "line": 360,
+      "text": "): Transform {"
+    },
+    {
+      "line": 361,
+      "text": "  const center = getPieceCenterWorld(entry, currentTransform);"
+    },
+    {
+      "line": 362,
+      "text": "  const newRotation = normAngle(currentTransform.rotation + deltaDeg);"
+    },
+    {
+      "line": 363,
+      "text": "  const localCenter = getPieceLocalCenter(entry);"
+    },
+    {
+      "line": 364,
+      "text": "  const rotatedOffset = rotate(localCenter, newRotation);"
+    },
+    {
+      "line": 365,
+      "text": "  return {"
+    },
+    {
+      "line": 366,
+      "text": "    x: center.x - rotatedOffset.x,"
+    },
+    {
+      "line": 367,
+      "text": "    y: center.y - rotatedOffset.y,"
+    },
+    {
+      "line": 368,
+      "text": "    rotation: newRotation,"
+    },
+    {
+      "line": 369,
+      "text": "  };"
+    },
+    {
+      "line": 370,
+      "text": "}"
+    },
+    {
+      "line": 371,
+      "text": ""
+    },
+    {
+      "line": 372,
+      "text": "export interface RotatableItem {"
+    },
+    {
+      "line": 373,
+      "text": "  id: string;"
+    },
+    {
+      "line": 374,
+      "text": "  type: \"piece\" | \"model\";"
+    },
+    {
+      "line": 375,
+      "text": "  transform: Transform;"
+    },
+    {
+      "line": 376,
+      "text": "  entry?: CatalogEntry;"
+    },
+    {
+      "line": 377,
+      "text": "}"
+    },
+    {
+      "line": 378,
+      "text": ""
+    },
+    {
+      "line": 379,
+      "text": "/** Berechnet den gemeinsamen Schwerpunkt (Centroid) einer Menge von Gleisstücken und Modellen. */"
+    },
+    {
+      "line": 380,
+      "text": "export function computeGroupCentroid(items: RotatableItem[]): Vec2 {"
+    },
+    {
+      "line": 381,
+      "text": "  if (items.length === 0) return { x: 0, y: 0 };"
+    },
+    {
+      "line": 382,
+      "text": "  let sumX = 0;"
+    },
+    {
+      "line": 383,
+      "text": "  let sumY = 0;"
+    },
+    {
+      "line": 384,
+      "text": "  for (const item of items) {"
+    },
+    {
+      "line": 385,
+      "text": "    if (item.type === \"piece\" && item.entry) {"
+    },
+    {
+      "line": 386,
+      "text": "      const c = getPieceCenterWorld(item.entry, item.transform);"
+    },
+    {
+      "line": 387,
+      "text": "      sumX += c.x;"
+    },
+    {
+      "line": 388,
+      "text": "      sumY += c.y;"
+    },
+    {
+      "line": 389,
+      "text": "    } else {"
+    },
+    {
+      "line": 390,
+      "text": "      sumX += item.transform.x;"
+    },
+    {
+      "line": 391,
+      "text": "      sumY += item.transform.y;"
+    },
+    {
+      "line": 392,
+      "text": "    }"
+    },
+    {
+      "line": 393,
+      "text": "  }"
+    },
+    {
+      "line": 394,
+      "text": "  return { x: sumX / items.length, y: sumY / items.length };"
+    },
+    {
+      "line": 395,
+      "text": "}"
+    },
+    {
+      "line": 396,
+      "text": ""
+    },
+    {
+      "line": 397,
+      "text": "/**"
+    },
+    {
+      "line": 398,
+      "text": " * Dreht eine Gruppe von Gleisstücken und Modellen starr als eine Einheit (\"all as one part\")"
+    },
+    {
+      "line": 399,
+      "text": " * um ein gemeinsames Drehzentrum (standardmäßig der Schwerpunkt der Gruppe)."
+    },
+    {
+      "line": 400,
+      "text": " */"
+    },
+    {
+      "line": 401,
+      "text": "export function rotateGroupAroundCentroid("
+    },
+    {
+      "line": 402,
+      "text": "  items: RotatableItem[],"
+    },
+    {
+      "line": 403,
+      "text": "  deltaDeg: number,"
+    },
+    {
+      "line": 404,
+      "text": "  centroid?: Vec2,"
+    },
+    {
+      "line": 405,
+      "text": "): Map<string, Transform> {"
+    },
+    {
+      "line": 406,
+      "text": "  const center = centroid ?? computeGroupCentroid(items);"
+    },
+    {
+      "line": 407,
+      "text": "  const result = new Map<string, Transform>();"
+    },
+    {
+      "line": 408,
+      "text": ""
+    },
+    {
+      "line": 409,
+      "text": "  for (const item of items) {"
+    },
+    {
+      "line": 410,
+      "text": "    if (item.type === \"piece\" && item.entry) {"
+    },
+    {
+      "line": 411,
+      "text": "      const c = getPieceCenterWorld(item.entry, item.transform);"
+    },
+    {
+      "line": 412,
+      "text": "      const offset = { x: c.x - center.x, y: c.y - center.y };"
+    },
+    {
+      "line": 413,
+      "text": "      const rotatedOffset = rotate(offset, deltaDeg);"
+    },
+    {
+      "line": 414,
+      "text": "      const newCenter = { x: center.x + rotatedOffset.x, y: center.y + rotatedOffset.y };"
+    },
+    {
+      "line": 415,
+      "text": ""
+    },
+    {
+      "line": 416,
+      "text": "      const newRotation = normAngle(item.transform.rotation + deltaDeg);"
+    },
+    {
+      "line": 417,
+      "text": "      const localCenter = getPieceLocalCenter(item.entry);"
+    },
+    {
+      "line": 418,
+      "text": "      const rotLocal = rotate(localCenter, newRotation);"
+    },
+    {
+      "line": 419,
+      "text": "      result.set(item.id, {"
+    },
+    {
+      "line": 420,
+      "text": "        x: newCenter.x - rotLocal.x,"
+    },
+    {
+      "line": 421,
+      "text": "        y: newCenter.y - rotLocal.y,"
+    },
+    {
+      "line": 422,
+      "text": "        rotation: newRotation,"
+    },
+    {
+      "line": 423,
+      "text": "      });"
+    },
+    {
+      "line": 424,
+      "text": "    } else {"
+    },
+    {
+      "line": 425,
+      "text": "      const offset = { x: item.transform.x - center.x, y: item.transform.y - center.y };"
+    },
+    {
+      "line": 426,
+      "text": "      const rotatedOffset = rotate(offset, deltaDeg);"
+    },
+    {
+      "line": 427,
+      "text": "      result.set(item.id, {"
+    },
+    {
+      "line": 428,
+      "text": "        x: center.x + rotatedOffset.x,"
+    },
+    {
+      "line": 429,
+      "text": "        y: center.y + rotatedOffset.y,"
+    },
+    {
+      "line": 430,
+      "text": "        rotation: normAngle(item.transform.rotation + deltaDeg),"
+    },
+    {
+      "line": 431,
+      "text": "      });"
+    },
+    {
+      "line": 432,
+      "text": "    }"
+    },
+    {
+      "line": 433,
+      "text": "  }"
+    },
+    {
+      "line": 434,
+      "text": ""
+    },
+    {
+      "line": 435,
+      "text": "  return result;"
+    }
+  ],
+  "evidence_BASE_as_recorded": null,
+  "source_BASE_binding_not_certified": true
+}

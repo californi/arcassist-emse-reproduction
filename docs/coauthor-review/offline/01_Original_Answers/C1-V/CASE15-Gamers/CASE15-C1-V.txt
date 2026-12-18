@@ -1,0 +1,40 @@
+Based on the provided research brief and source files, here is the analysis of the local relationships between the implementation and the tests.
+
+### 1. Test Rationale and Implementation Support
+
+The test file `PolicyAndGuidelinesScreenTest.kt` establishes a rationale for verifying the `Policy_GuidelinesScreen` through a "callback fixture" pattern rather than asserting actual UI navigation.
+
+**A. Verification of UI Content (Title and Text)**
+*   **Test Expectation:** The test `test_content_is_displayed` asserts the existence of a node with the tag `"screenTitle"` and text containing "1. Fairness & Lottery System" (lines 37-39 in `PolicyAndGuidelinesScreenTest.kt`).
+*   **Implementation Support:** The implementation in `Policy_GuidelinesScreen.kt` (lines 63-78) renders a `ScreenHeader` and a `Column` containing the policy text.
+*   **Evidence Gap:** The implementation code (lines 63-78) contains commented-out code (lines 64-72) that explicitly defines the `testTag("screenTitle")` and the back button logic. The active code delegates the header rendering to `ScreenHeader` (line 65).
+*   **Conclusion:** The test expects a tag that is currently commented out in the implementation. The test rationale relies on the assumption that `ScreenHeader` will publish this tag, but the current implementation does not.
+
+**B. Verification of Back Button Callback**
+*   **Test Expectation:** The test `test_back_button` (lines 44-50) clicks a node with the tag `"backButton"` and asserts that a boolean flag `backClicked` is true.
+*   **Implementation Support:** The implementation (lines 63-78) calls `ScreenHeader(title = ..., onBack = onBack)` (line 65).
+*   **Evidence Gap:** The implementation does not define a node with the tag `"backButton"`. The logic for the back button is entirely contained within the commented-out block (lines 64-72).
+*   **Conclusion:** The test expects a UI element (`backButton`) that does not exist in the active code. The test rationale is based on the hypothesis that `ScreenHeader` will implement the back button logic and expose the tag, but the current implementation does not.
+
+### 2. Insufficient Evidence
+
+The evidence is insufficient to confirm the test's assertions because the implementation does not match the test's selectors.
+
+*   **Missing Tags:** The test file queries for `testTag("screenTitle")` and `testTag("backButton")`. The implementation file `Policy_GuidelinesScreen.kt` does not apply these tags to any active nodes.
+*   **Missing Logic:** The implementation delegates to `ScreenHeader` (line 65), but the `ScreenHeader` component is not visible in the provided files. Therefore, it is impossible to verify if `ScreenHeader` actually implements the back button or the title tag.
+*   **Unverified Dependencies:** The test relies on `ScreenHeader` to provide the UI elements the test queries for. Since `ScreenHeader` is an external dependency not included in the focal COMMON, the relationship between the test and the implementation is broken.
+
+### 3. Hypothesis and Conditions
+
+**Hypothesis:**
+The test `PolicyAndGuidelinesScreenTest.kt` is designed to validate the *contract* of the `Policy_GuidelinesScreen` (specifically the presence of a title and a back navigation callback) rather than the current implementation. The test assumes that the `ScreenHeader` component will be implemented to:
+1.  Display the title with the tag `"screenTitle"`.
+2.  Implement the back button with the tag `"backButton"`.
+
+**Conditions and Limits:**
+*   **Scope:** This hypothesis is limited to the `Policy_GuidelinesScreen` and its immediate dependency, `ScreenHeader`.
+*   **Limitation:** The provided evidence does not support the claim that `ScreenHeader` will implement these features. The implementation file explicitly comments out the logic for these features (lines 64-72), suggesting they are pending implementation or placeholders.
+*   **Resolution:** To resolve the gap, the implementation file `Policy_GuidelinesScreen.kt` would need to be updated to uncomment the back button logic and ensure `ScreenHeader` is implemented to match the test's expectations.
+
+**Summary:**
+The test file `PolicyAndGuidelinesScreenTest.kt` (lines 37-50) asserts the existence of UI elements and a callback that are currently commented out in the implementation file `Policy_GuidelinesScreen.kt` (lines 64-72). The test rationale is valid only if the `ScreenHeader` component (not provided) is implemented to match the commented-out code.

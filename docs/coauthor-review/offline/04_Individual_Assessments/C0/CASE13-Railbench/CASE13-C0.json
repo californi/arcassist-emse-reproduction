@@ -1,0 +1,216 @@
+{
+  "answer_id": "CASE13-C0",
+  "repository_case": "CASE13",
+  "condition": "C0",
+  "answer_sha256": "a1111fa9e417a741eaae689cdc38198144d044f5d9e46ec022a4af814817e3f5",
+  "original_assessment_slot": "CASE13-R1-P2",
+  "complete_positions_with_identical_answer": [
+    "CASE13-R1-P2",
+    "CASE13-R2-P1",
+    "CASE13-R3-P4"
+  ],
+  "item_judgments": [
+    {
+      "item_id": "RB03",
+      "stance": "CONTRADICTED",
+      "answer_lines_as_recorded": [
+        16,
+        63
+      ],
+      "reason": "The answer attributes T28 to findBestSnapForPiece in its synthesis."
+    },
+    {
+      "item_id": "RB04",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        16
+      ],
+      "reason": "The answer gives radius and angle constraints without the strict boundary and full guard."
+    },
+    {
+      "item_id": "RB05",
+      "stance": "CONTRADICTED",
+      "answer_lines_as_recorded": [
+        18,
+        19,
+        20,
+        62
+      ],
+      "reason": "The answer presents T524 as a catalogue geometry test and denies testing snapping against the fixture."
+    },
+    {
+      "item_id": "RB06",
+      "stance": "CONTRADICTED",
+      "answer_lines_as_recorded": [
+        18,
+        19,
+        20
+      ],
+      "reason": "The response says T524 does not exercise the relevant snapping behaviour."
+    },
+    {
+      "item_id": "RB07",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [],
+      "reason": "The answer does not address this particular frozen proposition."
+    },
+    {
+      "item_id": "RB08",
+      "stance": "SUPPORTED",
+      "answer_lines_as_recorded": [
+        10
+      ],
+      "reason": "The answer gives the relaxed effective angular tolerance when d is at most 28."
+    },
+    {
+      "item_id": "RB09",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [],
+      "reason": "The answer does not address this particular frozen proposition."
+    },
+    {
+      "item_id": "RB10",
+      "stance": "CONTRADICTED",
+      "answer_lines_as_recorded": [
+        21,
+        22,
+        23
+      ],
+      "reason": "The answer calls T547 purely geometric, omitting its ignorePieceIds Set and denying its snapping scope."
+    },
+    {
+      "item_id": "RB11",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [],
+      "reason": "The answer does not address this particular frozen proposition."
+    },
+    {
+      "item_id": "RB12",
+      "stance": "CONTRADICTED",
+      "answer_lines_as_recorded": [
+        25,
+        27,
+        37,
+        38,
+        64
+      ],
+      "reason": "The answer attributes T692 to group rotation. The source compares the same fixture with and without a specific ignored connector."
+    },
+    {
+      "item_id": "RB13",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [],
+      "reason": "The answer does not address this particular frozen proposition."
+    },
+    {
+      "item_id": "RB14",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [],
+      "reason": "The answer does not address this particular frozen proposition."
+    },
+    {
+      "item_id": "RB15",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [],
+      "reason": "The answer does not address this particular frozen proposition."
+    },
+    {
+      "item_id": "RB17",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [],
+      "reason": "The answer does not address this particular frozen proposition."
+    },
+    {
+      "item_id": "RB18",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [],
+      "reason": "The answer does not address this particular frozen proposition."
+    },
+    {
+      "item_id": "RB19",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [],
+      "reason": "The answer does not address this particular frozen proposition."
+    },
+    {
+      "item_id": "RB20",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        9,
+        56
+      ],
+      "reason": "The Boolean filter is quoted. The lookup of the target with piece.catalogId is not stated."
+    },
+    {
+      "item_id": "RB24",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [],
+      "reason": "The answer does not address this particular frozen proposition."
+    },
+    {
+      "item_id": "RB28",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [],
+      "reason": "The answer does not address this particular frozen proposition."
+    }
+  ],
+  "whole_answer_ratings": [
+    {
+      "dimension": "traceability",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        8,
+        9,
+        10,
+        18,
+        27,
+        37
+      ],
+      "reason": "The filter and tolerance can be recovered, but the answer points to different tests for several focal scenarios."
+    },
+    {
+      "dimension": "fidelity",
+      "score": 0,
+      "answer_lines_as_recorded": [
+        18,
+        21,
+        27,
+        37,
+        61,
+        62,
+        63,
+        64
+      ],
+      "reason": "The answer misidentifies T524, T547, and T692 and incorrectly associates T28 with findBestSnapForPiece."
+    },
+    {
+      "dimension": "coverage",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        8,
+        9,
+        10,
+        16,
+        18,
+        21,
+        37
+      ],
+      "reason": "The response covers a subset of the implementation clues, with focal test and integration relations omitted or misidentified."
+    },
+    {
+      "dimension": "clarity",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        18,
+        21,
+        25,
+        37,
+        61,
+        62,
+        63,
+        64
+      ],
+      "reason": "The account is organised, but its naming of test IDs obscures which fixture and assertion support each claim."
+    }
+  ]
+}

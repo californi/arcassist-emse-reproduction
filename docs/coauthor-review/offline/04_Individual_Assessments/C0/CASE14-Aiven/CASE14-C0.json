@@ -1,0 +1,129 @@
+{
+  "answer_id": "CASE14-C0",
+  "repository_case": "CASE14",
+  "condition": "C0",
+  "answer_sha256": "8e77d37a9e29e50573d547389a9c133d315fa8849abf35d305b0861eb6a56f23",
+  "original_assessment_slot": "CASE14-R1-P1",
+  "complete_positions_with_identical_answer": [
+    "CASE14-R1-P1",
+    "CASE14-R2-P4",
+    "CASE14-R3-P3"
+  ],
+  "item_judgments": [
+    {
+      "item_id": "EMSE-14-01",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [
+        7,
+        8,
+        9
+      ],
+      "reason": "The answer discusses the applied manifests and does not describe the helper's conditional construction."
+    },
+    {
+      "item_id": "EMSE-14-02",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        8,
+        9,
+        14,
+        15,
+        49
+      ],
+      "reason": "It describes omission and later describes propagating an empty slice from the manifest, leaving the mapping to the false branch unclear."
+    },
+    {
+      "item_id": "EMSE-14-03",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        9,
+        10,
+        29
+      ],
+      "reason": "It identifies the Kubernetes list length, omitting the first-stage checks for errors and the email in the API response."
+    },
+    {
+      "item_id": "EMSE-14-04",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        9,
+        10,
+        14,
+        15
+      ],
+      "reason": "It reports the reapplication and empty-list expectation, omitting the error assertions."
+    },
+    {
+      "item_id": "EMSE-14-05",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        7,
+        8,
+        14,
+        24,
+        47,
+        49
+      ],
+      "reason": "It addresses one present-to-absent scenario, while later phrasing implies an empty slice in the manifest rather than the absent key."
+    },
+    {
+      "item_id": "EMSE-14-06",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [
+        9,
+        14,
+        15
+      ],
+      "reason": "It does not examine a change to the string concatenation."
+    }
+  ],
+  "whole_answer_ratings": [
+    {
+      "dimension": "traceability",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        9,
+        10,
+        25,
+        29
+      ],
+      "reason": "The file and assertions can be recovered, with imprecise or missing locators for the helper and the reapplication."
+    },
+    {
+      "dimension": "fidelity",
+      "score": 0,
+      "answer_lines_as_recorded": [
+        8,
+        10,
+        11,
+        24,
+        49
+      ],
+      "reason": "The answer overstates the difference between nil and empty and describes an empty manifest slice where the test uses an omitted field."
+    },
+    {
+      "dimension": "coverage",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        7,
+        9,
+        10,
+        23,
+        31
+      ],
+      "reason": "The two stages and backend assertion are partly described. The helper and material assertions are omitted."
+    },
+    {
+      "dimension": "clarity",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        8,
+        14,
+        24,
+        47,
+        49
+      ],
+      "reason": "Manifest omission and backend state are introduced clearly, then confounded by the propagation claim."
+    }
+  ]
+}

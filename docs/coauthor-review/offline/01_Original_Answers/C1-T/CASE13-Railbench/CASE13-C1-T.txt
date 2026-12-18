@@ -1,0 +1,36 @@
+Based on the supplied files, here is the analysis of how local relationships between the implementation and tests support the test rationale for the snapping logic in Railbench.
+
+### 1. Core Snapping Logic and Test Alignment
+The primary relationship exists between the `findSnap` and `findBestSnapForPiece` functions in `src/core/snapping.ts` and their corresponding unit tests in `tests/snapping.test.ts`.
+
+*   **Implementation (P01, P03):** The code in `snapping.ts` (lines 13–33 for `findSnap`; lines 75–103 for `findBestSnapForPiece`) establishes the rules for snapping:
+    *   It searches for connectors within a specific radius (default 20mm for `findSnap`, 45mm for `findBestSnapForPiece`).
+    *   It enforces an angle tolerance (10° for `findSnap`, 60° for `findBestSnapForPiece`).
+    *   It filters out connectors that are already connected (`c.connectedTo`) or belong to ignored pieces (`ignoreSet`).
+    *   It calculates a score based on distance and angle deviation to determine the "best" snap.
+*   **Test Support (P02, P05, P06, P07):** The tests directly validate these specific constraints.
+    *   **P02 (T28):** Confirms `findSnap` correctly identifies a target piece when a connector is within the radius and angle tolerance, while skipping connected connectors.
+    *   **P05 (T524):** Validates `findBestSnapForPiece`'s ability to snap a candidate piece (at 195, 8, 35°) to a fixed piece (at 188.3, 0, 0°) using the specific radius (45) and angle tolerance (60) parameters. The test expects the snapped transform to be `(188.3, 0, 0)`, confirming the logic calculates the exact position and rotation required for a perfect fit.
+    *   **P06 (T547):** Tests the `ignorePieceIds` parameter. It verifies that when dragging a group of pieces, the snapping logic correctly ignores the dragged pieces (`p-dragged-1`, `p-dragged-2`) and snaps to a stationary piece (`p-fixed`).
+    *   **P07 (T692):** Tests the `ignoreTargetConnectors` parameter. It demonstrates that providing an array to ignore a specific target connector (e.g., the second connector of `p-fixed`) results in `null` (no snap), whereas omitting this list results in a successful snap. This confirms the logic allows for "fluid movement" by temporarily disabling magnetic attraction to a specific point.
+
+### 2. Road Classification and Type Safety
+The implementation includes logic to ensure tracks snap only to compatible types (e.g., roads to roads, tracks to tracks).
+
+*   **Implementation (P03):** In `snapping.ts` (line 80), the code checks `Boolean(targetEntry?.isRoad) !== Boolean(entry.isRoad)`. If the types differ, the loop continues (skips the snap).
+*   **Evidence Gap (Insufficiency):** While the code *declares* this rule, the provided test suite (P02, P05, P06, P07) does not explicitly contain a test case verifying that a road piece fails to snap to a track piece due to this boolean check. The tests focus on geometry, distance, and ID filtering.
+*   **Missing Evidence:** To fully support the rationale that "roads only snap to roads," a test case passing a road entry and a track piece (or vice versa) and asserting `snap === null` would be required. The current evidence shows the *code* performs the check, but the *test* does not exercise this specific branch.
+
+### 3. Integration in the Main Application
+The snapping functions are consumed by the main application logic in `src/main.ts`.
+
+*   **Implementation (P08):** In `main.ts` (lines 837–842), the application checks `snappingEnabled` and `layout.pieces.length > 0`. If true, it calls `findBestSnapForPiece` with parameters `60` (radius) and `45` (angle tolerance). If a snap is found, it updates `targetTransform` and subsequently calls `computeWorldConnectors`.
+*   **Test Support:** The unit tests in `snapping.test.ts` operate in isolation (mocking the environment), whereas `main.ts` represents the runtime execution path. The relationship here is that the unit tests validate the *algorithm* used by `main.ts`, ensuring that the parameters passed in the main loop (60/45) produce the expected geometric results.
+
+### 4. Limitations and Hypotheses
+*   **Execution vs. Assertion:** All test propositions (P02, P05, P06, P07) are written assertions (`expect(...)`). They do not provide evidence of *runtime execution* or *visual output*. The hypothesis is that the code behaves as written, but the evidence is limited to static code review and test definitions.
+*   **Catalog Dependency:** The `findBestSnapForPiece` function relies on `catalogRegistry.findEntry` (line 79 in `snapping.ts`). The tests use hardcoded `CatalogEntry` objects (e.g., `g188` defined in `tests/snapping.test.ts`). There is no evidence in the supplied files of a test verifying the interaction between the snapping logic and the actual dynamic catalog registry populated in `src/catalog/catalog.ts`.
+*   **Road Classification Nuance:** As noted in P03, the boolean check `Boolean(targetEntry?.isRoad)` is present in the code. However, without a test case explicitly asserting failure on type mismatch, the evidence for this specific constraint is weak compared to the geometric snapping tests.
+
+### Conclusion
+The local relationships support the test rationale by demonstrating that the unit tests (`tests/snapping.test.ts`) precisely mirror the conditional logic, parameters, and filtering mechanisms defined in the implementation (`src/core/snapping.ts`). The tests cover the core snapping algorithm, the handling of ignored pieces/connectors, and the calculation of snapped transforms. However, the evidence is insufficient regarding the *execution* of these tests and lacks specific test coverage for the road/track type classification logic, which is declared in the code but not exercised in the provided test snippets.

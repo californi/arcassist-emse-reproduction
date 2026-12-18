@@ -1,0 +1,133 @@
+{
+  "answer_id": "CASE14-C1-V",
+  "repository_case": "CASE14",
+  "condition": "C1-V",
+  "answer_sha256": "42a65b8d9b97d4692a0688a3f65efe62765bc69cd31fdae5efb8b587002db06c",
+  "original_assessment_slot": "CASE14-R1-P3",
+  "complete_positions_with_identical_answer": [
+    "CASE14-R1-P3",
+    "CASE14-R2-P2",
+    "CASE14-R3-P1"
+  ],
+  "item_judgments": [
+    {
+      "item_id": "EMSE-14-01",
+      "stance": "SUPPORTED",
+      "answer_lines_as_recorded": [
+        9,
+        11,
+        12,
+        35
+      ],
+      "reason": "States the conditional addition and that the false branch omits the block."
+    },
+    {
+      "item_id": "EMSE-14-02",
+      "stance": "CONTRADICTED",
+      "answer_lines_as_recorded": [
+        12,
+        35
+      ],
+      "reason": "Explicitly rejects an explicit empty-list block when false."
+    },
+    {
+      "item_id": "EMSE-14-03",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [
+        13,
+        17,
+        18,
+        35
+      ],
+      "reason": "The first-stage assertions are not addressed."
+    },
+    {
+      "item_id": "EMSE-14-04",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        17,
+        18,
+        19
+      ],
+      "reason": "It gives the false-branch flow and empty result but omits no-error expectations."
+    },
+    {
+      "item_id": "EMSE-14-05",
+      "stance": "SUPPORTED",
+      "answer_lines_as_recorded": [
+        26,
+        27,
+        31,
+        34,
+        35,
+        36
+      ],
+      "reason": "Separates the omitted field from the written backend assertion and identifies the absent comparison."
+    },
+    {
+      "item_id": "EMSE-14-06",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [
+        9,
+        11,
+        12,
+        35
+      ],
+      "reason": "The answer describes present helper behaviour with no change to the concatenation."
+    }
+  ],
+  "whole_answer_ratings": [
+    {
+      "dimension": "traceability",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        8,
+        11,
+        13,
+        17,
+        18,
+        35
+      ],
+      "reason": "The named helper and assertion permit recovery, with inaccurate cited line ranges for parts of the flow."
+    },
+    {
+      "dimension": "fidelity",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        14,
+        18,
+        19,
+        27,
+        31,
+        36
+      ],
+      "reason": "The answer maintains the evidence limit overall but describes the backend response in language that can imply a live observation."
+    },
+    {
+      "dimension": "coverage",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        8,
+        11,
+        12,
+        17,
+        18,
+        26,
+        35
+      ],
+      "reason": "The answer covers the omitted field and second-stage result with first-stage details and the change hypothesis absent."
+    },
+    {
+      "dimension": "clarity",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        18,
+        19,
+        26,
+        31,
+        36
+      ],
+      "reason": "The sections distinguish the relevant concepts but switch between the written assertion and language about a live result."
+    }
+  ]
+}

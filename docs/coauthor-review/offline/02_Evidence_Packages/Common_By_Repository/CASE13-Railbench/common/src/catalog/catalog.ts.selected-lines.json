@@ -1,0 +1,262 @@
+{
+  "repository_relative_path": "src/catalog/catalog.ts",
+  "source_file_SHA256": "2a36ff16f6a89c479d241bbcccee72907138441b460600f07b4da1d3d7b8f740",
+  "ranges": [
+    [
+      1,
+      28
+    ],
+    [
+      46,
+      65
+    ],
+    [
+      219,
+      230
+    ]
+  ],
+  "selected_lines": [
+    {
+      "line": 1,
+      "text": "import type { Connector, Transform } from \"@/core/types\";"
+    },
+    {
+      "line": 2,
+      "text": "import { deg2rad, normAngle, transformPoint } from \"@/core/geometry\";"
+    },
+    {
+      "line": 3,
+      "text": "import type { LocalConnector, CatalogEntry, Catalog } from \"./types\";"
+    },
+    {
+      "line": 4,
+      "text": "import { maerklinCCatalog, maerklinCEntries } from \"./systems/maerklin-c-h0\";"
+    },
+    {
+      "line": 5,
+      "text": ""
+    },
+    {
+      "line": 6,
+      "text": "// Re-export aller Typen und Gleissysteme"
+    },
+    {
+      "line": 7,
+      "text": "export * from \"./types\";"
+    },
+    {
+      "line": 8,
+      "text": "export * from \"./registry\";"
+    },
+    {
+      "line": 9,
+      "text": "export * from \"./systems/maerklin-c-h0\";"
+    },
+    {
+      "line": 10,
+      "text": "export * from \"./systems/trix-c-h0\";"
+    },
+    {
+      "line": 11,
+      "text": "export * from \"./systems/minitrix-n\";"
+    },
+    {
+      "line": 12,
+      "text": "export * from \"./systems/rokuhan-z\""
+    },
+    {
+      "line": 13,
+      "text": "export * from \"./systems/maerklin-m-h0\";"
+    },
+    {
+      "line": 14,
+      "text": "export * from \"./systems/maerklin-k-h0\";"
+    },
+    {
+      "line": 15,
+      "text": "export * from \"./systems/maerklin-z\";"
+    },
+    {
+      "line": 16,
+      "text": "export * from \"./systems/piko-a-h0\";"
+    },
+    {
+      "line": 17,
+      "text": "export * from \"./systems/roco-line-h0\";"
+    },
+    {
+      "line": 18,
+      "text": "export * from \"./systems/fleischmann-piccolo-n\";"
+    },
+    {
+      "line": 19,
+      "text": "export * from \"./systems/tillig-tt\";"
+    },
+    {
+      "line": 20,
+      "text": ""
+    },
+    {
+      "line": 21,
+      "text": "export * from \"./systems/generic-streets-h0\";"
+    },
+    {
+      "line": 22,
+      "text": "export * from \"./systems/generic-streets-n\";"
+    },
+    {
+      "line": 23,
+      "text": "export * from \"./systems/generic-streets-tt\";"
+    },
+    {
+      "line": 24,
+      "text": "export * from \"./systems/generic-streets-z\";"
+    },
+    {
+      "line": 25,
+      "text": ""
+    },
+    {
+      "line": 26,
+      "text": ""
+    },
+    {
+      "line": 27,
+      "text": "// Abwärtskompatibilität"
+    },
+    {
+      "line": 28,
+      "text": "export const cGleisCatalogEntries = maerklinCEntries;"
+    },
+    {
+      "line": 46,
+      "text": "export function getLocalConnectors(entry?: CatalogEntry | null): LocalConnector[] {"
+    },
+    {
+      "line": 47,
+      "text": "  if (!entry) {"
+    },
+    {
+      "line": 48,
+      "text": "    return ["
+    },
+    {
+      "line": 49,
+      "text": "      { x: 0, y: 0, angle: 180 },"
+    },
+    {
+      "line": 50,
+      "text": "      { x: 100, y: 0, angle: 0 },"
+    },
+    {
+      "line": 51,
+      "text": "    ];"
+    },
+    {
+      "line": 52,
+      "text": "  }"
+    },
+    {
+      "line": 53,
+      "text": ""
+    },
+    {
+      "line": 54,
+      "text": "  if (entry.localConnectors && entry.localConnectors.length > 0) {"
+    },
+    {
+      "line": 55,
+      "text": "    return entry.localConnectors;"
+    },
+    {
+      "line": 56,
+      "text": "  }"
+    },
+    {
+      "line": 57,
+      "text": ""
+    },
+    {
+      "line": 58,
+      "text": "  const kind = entry.kind;"
+    },
+    {
+      "line": 59,
+      "text": ""
+    },
+    {
+      "line": 60,
+      "text": "  if (kind === \"straight\" || kind === \"accessory\") {"
+    },
+    {
+      "line": 61,
+      "text": "    const l = entry.length ?? 188.3;"
+    },
+    {
+      "line": 62,
+      "text": "    return ["
+    },
+    {
+      "line": 63,
+      "text": "      { x: 0, y: 0, angle: 180 },"
+    },
+    {
+      "line": 64,
+      "text": "      { x: l, y: 0, angle: 0 },"
+    },
+    {
+      "line": 65,
+      "text": "    ];"
+    },
+    {
+      "line": 219,
+      "text": "/** Transformiert die lokalen Connectors in Weltkoordinaten basierend auf der Position und Rotation des Gleisstücks. */"
+    },
+    {
+      "line": 220,
+      "text": "export function computeWorldConnectors(entry: CatalogEntry | undefined | null, transform: Transform): Connector[] {"
+    },
+    {
+      "line": 221,
+      "text": "  const locals = getLocalConnectors(entry);"
+    },
+    {
+      "line": 222,
+      "text": "  if (!transform) return [];"
+    },
+    {
+      "line": 223,
+      "text": "  return locals.map((lc) => {"
+    },
+    {
+      "line": 224,
+      "text": "    const wp = transformPoint(lc, transform);"
+    },
+    {
+      "line": 225,
+      "text": "    return {"
+    },
+    {
+      "line": 226,
+      "text": "      x: wp.x,"
+    },
+    {
+      "line": 227,
+      "text": "      y: wp.y,"
+    },
+    {
+      "line": 228,
+      "text": "      angle: normAngle((transform.rotation ?? 0) + lc.angle),"
+    },
+    {
+      "line": 229,
+      "text": "    };"
+    },
+    {
+      "line": 230,
+      "text": "  });"
+    }
+  ],
+  "evidence_BASE_as_recorded": null,
+  "source_BASE_binding_not_certified": true
+}

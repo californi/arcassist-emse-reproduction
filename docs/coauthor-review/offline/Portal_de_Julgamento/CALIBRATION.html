@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Judgment calibration · EMSE</title><link rel="stylesheet" href="portal.css"><link rel="stylesheet" href="workbench.css"></head>
+<body><header class="topbar"><div class="wrap topbar-inner"><strong>EMSE · RQ3</strong><nav aria-label="Research workspace">
+<a href="INDEX.html">Repository evidence</a><a href="CALIBRATION.html" aria-current="page">Calibration</a><a href="INDEX.html?mode=review">Reviewer B workspace</a>
+</nav></div></header>
+<main class="wrap">
+<section class="case-heading"><p class="fix-label">Optional practice</p><h1>Judgment calibration</h1>
+<p>Practice separating what the answer says from what the code and test establish. This exercise uses a fictional repository outside the study corpus.</p></section>
+<div class="case-columns" style="margin-top:1rem">
+<section class="panel"><h2>Evidence and original-style answer</h2>
+<h3>Implementation · retry.py</h3><pre>1  def should_retry(status):
+2      return status == 503</pre>
+<h3>Test · test_retry.py</h3><pre>1  def test_unavailable_is_retried():
+2      assert should_retry(503) is True</pre>
+<h3>Question</h3><p>What does the test expect for status 503, and what does it establish about runtime success?</p>
+<h3>Sample answer</h3><ol class="answer-lines"><li>The test expects should_retry(503) to return true.</li>
+<li>The test proves that the next network attempt succeeded.</li></ol>
+</section>
+<section class="panel"><h2>Try one decision at a time</h2><div id="cal-item" class="review-card"></div>
+<div id="cal-codes" class="choice-list" aria-label="Classifications"></div>
+<label>Reason for your decision<textarea id="cal-reason" rows="2"></textarea></label>
+<div class="actions"><button id="cal-check" class="primary" type="button">Check practice decision</button>
+<button id="cal-next" type="button" hidden>Next practice item</button></div>
+<p id="cal-feedback" class="resultbar" role="status"></p>
+<p id="cal-explanation"></p>
+<details><summary>Record the calibration procedure for the paper</summary>
+<p>Record who practiced, which example and codebook version they used, how wording ambiguities were resolved and when independent coding started. Report the practice separately from the main-study judgments and pre-consensus agreement.</p></details>
+</section></div></main><script src="calibration.js"></script></body></html>

@@ -1,0 +1,33 @@
+Based on the provided research brief and source files, the following analysis explains how the implementation in `common/simulationworkflowschema/general.py` supports the test rationale found in `common/tests/test_simulationworkflowschema.py`.
+
+### 1. Scope and Rationale
+The research brief (AUTHOR_BRIEF.md) defines the scope as comparing "local task construction, preservation and chaining" against the "number of tasks, names and links asserted in the tests." The evidence supports this by demonstrating that the `SimulationWorkflow.normalize` method dynamically constructs `Task` objects based on the presence of time information in `Calculation` objects, while the tests verify the resulting structure.
+
+### 2. Evidence of Task Construction and Chaining
+The implementation in `common/simulationworkflowschema/general.py` (lines 128-241) establishes the logic for creating tasks and linking them.
+
+*   **Task Creation Logic:** The `normalize` method (lines 176-205) iterates through `self._calculations`. It explicitly checks for `time_physical` and `time_calculation` (lines 183-184). If these are missing, it breaks the loop, preventing task creation (P03).
+*   **Chaining Logic:** The code constructs a `Task` object (line 191) and attempts to chain inputs based on time overlap (lines 193-198). If a calculation starts before the current time (`start_time > current_time`), it finalizes the current task and starts a new one (lines 195-198).
+*   **Linking:** The method appends `Link` objects to `Task.inputs` and `Task.outputs` (lines 200-204), referencing `system_ref`, `method_ref`, and the calculation itself.
+
+### 3. Evidence of Test Assertions
+The test file `common/tests/test_simulationworkflowschema.py` (lines 759-819) provides the assertions that validate this behavior.
+
+*   **Fixture Setup:** The `serial_simulation` fixture (lines 759-780) creates a workflow with 10 calculations, each having a unique `time_physical` and `time_calculation` (line 775).
+*   **Task Count Verification:** The test `test_tasks_serial` (lines 798-807) asserts that `len(workflow.tasks) == 10` (line 806), confirming that the implementation creates a task for every calculation when time data is present.
+*   **Link Verification:** The test `test_tasks_serial` (lines 808-811) asserts that the inputs of a task match the outputs of the previous task (`task.outputs[0].section == workflow.tasks[n+1].inputs[0].section`), verifying the chaining logic implemented in the source code.
+
+### 4. Evidence of Preservation and Non-Creation
+The implementation and tests also cover scenarios where tasks are not created.
+
+*   **Predefined Tasks:** The `test_tasks_defined` test (lines 809-812) checks that if `tasks` are already defined in the workflow, the `normalize` method skips creation (line 810: `assert len(serial_simulation.workflow2.tasks) == 1`). This aligns with the implementation's guard: `if not self.tasks:` (line 176).
+*   **Missing Time Data:** The `test_tasks_no_time` test (lines 814-819) randomly removes time information from a calculation and asserts that no tasks are created (`assert not serial_simulation.workflow2.tasks`). This validates the guard condition `if calc.time_physical is None or calc.time_calculation is None` (line 183).
+
+### 5. Limitations and Uncertainties
+The research brief notes that the material omits execution results and normative rules.
+
+*   **Uncertainty:** The source code (lines 128-130) contains a `try/except` block that logs a warning if `self._calculations` cannot be accessed, but it does not return an error or halt execution. The brief notes this as "No actual normalized file or scientific execution" (P01).
+*   **Scope:** The implementation handles `SimulationWorkflow` and subclasses like `SerialSimulation` and `ParallelSimulation`. The tests provided in the snippet focus primarily on `SimulationWorkflow` and `SerialSimulation`. The brief notes that "No simulation is observed, and no guarantee covers all schemas" (P04).
+
+### Conclusion
+The local relationships between the implementation and tests support the test rationale by showing that the `normalize` method in `general.py` is the direct cause of the task structures observed in the tests. The tests serve as the "written expectations" (P05) that verify the conditional logic (time checks, task existence) defined in the source code. The evidence is sufficient to confirm the *construction* and *chaining* logic but insufficient to validate the *scientific validity* of the results or the behavior of schemas not covered by the provided test suite.

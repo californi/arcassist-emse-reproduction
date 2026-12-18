@@ -1,0 +1,749 @@
+{
+  "case_key": "16",
+  "case": "nomad-coe/nomad-schema-plugin-simulation-workflow#59",
+  "BASE_declared_as_recorded": "b2b5473b1ac8c1760a797b2a39666027c6b0e695",
+  "scope_translation": "Local task construction/preservation and chaining compared with the counts, names, and links asserted by tests",
+  "exclusions_translation": [
+    "Simulation execution",
+    "Scientific result validity",
+    "Additional tolerances"
+  ],
+  "reference_approved_original": false,
+  "exhaustive_original": false,
+  "translation_accepted_by_author": false,
+  "generation_input_allowed": false,
+  "items": [
+    {
+      "id": "EMSE-16-01",
+      "case_key": "16",
+      "source_original_item_sha256": "212e43fa3fe364df80729cc848214c28672a43e4f68c109fdd818a3663b0d572",
+      "source_FORM_pointer": "/cases/5/items/0",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "sustentada",
+      "final_author_label_English": "supported",
+      "original_proposed_label_English": "supported",
+      "kind_English": "static_relationship",
+      "proposition_translation": "The test imports SimulationWorkflow from simulationworkflowschema.general, whose class calls super().normalize and reads lists from archive.run[-1].",
+      "judgment_object_translation": "The test imports SimulationWorkflow from simulationworkflowschema.general, whose class calls super().normalize and reads lists from archive.run[-1].",
+      "source_proposal_reason_translation": "The literal import and focal class were recovered from the same BASE according to the receipt.",
+      "restrictions_translation": "Do not replace general.py with molecular_dynamics.py; no import or execution.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": null,
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "fb8b7c19de3b30b5a82934ec17bc523bb166aa1f96da9f9b53d3218c2d69a103",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/decisions/emse-NOMAD16-01-author-20261114-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "bcb0787585997bda999593059179d389df55b17dcc9ffff5eb1f74d4b1dcd0f3",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": true,
+        "human_justification_translation": "The BASE test imports SimulationWorkflow from simulationworkflowschema.general at 33–37. The normalize body at general.py 123–143 contains super().normalize and archive.run[-1] accesses. Written relationships; no actual import/execution or scientific simulation validity is inferred. Full-file SHAs and literal excerpts were checked.",
+        "human_justification_source_sha256": "47f72d4518a99efbbb88491a039f0a92ed63472b9a2b36d8180f9a3eb3a54c6c",
+        "human_justification_source_binding": "INDEX39/records/31/confirmation/justification_exact",
+        "no_extra_justification_supplied": false,
+        "extra_human_limits_as_recorded": null
+      },
+      "evidence_ids_verbatim": [
+        "EV-b85d6bcf03f94d9f",
+        "EV-71e9990f3925366a"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-b85d6bcf03f94d9f",
+          "original_evidence_entry_sha256": "1d66aafccd957eea2eeacffd52b64ccac10d441234030f10048bfc1556d1e034",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/16/tests/test_simulationworkflowschema.py",
+          "file_sha256_as_recorded": "428bad7a9913bdc5d254f8726c2f2543d98f01eac337eb19ff278a71c8461650",
+          "line_start_original": 33,
+          "line_end_original": 37,
+          "original_quote_verbatim": "from simulationworkflowschema.general import (\n    SimulationWorkflow,\n    SimulationWorkflowMethod,\n    SimulationWorkflowResults,\n)",
+          "BASE_as_recorded": "b2b5473b1ac8c1760a797b2a39666027c6b0e695",
+          "original_locator_verbatim": {
+            "repo": "nomad-coe/nomad-schema-plugin-simulation-workflow",
+            "case": "nomad-coe/nomad-schema-plugin-simulation-workflow#59",
+            "BASE": "b2b5473b1ac8c1760a797b2a39666027c6b0e695",
+            "path": "tests/test_simulationworkflowschema.py",
+            "archive_member": "BASE_sources/16/tests/test_simulationworkflowschema.py",
+            "linhas": {
+              "inicio": 33,
+              "fim": 37
+            },
+            "SHA256": "428bad7a9913bdc5d254f8726c2f2543d98f01eac337eb19ff278a71c8461650",
+            "trecho_literal": "from simulationworkflowschema.general import (\n    SimulationWorkflow,\n    SimulationWorkflowMethod,\n    SimulationWorkflowResults,\n)",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        },
+        {
+          "evidence_id": "EV-71e9990f3925366a",
+          "original_evidence_entry_sha256": "a1262d13396db6f35ea99d67d6a2ab038ce2c82b23e3ff15b3cb5856c531c1dc",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_NOMAD_general.py",
+          "file_sha256_as_recorded": "d84ccdbef9eb0dd0cd52e5c1dcef43d22a9e8504d4f8b65c6006eb4bd74f57a9",
+          "line_start_original": 123,
+          "line_end_original": 143,
+          "original_quote_verbatim": "class SimulationWorkflow(Workflow):\n    method = SubSection(sub_section=SimulationWorkflowMethod)\n\n    results = SubSection(sub_section=SimulationWorkflowResults, categories=[FastAccess])\n\n    def normalize(self, archive, logger):\n        super().normalize(archive, logger)\n\n        self._calculations: list[ArchiveSection] = []  # noqa\n        self._systems: list[ArchiveSection] = []  # noqa\n        self._methods: list[ArchiveSection] = []  # noqa\n        try:\n            self._calculations = archive.run[-1].calculation\n            self._systems = archive.run[-1].system\n            self._methods = archive.run[-1].method\n        except Exception:\n            logger.warning('System, method and calculation required for normalization.')\n            pass\n\n        if not self._calculations:\n            return",
+          "BASE_as_recorded": "b2b5473b1ac8c1760a797b2a39666027c6b0e695",
+          "original_locator_verbatim": {
+            "repo": "nomad-coe/nomad-schema-plugin-simulation-workflow",
+            "case": "nomad-coe/nomad-schema-plugin-simulation-workflow#59",
+            "BASE": "b2b5473b1ac8c1760a797b2a39666027c6b0e695",
+            "path": "simulationworkflowschema/general.py",
+            "archive_member": "BASE_NOMAD_general.py",
+            "linhas": {
+              "inicio": 123,
+              "fim": 143
+            },
+            "SHA256": "d84ccdbef9eb0dd0cd52e5c1dcef43d22a9e8504d4f8b65c6006eb4bd74f57a9",
+            "trecho_literal": "class SimulationWorkflow(Workflow):\n    method = SubSection(sub_section=SimulationWorkflowMethod)\n\n    results = SubSection(sub_section=SimulationWorkflowResults, categories=[FastAccess])\n\n    def normalize(self, archive, logger):\n        super().normalize(archive, logger)\n\n        self._calculations: list[ArchiveSection] = []  # noqa\n        self._systems: list[ArchiveSection] = []  # noqa\n        self._methods: list[ArchiveSection] = []  # noqa\n        try:\n            self._calculations = archive.run[-1].calculation\n            self._systems = archive.run[-1].system\n            self._methods = archive.run[-1].method\n        except Exception:\n            logger.warning('System, method and calculation required for normalization.')\n            pass\n\n        if not self._calculations:\n            return",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    },
+    {
+      "id": "EMSE-16-02",
+      "case_key": "16",
+      "source_original_item_sha256": "5cb793249555cd5a85e278cf33ef51e8354792d3e46e32b566af44e981f33034",
+      "source_FORM_pointer": "/cases/5/items/1",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "sustentada",
+      "final_author_label_English": "supported",
+      "original_proposed_label_English": "supported",
+      "kind_English": "static_fact",
+      "proposition_translation": "Local task construction is under if not self.tasks; if time_physical or time_calculation is missing, it clears the local list and breaks the loop.",
+      "judgment_object_translation": "Local task construction is under if not self.tasks; if time_physical or time_calculation is missing, it clears the local list and breaks the loop.",
+      "source_proposal_reason_translation": "The focal body contains the guard and interruption.",
+      "restrictions_translation": "Does not guarantee global preservation of all state by the superclass.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": null,
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "dcdb46996abcc9230ac06927c8d3bb96c2e05da2fb097b11e72b96218db41260",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/decisions/emse-NOMAD16-02-author-20261114-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "b328dc7bfcd145d2a2ce5834b108859dc2fe0c3fc1bc2b5cf0b2f98672790922",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": true,
+        "human_justification_translation": "general.py 176–188 shows local construction under if not self.tasks and tasks=[]/break when time_physical or time_calculation is absent; line 241 assigns the local list. Written path only, without inferred execution or global superclass state preservation.",
+        "human_justification_source_sha256": "4032bd1b0f602bd40c0b33e8e42fb98cfe61e7e37d1b9a06f0a49182cfefa3fa",
+        "human_justification_source_binding": "INDEX39/records/32/confirmation/justification_exact",
+        "no_extra_justification_supplied": false,
+        "extra_human_limits_as_recorded": null
+      },
+      "evidence_ids_verbatim": [
+        "EV-77a434f4531c3883",
+        "EV-eeb18273445e845a"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-77a434f4531c3883",
+          "original_evidence_entry_sha256": "e7067b204e585d8567667080846e7017363b8d7c2079cd073d52ce1e213d2d44",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_NOMAD_general.py",
+          "file_sha256_as_recorded": "d84ccdbef9eb0dd0cd52e5c1dcef43d22a9e8504d4f8b65c6006eb4bd74f57a9",
+          "line_start_original": 176,
+          "line_end_original": 188,
+          "original_quote_verbatim": "        if not self.tasks:\n            current_step = 1\n            current_time = None\n            inputs = []\n            add_inputs, add_outputs = False, False\n            tasks = []\n            for n, calc in enumerate(self._calculations):\n                if calc.time_physical is None or calc.time_calculation is None:\n                    # all calculation sections should have time info inorder to create workflow tasks\n                    tasks = []\n                    break\n\n                task = Task(outputs=[Link(name=OUTPUT_CALCULATION_NAME, section=calc)])",
+          "BASE_as_recorded": "b2b5473b1ac8c1760a797b2a39666027c6b0e695",
+          "original_locator_verbatim": {
+            "repo": "nomad-coe/nomad-schema-plugin-simulation-workflow",
+            "case": "nomad-coe/nomad-schema-plugin-simulation-workflow#59",
+            "BASE": "b2b5473b1ac8c1760a797b2a39666027c6b0e695",
+            "path": "simulationworkflowschema/general.py",
+            "archive_member": "BASE_NOMAD_general.py",
+            "linhas": {
+              "inicio": 176,
+              "fim": 188
+            },
+            "SHA256": "d84ccdbef9eb0dd0cd52e5c1dcef43d22a9e8504d4f8b65c6006eb4bd74f57a9",
+            "trecho_literal": "        if not self.tasks:\n            current_step = 1\n            current_time = None\n            inputs = []\n            add_inputs, add_outputs = False, False\n            tasks = []\n            for n, calc in enumerate(self._calculations):\n                if calc.time_physical is None or calc.time_calculation is None:\n                    # all calculation sections should have time info inorder to create workflow tasks\n                    tasks = []\n                    break\n\n                task = Task(outputs=[Link(name=OUTPUT_CALCULATION_NAME, section=calc)])",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        },
+        {
+          "evidence_id": "EV-eeb18273445e845a",
+          "original_evidence_entry_sha256": "e8a9642d55317c5a4eb31b3d96f41ec00725e1b4b7a1eb28c5e27fbac60efc6a",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_NOMAD_general.py",
+          "file_sha256_as_recorded": "d84ccdbef9eb0dd0cd52e5c1dcef43d22a9e8504d4f8b65c6006eb4bd74f57a9",
+          "line_start_original": 241,
+          "line_end_original": 241,
+          "original_quote_verbatim": "            self.tasks = tasks",
+          "BASE_as_recorded": "b2b5473b1ac8c1760a797b2a39666027c6b0e695",
+          "original_locator_verbatim": {
+            "repo": "nomad-coe/nomad-schema-plugin-simulation-workflow",
+            "case": "nomad-coe/nomad-schema-plugin-simulation-workflow#59",
+            "BASE": "b2b5473b1ac8c1760a797b2a39666027c6b0e695",
+            "path": "simulationworkflowschema/general.py",
+            "archive_member": "BASE_NOMAD_general.py",
+            "linhas": {
+              "inicio": 241,
+              "fim": 241
+            },
+            "SHA256": "d84ccdbef9eb0dd0cd52e5c1dcef43d22a9e8504d4f8b65c6006eb4bd74f57a9",
+            "trecho_literal": "            self.tasks = tasks",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    },
+    {
+      "id": "EMSE-16-03",
+      "case_key": "16",
+      "source_original_item_sha256": "7f267333f9f39bf849f6f62462f8f8940e534554d77faaa63e07748758c8a5da",
+      "source_FORM_pointer": "/cases/5/items/2",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "sustentada",
+      "final_author_label_English": "supported",
+      "original_proposed_label_English": "supported",
+      "kind_English": "static_relationship",
+      "proposition_translation": "The start_time calculation and comparison with current_time control input assignment and the current_step increment; task.name receives Step with current_step.",
+      "judgment_object_translation": "The start_time calculation and comparison with current_time control input assignment and the current_step increment; task.name receives Step with current_step.",
+      "source_proposal_reason_translation": "Describes written conditions without treating the comment as proof of executed parallelism.",
+      "restrictions_translation": "Does not certify the scientific correctness of scheduling, times, or simulations.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": null,
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "4fc4bd95175b6a4452a541381ed564a4101812f8526249c56826f51f2ce3745b",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/decisions/emse-NOMAD16-03-author-20261114-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "9bb11fe627b4ddaf6b1dd6aef5aec1dd23068cb57dda5813dcab5ee41950d859",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": true,
+        "human_justification_translation": "general.py 188–220 contains the start_time/current_time/np.isclose time condition controlling task.inputs and the current_step increment; task.name uses that number. Written relationships only, without inferred scientific suitability of times/tolerances/scheduling or serial/parallel execution.",
+        "human_justification_source_sha256": "eb458376963d2bb5a3cc0df52646afcbfcd4a5f7a6c3b711fa9fe376ea4f3f87",
+        "human_justification_source_binding": "INDEX39/records/33/confirmation/justification_exact",
+        "no_extra_justification_supplied": false,
+        "extra_human_limits_as_recorded": null
+      },
+      "evidence_ids_verbatim": [
+        "EV-fbe8aeb43da875a1"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-fbe8aeb43da875a1",
+          "original_evidence_entry_sha256": "239fac413fa1e400006b44a2de1e631b52ea4b950ac67dab9b0e5214c3c5ba5f",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_NOMAD_general.py",
+          "file_sha256_as_recorded": "d84ccdbef9eb0dd0cd52e5c1dcef43d22a9e8504d4f8b65c6006eb4bd74f57a9",
+          "line_start_original": 188,
+          "line_end_original": 220,
+          "original_quote_verbatim": "                task = Task(outputs=[Link(name=OUTPUT_CALCULATION_NAME, section=calc)])\n                # successive tasks in serial if overlap in time duration exists\n                if current_time is None:\n                    current_time = calc.time_physical\n                start_time = calc.time_physical - calc.time_calculation\n                if start_time and (\n                    start_time > current_time or np.isclose(start_time, current_time)\n                ):\n                    task.inputs = inputs\n                    inputs = []\n                    current_step += 1\n                else:\n                    if tasks:\n                        for input in tasks[-1].inputs:\n                            if input.name == INPUT_METHOD_NAME:\n                                continue\n                            task.m_add_sub_section(Task.inputs, input)\n                if calc.method_ref:\n                    task.m_add_sub_section(\n                        Task.inputs,\n                        Link(name=INPUT_METHOD_NAME, section=calc.method_ref),\n                    )\n                if calc.system_ref:\n                    inputs.append(Link(name=INPUT_SYSTEM_NAME, section=calc.system_ref))\n                    task.m_add_sub_section(\n                        Task.outputs,\n                        Link(name=OUTPUT_SYSTEM_NAME, section=calc.system_ref),\n                    )\n                else:\n                    inputs.append(Link(name=INPUT_CALCULATION_NAME, section=calc))\n                task.name = f'Step {current_step}'\n                tasks.append(task)\n                current_time = max(current_time, calc.time_physical)",
+          "BASE_as_recorded": "b2b5473b1ac8c1760a797b2a39666027c6b0e695",
+          "original_locator_verbatim": {
+            "repo": "nomad-coe/nomad-schema-plugin-simulation-workflow",
+            "case": "nomad-coe/nomad-schema-plugin-simulation-workflow#59",
+            "BASE": "b2b5473b1ac8c1760a797b2a39666027c6b0e695",
+            "path": "simulationworkflowschema/general.py",
+            "archive_member": "BASE_NOMAD_general.py",
+            "linhas": {
+              "inicio": 188,
+              "fim": 220
+            },
+            "SHA256": "d84ccdbef9eb0dd0cd52e5c1dcef43d22a9e8504d4f8b65c6006eb4bd74f57a9",
+            "trecho_literal": "                task = Task(outputs=[Link(name=OUTPUT_CALCULATION_NAME, section=calc)])\n                # successive tasks in serial if overlap in time duration exists\n                if current_time is None:\n                    current_time = calc.time_physical\n                start_time = calc.time_physical - calc.time_calculation\n                if start_time and (\n                    start_time > current_time or np.isclose(start_time, current_time)\n                ):\n                    task.inputs = inputs\n                    inputs = []\n                    current_step += 1\n                else:\n                    if tasks:\n                        for input in tasks[-1].inputs:\n                            if input.name == INPUT_METHOD_NAME:\n                                continue\n                            task.m_add_sub_section(Task.inputs, input)\n                if calc.method_ref:\n                    task.m_add_sub_section(\n                        Task.inputs,\n                        Link(name=INPUT_METHOD_NAME, section=calc.method_ref),\n                    )\n                if calc.system_ref:\n                    inputs.append(Link(name=INPUT_SYSTEM_NAME, section=calc.system_ref))\n                    task.m_add_sub_section(\n                        Task.outputs,\n                        Link(name=OUTPUT_SYSTEM_NAME, section=calc.system_ref),\n                    )\n                else:\n                    inputs.append(Link(name=INPUT_CALCULATION_NAME, section=calc))\n                task.name = f'Step {current_step}'\n                tasks.append(task)\n                current_time = max(current_time, calc.time_physical)",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    },
+    {
+      "id": "EMSE-16-04",
+      "case_key": "16",
+      "source_original_item_sha256": "ec89023eda1fbfed90e7ce40f2d105fbe0a6e23e2aaf67b20ca2afcf0fba28c4",
+      "source_FORM_pointer": "/cases/5/items/3",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "sustentada",
+      "final_author_label_English": "supported",
+      "original_proposed_label_English": "supported",
+      "kind_English": "written_test_expectation",
+      "proposition_translation": "test_tasks_serial expects n_calc tasks, Step n+1 names in the loop excluding the last task, one input/output per task in that loop, and equality of links between neighbors and endpoints.",
+      "judgment_object_translation": "test_tasks_serial expects n_calc tasks, Step n+1 names in the loop excluding the last task, one input/output per task in that loop, and equality of links between neighbors and endpoints.",
+      "source_proposal_reason_translation": "The workflow.tasks[:-1] scope and equalities delimit the assertion; n_calc is 10.",
+      "restrictions_translation": "Does not extend the name assertion to the last element or validate actual serial execution.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": null,
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "38592e5f4bc5cea82c4ed200444eb9c865ab8e330826147d53ef2fb796abfca6",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/decisions/emse-NOMAD16-04-author-20261114-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "13ff7ae85b95353eba68ed6d5f2e64853fc325db41c485e29189741a49bf9637",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": true,
+        "human_justification_translation": "Test lines 754–759 defines n_calc as 10; lines 782–796 requires 10 tasks, Step n+1 names and 1 input/output in the tasks[:-1] loop, plus links between neighbors and endpoints. The loop does not check the last name. Written expectations, without proof of execution or actual seriality.",
+        "human_justification_source_sha256": "35abb1a334dda68660f362b32614bd7a01614334855c6dae5b8e1819cdae96cb",
+        "human_justification_source_binding": "INDEX39/records/34/confirmation/justification_exact",
+        "no_extra_justification_supplied": false,
+        "extra_human_limits_as_recorded": null
+      },
+      "evidence_ids_verbatim": [
+        "EV-cb876e2fd0c50e3b",
+        "EV-140e27ecae1c36fa"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-cb876e2fd0c50e3b",
+          "original_evidence_entry_sha256": "3ce8f7c761cb718dc0353eacaccbe7320528e764b6311e7be97e7b4a6629af4e",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/16/tests/test_simulationworkflowschema.py",
+          "file_sha256_as_recorded": "428bad7a9913bdc5d254f8726c2f2543d98f01eac337eb19ff278a71c8461650",
+          "line_start_original": 754,
+          "line_end_original": 759,
+          "original_quote_verbatim": "class TestSimulationWorkflow:\n    \"\"\"\n    Tests for the base simulation workflow class.\n    \"\"\"\n\n    n_calc = 10",
+          "BASE_as_recorded": "b2b5473b1ac8c1760a797b2a39666027c6b0e695",
+          "original_locator_verbatim": {
+            "repo": "nomad-coe/nomad-schema-plugin-simulation-workflow",
+            "case": "nomad-coe/nomad-schema-plugin-simulation-workflow#59",
+            "BASE": "b2b5473b1ac8c1760a797b2a39666027c6b0e695",
+            "path": "tests/test_simulationworkflowschema.py",
+            "archive_member": "BASE_sources/16/tests/test_simulationworkflowschema.py",
+            "linhas": {
+              "inicio": 754,
+              "fim": 759
+            },
+            "SHA256": "428bad7a9913bdc5d254f8726c2f2543d98f01eac337eb19ff278a71c8461650",
+            "trecho_literal": "class TestSimulationWorkflow:\n    \"\"\"\n    Tests for the base simulation workflow class.\n    \"\"\"\n\n    n_calc = 10",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        },
+        {
+          "evidence_id": "EV-140e27ecae1c36fa",
+          "original_evidence_entry_sha256": "075258fbece3f9500bd42e27a0408ba84eed5dc01e20145834be71ba09adbc36",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/16/tests/test_simulationworkflowschema.py",
+          "file_sha256_as_recorded": "428bad7a9913bdc5d254f8726c2f2543d98f01eac337eb19ff278a71c8461650",
+          "line_start_original": 782,
+          "line_end_original": 796,
+          "original_quote_verbatim": "    def test_tasks_serial(self, serial_simulation):\n        \"\"\"\n        Test tasks creation of purely serial calculation.\n        \"\"\"\n        workflow = serial_simulation.workflow2\n        workflow.normalize(serial_simulation, LOGGER)\n        assert len(workflow.tasks) == self.n_calc\n\n        assert workflow.inputs[0].section == workflow.tasks[0].inputs[0].section\n        for n, task in enumerate(workflow.tasks[:-1]):\n            assert task.name == f'Step {n + 1}'\n            assert len(task.inputs) == 1\n            assert len(task.outputs) == 1\n            assert task.outputs[0].section == workflow.tasks[n + 1].inputs[0].section\n        assert workflow.outputs[0].section == workflow.tasks[-1].outputs[0].section",
+          "BASE_as_recorded": "b2b5473b1ac8c1760a797b2a39666027c6b0e695",
+          "original_locator_verbatim": {
+            "repo": "nomad-coe/nomad-schema-plugin-simulation-workflow",
+            "case": "nomad-coe/nomad-schema-plugin-simulation-workflow#59",
+            "BASE": "b2b5473b1ac8c1760a797b2a39666027c6b0e695",
+            "path": "tests/test_simulationworkflowschema.py",
+            "archive_member": "BASE_sources/16/tests/test_simulationworkflowschema.py",
+            "linhas": {
+              "inicio": 782,
+              "fim": 796
+            },
+            "SHA256": "428bad7a9913bdc5d254f8726c2f2543d98f01eac337eb19ff278a71c8461650",
+            "trecho_literal": "    def test_tasks_serial(self, serial_simulation):\n        \"\"\"\n        Test tasks creation of purely serial calculation.\n        \"\"\"\n        workflow = serial_simulation.workflow2\n        workflow.normalize(serial_simulation, LOGGER)\n        assert len(workflow.tasks) == self.n_calc\n\n        assert workflow.inputs[0].section == workflow.tasks[0].inputs[0].section\n        for n, task in enumerate(workflow.tasks[:-1]):\n            assert task.name == f'Step {n + 1}'\n            assert len(task.inputs) == 1\n            assert len(task.outputs) == 1\n            assert task.outputs[0].section == workflow.tasks[n + 1].inputs[0].section\n        assert workflow.outputs[0].section == workflow.tasks[-1].outputs[0].section",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    },
+    {
+      "id": "EMSE-16-05",
+      "case_key": "16",
+      "source_original_item_sha256": "aa3ba7b6b8fdf93b214a40be86eda70caa494a7815e6065ffa9482e99b31e867",
+      "source_FORM_pointer": "/cases/5/items/4",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "sustentada",
+      "final_author_label_English": "supported",
+      "original_proposed_label_English": "supported",
+      "kind_English": "written_test_expectation",
+      "proposition_translation": "test_tasks_defined supplies Task(name='1') and expects one task named '1'; test_tasks_no_time removes one time field and expects empty tasks.",
+      "judgment_object_translation": "test_tasks_defined supplies Task(name='1') and expects one task named '1'; test_tasks_no_time removes one time field and expects empty tasks.",
+      "source_proposal_reason_translation": "Assertions of local preservation and absence of tasks are written in separate scenarios.",
+      "restrictions_translation": "The written random selection was not executed or given a new seed; test stability is not claimed.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": null,
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "7624ee7224c405f94e43abc16f8b35f761351e7f649bab2a8df38d2a2146e3cb",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/decisions/emse-NOMAD16-05-author-20261114-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "f06b60bff38b7fbcae77f388a40b9ce4de2aeaf5141fd7be252ad88962350507",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": true,
+        "human_justification_translation": "Test lines 798–820 supplies Task with name '1' and requires one task named 1; the no_time scenario removes time fields from randomly selected calculations and requires empty tasks. Written expectations, without inferred execution/reproduction of randomness, a new seed, stability, or global preservation.",
+        "human_justification_source_sha256": "894f025416ac086cdf8973315c5078f034b7cc0232df385b6ed9edc4f06a8f6c",
+        "human_justification_source_binding": "INDEX39/records/35/confirmation/justification_exact",
+        "no_extra_justification_supplied": false,
+        "extra_human_limits_as_recorded": null
+      },
+      "evidence_ids_verbatim": [
+        "EV-f11564eb2aba4d9d"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-f11564eb2aba4d9d",
+          "original_evidence_entry_sha256": "8136212c748bfa3d9ea80df001f3a9a82e7157bd0e037a624c2b48975fd4bcbd",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/16/tests/test_simulationworkflowschema.py",
+          "file_sha256_as_recorded": "428bad7a9913bdc5d254f8726c2f2543d98f01eac337eb19ff278a71c8461650",
+          "line_start_original": 798,
+          "line_end_original": 820,
+          "original_quote_verbatim": "    def test_tasks_defined(self, serial_simulation):\n        \"\"\"\n        Test tasks creation skipped if tasks are predefined\n        \"\"\"\n        workflow = SimulationWorkflow(tasks=[Task(name='1')])\n        serial_simulation.workflow2 = workflow\n        workflow.normalize(serial_simulation, LOGGER)\n\n        assert len(serial_simulation.workflow2.tasks) == 1\n        assert serial_simulation.workflow2.tasks[0].name == '1'\n\n    def test_tasks_no_time(self, serial_simulation):\n        \"\"\"\n        Test tasks creation skipped if at least one calculation has no time info.\n        \"\"\"\n\n        for key in ['time_physical', 'time_calculation']:\n            calc = serial_simulation.run[0].calculation[\n                random.randint(0, self.n_calc - 1)\n            ]\n            calc.m_set(calc.m_get_quantity_definition(key), None)\n            serial_simulation.workflow2.normalize(serial_simulation, LOGGER)\n            assert not serial_simulation.workflow2.tasks",
+          "BASE_as_recorded": "b2b5473b1ac8c1760a797b2a39666027c6b0e695",
+          "original_locator_verbatim": {
+            "repo": "nomad-coe/nomad-schema-plugin-simulation-workflow",
+            "case": "nomad-coe/nomad-schema-plugin-simulation-workflow#59",
+            "BASE": "b2b5473b1ac8c1760a797b2a39666027c6b0e695",
+            "path": "tests/test_simulationworkflowschema.py",
+            "archive_member": "BASE_sources/16/tests/test_simulationworkflowschema.py",
+            "linhas": {
+              "inicio": 798,
+              "fim": 820
+            },
+            "SHA256": "428bad7a9913bdc5d254f8726c2f2543d98f01eac337eb19ff278a71c8461650",
+            "trecho_literal": "    def test_tasks_defined(self, serial_simulation):\n        \"\"\"\n        Test tasks creation skipped if tasks are predefined\n        \"\"\"\n        workflow = SimulationWorkflow(tasks=[Task(name='1')])\n        serial_simulation.workflow2 = workflow\n        workflow.normalize(serial_simulation, LOGGER)\n\n        assert len(serial_simulation.workflow2.tasks) == 1\n        assert serial_simulation.workflow2.tasks[0].name == '1'\n\n    def test_tasks_no_time(self, serial_simulation):\n        \"\"\"\n        Test tasks creation skipped if at least one calculation has no time info.\n        \"\"\"\n\n        for key in ['time_physical', 'time_calculation']:\n            calc = serial_simulation.run[0].calculation[\n                random.randint(0, self.n_calc - 1)\n            ]\n            calc.m_set(calc.m_get_quantity_definition(key), None)\n            serial_simulation.workflow2.normalize(serial_simulation, LOGGER)\n            assert not serial_simulation.workflow2.tasks",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    },
+    {
+      "id": "EMSE-16-06",
+      "case_key": "16",
+      "source_original_item_sha256": "7bfe8bfe57c4085e15bc821da8f50d4c8dea42a1ba9cab6603e7cb0a0abf6b7a",
+      "source_FORM_pointer": "/cases/5/items/5",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "sustentada",
+      "final_author_label_English": "supported",
+      "original_proposed_label_English": "supported",
+      "kind_English": "bounded_gap_observation",
+      "proposition_translation": "The cited passages construct tasks and check names, counts, and links; they do not validate the physical suitability of the time comparison for every simulation domain.",
+      "judgment_object_translation": "The cited passages construct tasks and check names, counts, and links; they do not validate the physical suitability of the time comparison for every simulation domain.",
+      "source_proposal_reason_translation": "Local assertions concern tasks and links; they are not universal physical validation. Scientific suitability remains an open question without a new requirement.",
+      "restrictions_translation": "Adds no tolerances, requirements, or experimental models.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": "OPEN",
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "3f7c5c5236b8f7c8c00fafa958302364c27a7ed705f0a14dffd0772996d99cfe",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/decisions/emse-NOMAD16-06-07-author-20261114-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "75d50bc48ab6ee8c8198664c53866159465f26694ea870d505a4ea30dfc74248",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": true,
+        "human_justification_translation": "general.py 188–220 and test lines 782–807 concern task construction, names, counts, and links; they do not establish universal physical validity. Changing the time condition may affect the counter/name; changing inputs may affect observed links. A static conditional hypothesis, without modification/execution/causal defect/approved tolerance.",
+        "human_justification_source_sha256": "729c3d05e5b58af15851aed8603c9f4d574a9f19eae8226e467605242eb25e90",
+        "human_justification_source_binding": "INDEX39/records/36/confirmation/justification_exact",
+        "no_extra_justification_supplied": false,
+        "extra_human_limits_as_recorded": null
+      },
+      "evidence_ids_verbatim": [
+        "EV-fbe8aeb43da875a1",
+        "EV-142610625e28301c"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-fbe8aeb43da875a1",
+          "original_evidence_entry_sha256": "239fac413fa1e400006b44a2de1e631b52ea4b950ac67dab9b0e5214c3c5ba5f",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_NOMAD_general.py",
+          "file_sha256_as_recorded": "d84ccdbef9eb0dd0cd52e5c1dcef43d22a9e8504d4f8b65c6006eb4bd74f57a9",
+          "line_start_original": 188,
+          "line_end_original": 220,
+          "original_quote_verbatim": "                task = Task(outputs=[Link(name=OUTPUT_CALCULATION_NAME, section=calc)])\n                # successive tasks in serial if overlap in time duration exists\n                if current_time is None:\n                    current_time = calc.time_physical\n                start_time = calc.time_physical - calc.time_calculation\n                if start_time and (\n                    start_time > current_time or np.isclose(start_time, current_time)\n                ):\n                    task.inputs = inputs\n                    inputs = []\n                    current_step += 1\n                else:\n                    if tasks:\n                        for input in tasks[-1].inputs:\n                            if input.name == INPUT_METHOD_NAME:\n                                continue\n                            task.m_add_sub_section(Task.inputs, input)\n                if calc.method_ref:\n                    task.m_add_sub_section(\n                        Task.inputs,\n                        Link(name=INPUT_METHOD_NAME, section=calc.method_ref),\n                    )\n                if calc.system_ref:\n                    inputs.append(Link(name=INPUT_SYSTEM_NAME, section=calc.system_ref))\n                    task.m_add_sub_section(\n                        Task.outputs,\n                        Link(name=OUTPUT_SYSTEM_NAME, section=calc.system_ref),\n                    )\n                else:\n                    inputs.append(Link(name=INPUT_CALCULATION_NAME, section=calc))\n                task.name = f'Step {current_step}'\n                tasks.append(task)\n                current_time = max(current_time, calc.time_physical)",
+          "BASE_as_recorded": "b2b5473b1ac8c1760a797b2a39666027c6b0e695",
+          "original_locator_verbatim": {
+            "repo": "nomad-coe/nomad-schema-plugin-simulation-workflow",
+            "case": "nomad-coe/nomad-schema-plugin-simulation-workflow#59",
+            "BASE": "b2b5473b1ac8c1760a797b2a39666027c6b0e695",
+            "path": "simulationworkflowschema/general.py",
+            "archive_member": "BASE_NOMAD_general.py",
+            "linhas": {
+              "inicio": 188,
+              "fim": 220
+            },
+            "SHA256": "d84ccdbef9eb0dd0cd52e5c1dcef43d22a9e8504d4f8b65c6006eb4bd74f57a9",
+            "trecho_literal": "                task = Task(outputs=[Link(name=OUTPUT_CALCULATION_NAME, section=calc)])\n                # successive tasks in serial if overlap in time duration exists\n                if current_time is None:\n                    current_time = calc.time_physical\n                start_time = calc.time_physical - calc.time_calculation\n                if start_time and (\n                    start_time > current_time or np.isclose(start_time, current_time)\n                ):\n                    task.inputs = inputs\n                    inputs = []\n                    current_step += 1\n                else:\n                    if tasks:\n                        for input in tasks[-1].inputs:\n                            if input.name == INPUT_METHOD_NAME:\n                                continue\n                            task.m_add_sub_section(Task.inputs, input)\n                if calc.method_ref:\n                    task.m_add_sub_section(\n                        Task.inputs,\n                        Link(name=INPUT_METHOD_NAME, section=calc.method_ref),\n                    )\n                if calc.system_ref:\n                    inputs.append(Link(name=INPUT_SYSTEM_NAME, section=calc.system_ref))\n                    task.m_add_sub_section(\n                        Task.outputs,\n                        Link(name=OUTPUT_SYSTEM_NAME, section=calc.system_ref),\n                    )\n                else:\n                    inputs.append(Link(name=INPUT_CALCULATION_NAME, section=calc))\n                task.name = f'Step {current_step}'\n                tasks.append(task)\n                current_time = max(current_time, calc.time_physical)",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        },
+        {
+          "evidence_id": "EV-142610625e28301c",
+          "original_evidence_entry_sha256": "2768aea82a02197a2a246217690284af12ff2c33de1744b4c6019ae66e3dd289",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/16/tests/test_simulationworkflowschema.py",
+          "file_sha256_as_recorded": "428bad7a9913bdc5d254f8726c2f2543d98f01eac337eb19ff278a71c8461650",
+          "line_start_original": 782,
+          "line_end_original": 807,
+          "original_quote_verbatim": "    def test_tasks_serial(self, serial_simulation):\n        \"\"\"\n        Test tasks creation of purely serial calculation.\n        \"\"\"\n        workflow = serial_simulation.workflow2\n        workflow.normalize(serial_simulation, LOGGER)\n        assert len(workflow.tasks) == self.n_calc\n\n        assert workflow.inputs[0].section == workflow.tasks[0].inputs[0].section\n        for n, task in enumerate(workflow.tasks[:-1]):\n            assert task.name == f'Step {n + 1}'\n            assert len(task.inputs) == 1\n            assert len(task.outputs) == 1\n            assert task.outputs[0].section == workflow.tasks[n + 1].inputs[0].section\n        assert workflow.outputs[0].section == workflow.tasks[-1].outputs[0].section\n\n    def test_tasks_defined(self, serial_simulation):\n        \"\"\"\n        Test tasks creation skipped if tasks are predefined\n        \"\"\"\n        workflow = SimulationWorkflow(tasks=[Task(name='1')])\n        serial_simulation.workflow2 = workflow\n        workflow.normalize(serial_simulation, LOGGER)\n\n        assert len(serial_simulation.workflow2.tasks) == 1\n        assert serial_simulation.workflow2.tasks[0].name == '1'",
+          "BASE_as_recorded": "b2b5473b1ac8c1760a797b2a39666027c6b0e695",
+          "original_locator_verbatim": {
+            "repo": "nomad-coe/nomad-schema-plugin-simulation-workflow",
+            "case": "nomad-coe/nomad-schema-plugin-simulation-workflow#59",
+            "BASE": "b2b5473b1ac8c1760a797b2a39666027c6b0e695",
+            "path": "tests/test_simulationworkflowschema.py",
+            "archive_member": "BASE_sources/16/tests/test_simulationworkflowschema.py",
+            "linhas": {
+              "inicio": 782,
+              "fim": 807
+            },
+            "SHA256": "428bad7a9913bdc5d254f8726c2f2543d98f01eac337eb19ff278a71c8461650",
+            "trecho_literal": "    def test_tasks_serial(self, serial_simulation):\n        \"\"\"\n        Test tasks creation of purely serial calculation.\n        \"\"\"\n        workflow = serial_simulation.workflow2\n        workflow.normalize(serial_simulation, LOGGER)\n        assert len(workflow.tasks) == self.n_calc\n\n        assert workflow.inputs[0].section == workflow.tasks[0].inputs[0].section\n        for n, task in enumerate(workflow.tasks[:-1]):\n            assert task.name == f'Step {n + 1}'\n            assert len(task.inputs) == 1\n            assert len(task.outputs) == 1\n            assert task.outputs[0].section == workflow.tasks[n + 1].inputs[0].section\n        assert workflow.outputs[0].section == workflow.tasks[-1].outputs[0].section\n\n    def test_tasks_defined(self, serial_simulation):\n        \"\"\"\n        Test tasks creation skipped if tasks are predefined\n        \"\"\"\n        workflow = SimulationWorkflow(tasks=[Task(name='1')])\n        serial_simulation.workflow2 = workflow\n        workflow.normalize(serial_simulation, LOGGER)\n\n        assert len(serial_simulation.workflow2.tasks) == 1\n        assert serial_simulation.workflow2.tasks[0].name == '1'",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    },
+    {
+      "id": "EMSE-16-07",
+      "case_key": "16",
+      "source_original_item_sha256": "afa72586296404d706bafe0ca800516a16a310aa7138b917f2231305c56353c4",
+      "source_FORM_pointer": "/cases/5/items/6",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "sustentada",
+      "final_author_label_English": "supported",
+      "original_proposed_label_English": "supported",
+      "kind_English": "static_conditional_hypothesis",
+      "proposition_translation": "In the cited local flow, changing the time condition may affect current_step and task.name; changing input assignment may affect the links observed by test_tasks_serial.",
+      "judgment_object_translation": "In the cited local flow, changing the time condition may affect current_step and task.name; changing input assignment may affect the links observed by test_tasks_serial.",
+      "source_proposal_reason_translation": "The time branch increments current_step and assigns task.inputs; task.name uses current_step. The test observes names in the tasks[:-1] loop and links. The relationship is conditional on reaching that path and its data.",
+      "restrictions_translation": "No modification or execution; does not establish a causal defect or simulation result.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": null,
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "a0add9d445b879941d83ccec9733422492f01c729d8493b3d2550f61056710c6",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/decisions/emse-NOMAD16-06-07-author-20261114-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "75d50bc48ab6ee8c8198664c53866159465f26694ea870d505a4ea30dfc74248",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": true,
+        "human_justification_translation": "general.py 188–220 and test lines 782–807 concern task construction, names, counts, and links; they do not establish universal physical validity. Changing the time condition may affect the counter/name; changing inputs may affect observed links. A static conditional hypothesis, without modification/execution/causal defect/approved tolerance.",
+        "human_justification_source_sha256": "729c3d05e5b58af15851aed8603c9f4d574a9f19eae8226e467605242eb25e90",
+        "human_justification_source_binding": "INDEX39/records/37/confirmation/justification_exact",
+        "no_extra_justification_supplied": false,
+        "extra_human_limits_as_recorded": null
+      },
+      "evidence_ids_verbatim": [
+        "EV-fbe8aeb43da875a1",
+        "EV-63270213e2e62a20"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-fbe8aeb43da875a1",
+          "original_evidence_entry_sha256": "239fac413fa1e400006b44a2de1e631b52ea4b950ac67dab9b0e5214c3c5ba5f",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_NOMAD_general.py",
+          "file_sha256_as_recorded": "d84ccdbef9eb0dd0cd52e5c1dcef43d22a9e8504d4f8b65c6006eb4bd74f57a9",
+          "line_start_original": 188,
+          "line_end_original": 220,
+          "original_quote_verbatim": "                task = Task(outputs=[Link(name=OUTPUT_CALCULATION_NAME, section=calc)])\n                # successive tasks in serial if overlap in time duration exists\n                if current_time is None:\n                    current_time = calc.time_physical\n                start_time = calc.time_physical - calc.time_calculation\n                if start_time and (\n                    start_time > current_time or np.isclose(start_time, current_time)\n                ):\n                    task.inputs = inputs\n                    inputs = []\n                    current_step += 1\n                else:\n                    if tasks:\n                        for input in tasks[-1].inputs:\n                            if input.name == INPUT_METHOD_NAME:\n                                continue\n                            task.m_add_sub_section(Task.inputs, input)\n                if calc.method_ref:\n                    task.m_add_sub_section(\n                        Task.inputs,\n                        Link(name=INPUT_METHOD_NAME, section=calc.method_ref),\n                    )\n                if calc.system_ref:\n                    inputs.append(Link(name=INPUT_SYSTEM_NAME, section=calc.system_ref))\n                    task.m_add_sub_section(\n                        Task.outputs,\n                        Link(name=OUTPUT_SYSTEM_NAME, section=calc.system_ref),\n                    )\n                else:\n                    inputs.append(Link(name=INPUT_CALCULATION_NAME, section=calc))\n                task.name = f'Step {current_step}'\n                tasks.append(task)\n                current_time = max(current_time, calc.time_physical)",
+          "BASE_as_recorded": "b2b5473b1ac8c1760a797b2a39666027c6b0e695",
+          "original_locator_verbatim": {
+            "repo": "nomad-coe/nomad-schema-plugin-simulation-workflow",
+            "case": "nomad-coe/nomad-schema-plugin-simulation-workflow#59",
+            "BASE": "b2b5473b1ac8c1760a797b2a39666027c6b0e695",
+            "path": "simulationworkflowschema/general.py",
+            "archive_member": "BASE_NOMAD_general.py",
+            "linhas": {
+              "inicio": 188,
+              "fim": 220
+            },
+            "SHA256": "d84ccdbef9eb0dd0cd52e5c1dcef43d22a9e8504d4f8b65c6006eb4bd74f57a9",
+            "trecho_literal": "                task = Task(outputs=[Link(name=OUTPUT_CALCULATION_NAME, section=calc)])\n                # successive tasks in serial if overlap in time duration exists\n                if current_time is None:\n                    current_time = calc.time_physical\n                start_time = calc.time_physical - calc.time_calculation\n                if start_time and (\n                    start_time > current_time or np.isclose(start_time, current_time)\n                ):\n                    task.inputs = inputs\n                    inputs = []\n                    current_step += 1\n                else:\n                    if tasks:\n                        for input in tasks[-1].inputs:\n                            if input.name == INPUT_METHOD_NAME:\n                                continue\n                            task.m_add_sub_section(Task.inputs, input)\n                if calc.method_ref:\n                    task.m_add_sub_section(\n                        Task.inputs,\n                        Link(name=INPUT_METHOD_NAME, section=calc.method_ref),\n                    )\n                if calc.system_ref:\n                    inputs.append(Link(name=INPUT_SYSTEM_NAME, section=calc.system_ref))\n                    task.m_add_sub_section(\n                        Task.outputs,\n                        Link(name=OUTPUT_SYSTEM_NAME, section=calc.system_ref),\n                    )\n                else:\n                    inputs.append(Link(name=INPUT_CALCULATION_NAME, section=calc))\n                task.name = f'Step {current_step}'\n                tasks.append(task)\n                current_time = max(current_time, calc.time_physical)",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        },
+        {
+          "evidence_id": "EV-63270213e2e62a20",
+          "original_evidence_entry_sha256": "289851fff65a4c1dcefd3392488c3872e2b39e0affa744f2e3951385ac12714e",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/16/tests/test_simulationworkflowschema.py",
+          "file_sha256_as_recorded": "428bad7a9913bdc5d254f8726c2f2543d98f01eac337eb19ff278a71c8461650",
+          "line_start_original": 790,
+          "line_end_original": 796,
+          "original_quote_verbatim": "        assert workflow.inputs[0].section == workflow.tasks[0].inputs[0].section\n        for n, task in enumerate(workflow.tasks[:-1]):\n            assert task.name == f'Step {n + 1}'\n            assert len(task.inputs) == 1\n            assert len(task.outputs) == 1\n            assert task.outputs[0].section == workflow.tasks[n + 1].inputs[0].section\n        assert workflow.outputs[0].section == workflow.tasks[-1].outputs[0].section",
+          "BASE_as_recorded": "b2b5473b1ac8c1760a797b2a39666027c6b0e695",
+          "original_locator_verbatim": {
+            "repo": "nomad-coe/nomad-schema-plugin-simulation-workflow",
+            "case": "nomad-coe/nomad-schema-plugin-simulation-workflow#59",
+            "BASE": "b2b5473b1ac8c1760a797b2a39666027c6b0e695",
+            "path": "tests/test_simulationworkflowschema.py",
+            "archive_member": "BASE_sources/16/tests/test_simulationworkflowschema.py",
+            "linhas": {
+              "inicio": 790,
+              "fim": 796
+            },
+            "SHA256": "428bad7a9913bdc5d254f8726c2f2543d98f01eac337eb19ff278a71c8461650",
+            "trecho_literal": "        assert workflow.inputs[0].section == workflow.tasks[0].inputs[0].section\n        for n, task in enumerate(workflow.tasks[:-1]):\n            assert task.name == f'Step {n + 1}'\n            assert len(task.inputs) == 1\n            assert len(task.outputs) == 1\n            assert task.outputs[0].section == workflow.tasks[n + 1].inputs[0].section\n        assert workflow.outputs[0].section == workflow.tasks[-1].outputs[0].section",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    }
+  ]
+}

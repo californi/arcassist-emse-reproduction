@@ -1,0 +1,86 @@
+{
+  "repository_relative_path": "src/core/types.ts",
+  "source_file_SHA256": "f967970c71919a7263ab2786c672c277dfb8795b63dc1204ac3b438ac83e140d",
+  "ranges": [
+    [
+      1,
+      18
+    ]
+  ],
+  "selected_lines": [
+    {
+      "line": 1,
+      "text": "export interface Vec2 { x: number; y: number }"
+    },
+    {
+      "line": 2,
+      "text": ""
+    },
+    {
+      "line": 3,
+      "text": "/** Anschlusspunkt eines Gleisstücks (Weltkoordinaten, mm). angle in Grad, zeigt vom Stück weg. */"
+    },
+    {
+      "line": 4,
+      "text": "export interface Connector {"
+    },
+    {
+      "line": 5,
+      "text": "  x: number;"
+    },
+    {
+      "line": 6,
+      "text": "  y: number;"
+    },
+    {
+      "line": 7,
+      "text": "  angle: number;"
+    },
+    {
+      "line": 8,
+      "text": "  connectedTo?: { pieceId: string; connectorIndex: number };"
+    },
+    {
+      "line": 9,
+      "text": "}"
+    },
+    {
+      "line": 10,
+      "text": ""
+    },
+    {
+      "line": 11,
+      "text": "export interface Transform { x: number; y: number; rotation: number }"
+    },
+    {
+      "line": 12,
+      "text": ""
+    },
+    {
+      "line": 13,
+      "text": "export interface TrackPiece {"
+    },
+    {
+      "line": 14,
+      "text": "  id: string;"
+    },
+    {
+      "line": 15,
+      "text": "  catalogId: string;"
+    },
+    {
+      "line": 16,
+      "text": "  transform: Transform;"
+    },
+    {
+      "line": 17,
+      "text": "  connectors: Connector[];"
+    },
+    {
+      "line": 18,
+      "text": "  elevation?: { start: number; end: number };"
+    }
+  ],
+  "evidence_BASE_as_recorded": null,
+  "source_BASE_binding_not_certified": true
+}

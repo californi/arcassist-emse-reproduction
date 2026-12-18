@@ -1,0 +1,131 @@
+{
+  "answer_id": "CASE14-C1-T",
+  "repository_case": "CASE14",
+  "condition": "C1-T",
+  "answer_sha256": "0f1ccab0500df0d8ed75809c355df137186de626077cc1fccab8147f69d33c9d",
+  "original_assessment_slot": "CASE14-R1-P2",
+  "complete_positions_with_identical_answer": [
+    "CASE14-R1-P2",
+    "CASE14-R2-P1",
+    "CASE14-R3-P4"
+  ],
+  "item_judgments": [
+    {
+      "item_id": "EMSE-14-01",
+      "stance": "SUPPORTED",
+      "answer_lines_as_recorded": [
+        8,
+        9,
+        11
+      ],
+      "reason": "States the condition under which the block is appended."
+    },
+    {
+      "item_id": "EMSE-14-02",
+      "stance": "CONTRADICTED",
+      "answer_lines_as_recorded": [
+        11,
+        35
+      ],
+      "reason": "Explicitly says the false branch produces a manifest with no key."
+    },
+    {
+      "item_id": "EMSE-14-03",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        15,
+        16,
+        21
+      ],
+      "reason": "Gives list length and email but omits the error assertions and conflates the objects in the prose."
+    },
+    {
+      "item_id": "EMSE-14-04",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        17,
+        18
+      ],
+      "reason": "Identifies the false-branch update and empty backend result, leaving out the no-error expectations."
+    },
+    {
+      "item_id": "EMSE-14-05",
+      "stance": "SUPPORTED",
+      "answer_lines_as_recorded": [
+        32,
+        33,
+        34,
+        35,
+        38
+      ],
+      "reason": "Distinguishes absence in the manifest from the backend assertion and notes the missing explicit-empty comparison."
+    },
+    {
+      "item_id": "EMSE-14-06",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [
+        8,
+        11,
+        35,
+        45
+      ],
+      "reason": "It does not analyse a change to the helper's concatenation."
+    }
+  ],
+  "whole_answer_ratings": [
+    {
+      "dimension": "traceability",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        8,
+        9,
+        10,
+        15,
+        16,
+        17,
+        18
+      ],
+      "reason": "The helper and both stages are identifiable. Several ranges miss the actual statements."
+    },
+    {
+      "dimension": "fidelity",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        15,
+        16,
+        30,
+        35,
+        38,
+        40
+      ],
+      "reason": "The code excerpt separates the two objects and the answer separates written expectations from execution. Its prose attributes the one-item assertion to the backend object."
+    },
+    {
+      "dimension": "coverage",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        8,
+        15,
+        16,
+        17,
+        18,
+        33,
+        35,
+        45
+      ],
+      "reason": "The core relation is present, with stage-specific error checks and the counterfactual omitted."
+    },
+    {
+      "dimension": "clarity",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        15,
+        16,
+        30,
+        32,
+        35
+      ],
+      "reason": "The account is structured, but inconsistent object and removal descriptions affect the interpretation."
+    }
+  ]
+}

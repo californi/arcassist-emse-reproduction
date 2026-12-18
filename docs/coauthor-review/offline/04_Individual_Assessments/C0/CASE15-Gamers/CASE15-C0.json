@@ -1,0 +1,131 @@
+{
+  "answer_id": "CASE15-C0",
+  "repository_case": "CASE15",
+  "condition": "C0",
+  "answer_sha256": "bc66afd4758a37851f1aefb5e6e09eace06cc4c3ad8f7a212c7776d6b7671d49",
+  "original_assessment_slot": "CASE15-R1-P4",
+  "complete_positions_with_identical_answer": [
+    "CASE15-R1-P4",
+    "CASE15-R2-P3",
+    "CASE15-R3-P2"
+  ],
+  "item_judgments": [
+    {
+      "item_id": "EMSE-15-01",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        7,
+        10
+      ],
+      "reason": "It states the declaration with an initial false value but omits the reset before setContent."
+    },
+    {
+      "item_id": "EMSE-15-02",
+      "stance": "SUPPORTED",
+      "answer_lines_as_recorded": [
+        7,
+        8
+      ],
+      "reason": "Quotes the lambda assigning true to the flag."
+    },
+    {
+      "item_id": "EMSE-15-03",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        15,
+        18
+      ],
+      "reason": "The title selector is identified, but the text assertion is omitted."
+    },
+    {
+      "item_id": "EMSE-15-04",
+      "stance": "SUPPORTED",
+      "answer_lines_as_recorded": [
+        7,
+        11,
+        15,
+        18
+      ],
+      "reason": "The answer states both the tagged click and the true flag assertion."
+    },
+    {
+      "item_id": "EMSE-15-05",
+      "stance": "SUPPORTED",
+      "answer_lines_as_recorded": [
+        24,
+        25,
+        31,
+        34
+      ],
+      "reason": "Explicitly distinguishes the flag assertion from evidence of a navigation destination."
+    },
+    {
+      "item_id": "EMSE-15-06",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [
+        7,
+        8,
+        24,
+        34,
+        36
+      ],
+      "reason": "It discusses how navigation could be connected and omits the conditional effect of a changed binding on the flag."
+    }
+  ],
+  "whole_answer_ratings": [
+    {
+      "dimension": "traceability",
+      "score": 0,
+      "answer_lines_as_recorded": [
+        10,
+        11,
+        12,
+        18,
+        19,
+        24
+      ],
+      "reason": "The cited lines for the central declarations and assertions do not match the supplied test."
+    },
+    {
+      "dimension": "fidelity",
+      "score": 0,
+      "answer_lines_as_recorded": [
+        21,
+        22,
+        24,
+        30,
+        31,
+        33,
+        34
+      ],
+      "reason": "The answer asserts that the implementation does not support navigation despite missing dependency evidence, and infers implementation from the task's scope."
+    },
+    {
+      "dimension": "coverage",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        7,
+        8,
+        15,
+        18,
+        24,
+        31,
+        34
+      ],
+      "reason": "The lambda and callback test are addressed. The content text, reset and binding change are incomplete or absent."
+    },
+    {
+      "dimension": "clarity",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        22,
+        24,
+        25,
+        30,
+        33,
+        34
+      ],
+      "reason": "Readable sections separate the flag from navigation, with inconsistent certainty about the current implementation."
+    }
+  ]
+}

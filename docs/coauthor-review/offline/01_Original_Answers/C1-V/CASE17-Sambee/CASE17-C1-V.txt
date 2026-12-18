@@ -1,0 +1,43 @@
+Based on the provided source code in `common/companion/src-tauri/src/server/directory_manager.rs` and the research brief, here is the analysis of the local order of operations in the `LocalSource::flush` method and the written expectations regarding SQL failure.
+
+### 1. Local Order of Operations in `LocalSource::flush`
+
+The implementation in `directory_manager.rs` (lines 1483–1508) establishes a specific sequence for handling observations, the writer, and the disk budget.
+
+*   **Observation Processing Loop:** The method first iterates through pending observations (lines 1500–1518). It attempts to mutate observed paths into the writer. Crucially, if a mutation is a `DirectoryMutation::Remove`, the code explicitly removes the corresponding issue details from the observation set to prevent reporting issues for deleted paths (lines 1517–1518).
+*   **Writer State Check:** Before attempting to checkpoint, the code checks if the writer needs FTS repair (lines 1501–1502). If repair is needed, it returns early, preserving the current state.
+*   **Checkpoint Admission:** If the writer is present and the batch is not empty, the method attempts to reserve disk budget (line 1519). This reservation is held for the duration of the checkpoint operation.
+*   **Checkpoint Execution:** The method calls `writer.checkpoint_if_due?` (line 1520). This operation writes the pending mutations to the database and releases the reservation.
+*   **Status Update:** Finally, the method updates the `index_status` in the source status (line 1521) and drops the writer guard (line 1522).
+
+**Evidence:**
+*   `directory_manager.rs` lines 1483–1508 define the `flush` method structure.
+*   `directory_manager.rs` lines 1500–1518 detail the observation batching and mutation logic.
+*   `directory_manager.rs` lines 1501–1522 detail the checkpoint and status update logic.
+
+### 2. Written Expectations About SQL Failure and Preservation
+
+The code and tests demonstrate a specific behavior when SQL operations fail during the flush process.
+
+*   **Failure Propagation:** The `flush` method uses the `?` operator on `writer.checkpoint_if_due?`. If this returns an `IndexError::Sql`, the error propagates immediately to the caller. The code does not contain logic to catch this error, drain the pending queue, or rollback the partial batch.
+*   **Test Expectation (Rollback):** The test `issue_details_preserved_when_subtree_deletion_rolls_back` (lines 3965–3997) explicitly sets up a scenario where a deletion is attempted but blocked by a SQL `ABORT` trigger.
+    *   The test asserts that `source.flush` returns an `Err(IndexError::Sql(_))` (line 3984).
+    *   It then asserts that the `issue_details` set remains unchanged (line 3987), implying the partial work (the pending observation) was not committed to the database state.
+    *   It asserts that the `pending` queue is not empty (line 3988), indicating the operation did not drain the queue.
+    *   It asserts that the directory `private/child` still exists in the index (line 3991), confirming the database state was not corrupted by the failed deletion.
+
+**Evidence:**
+*   `directory_manager.rs` line 1520: `writer.checkpoint_if_due()?` propagates SQL errors.
+*   `directory_manager.rs` lines 3965–3997: The test `issue_details_preserved_when_subtree_deletion_rolls_back` validates that on SQL failure, the `issue_details` are preserved, the `pending` queue is not drained, and the database state remains consistent.
+
+### 3. Insufficient Evidence
+
+The provided material does not demonstrate the following:
+
+*   **Global Rollback Guarantees:** The code does not show a mechanism to rollback *all* pending work if a later operation fails. The test only covers a specific case where a single mutation fails.
+*   **React Editor Integration:** The research brief mentions the React editor, but the source code provided is strictly Rust backend logic. There is no evidence of how the editor handles these failures or how the frontend state is synchronized.
+*   **File-System Correctness:** While the test ensures the database state is consistent, it does not verify the state of the actual file system (e.g., whether the directory was actually removed from the disk before the error). The test relies on the database trigger to prevent the deletion, but the file system state is not explicitly checked in the assertion.
+
+**Evidence:**
+*   `directory_manager.rs` lines 3965–3997: The test focuses on database state (`issue_details`, `pending`, `contains_directory`) rather than file system metadata.
+*   `directory_manager.rs` lines 1483–1522: The `flush` method lacks explicit rollback logic for partial batches.

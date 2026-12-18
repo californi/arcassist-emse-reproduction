@@ -1,0 +1,149 @@
+{
+  "answer_id": "CASE17-C1-T",
+  "repository_case": "CASE17",
+  "condition": "C1-T",
+  "answer_sha256": "33b294e3478664eb9e92bb282fe2ab4dc5a3cbc55c1a830d4c3491122debc836",
+  "original_assessment_slot": "CASE17-R1-P3",
+  "complete_positions_with_identical_answer": [
+    "CASE17-R1-P3",
+    "CASE17-R2-P2",
+    "CASE17-R3-P1"
+  ],
+  "item_judgments": [
+    {
+      "item_id": "EMSE-17-01",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        7,
+        15,
+        16
+      ],
+      "reason": "Identifies fallible mutation before byte reduction and the pending assertion, but omits the explicit pop in the loop."
+    },
+    {
+      "item_id": "EMSE-17-02",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        7,
+        12,
+        15
+      ],
+      "reason": "States mutation before cleanup but omits how the path/prefix predicate filters the details."
+    },
+    {
+      "item_id": "EMSE-17-03",
+      "stance": "SUPPORTED",
+      "answer_lines_as_recorded": [
+        11,
+        12,
+        13
+      ],
+      "reason": "Names the focal fixture, failing trigger and expected SQL error."
+    },
+    {
+      "item_id": "EMSE-17-04",
+      "stance": "SUPPORTED",
+      "answer_lines_as_recorded": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "reason": "States all three written preservation assertions after the expected failure."
+    },
+    {
+      "item_id": "EMSE-17-05",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "reason": "The answer stops at the failure phase and omits the second flush and empty assertion."
+    },
+    {
+      "item_id": "EMSE-17-06",
+      "stance": "SUPPORTED",
+      "answer_lines_as_recorded": [
+        19,
+        20,
+        21,
+        22,
+        26
+      ],
+      "reason": "Distinguishes the local and expected preservation from evidence of the internal mechanism or a general atomicity guarantee."
+    },
+    {
+      "item_id": "EMSE-17-07",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [
+        7,
+        16,
+        22
+      ],
+      "reason": "Does not discuss also moving the queue pop earlier."
+    }
+  ],
+  "whole_answer_ratings": [
+    {
+      "dimension": "traceability",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        4,
+        7,
+        11,
+        12,
+        13,
+        15,
+        16,
+        17
+      ],
+      "reason": "Several precise source and test ranges are valid, while some secondary locations and the later phase are unaccounted for."
+    },
+    {
+      "dimension": "fidelity",
+      "score": 0,
+      "answer_lines_as_recorded": [
+        13,
+        15,
+        17,
+        21,
+        22,
+        26
+      ],
+      "reason": "Treats the written preservation expectations as observed execution and introduces a restoration possibility beyond the provided source."
+    },
+    {
+      "dimension": "coverage",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        7,
+        11,
+        12,
+        13,
+        15,
+        16,
+        17,
+        20,
+        21
+      ],
+      "reason": "Good coverage of failed-flush expectations with exact queue operations, the later success phase and the counterfactual incomplete."
+    },
+    {
+      "dimension": "clarity",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        7,
+        13,
+        21,
+        22,
+        26
+      ],
+      "reason": "The sequence is clear, with inconsistent language for what was observed versus what is asserted."
+    }
+  ]
+}

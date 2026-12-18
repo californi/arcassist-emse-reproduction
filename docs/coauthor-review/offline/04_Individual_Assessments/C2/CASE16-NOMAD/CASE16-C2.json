@@ -1,0 +1,145 @@
+{
+  "answer_id": "CASE16-C2",
+  "repository_case": "CASE16",
+  "condition": "C2",
+  "answer_sha256": "b096c7e00fb52022aec812243d56a96ac230cb457545dd56994127f4d9647ae9",
+  "original_assessment_slot": "CASE16-R1-P2",
+  "complete_positions_with_identical_answer": [
+    "CASE16-R1-P2",
+    "CASE16-R2-P1",
+    "CASE16-R3-P4"
+  ],
+  "item_judgments": [
+    {
+      "item_id": "EMSE-16-01",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [
+        5,
+        8
+      ],
+      "reason": "Does not address the import, superclass call or list reads from the last run."
+    },
+    {
+      "item_id": "EMSE-16-02",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        9
+      ],
+      "reason": "Gives the missing-time break and omits the not-self.tasks guard and collection reset."
+    },
+    {
+      "item_id": "EMSE-16-03",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        8,
+        10,
+        14,
+        16
+      ],
+      "reason": "Gives a comparison, increment and name without tracing the time calculation or the actual input logic."
+    },
+    {
+      "item_id": "EMSE-16-04",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        10,
+        15,
+        16,
+        20
+      ],
+      "reason": "Reports some expected names, count and links without the complete loop and endpoints."
+    },
+    {
+      "item_id": "EMSE-16-05",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [
+        9,
+        18,
+        19
+      ],
+      "reason": "Names the missing-time test without its exact expectation or the predefined-task test."
+    },
+    {
+      "item_id": "EMSE-16-06",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [
+        24,
+        26,
+        36,
+        49,
+        50
+      ],
+      "reason": "Discusses other workflow classes without the domain-specific limit on the focal timing rule."
+    },
+    {
+      "item_id": "EMSE-16-07",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [
+        9,
+        10,
+        14,
+        16,
+        43
+      ],
+      "reason": "Discusses other tests rather than the effect of changing the focal timing or input logic."
+    }
+  ],
+  "whole_answer_ratings": [
+    {
+      "dimension": "traceability",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        8,
+        9,
+        10,
+        14,
+        15,
+        16,
+        20
+      ],
+      "reason": "The core code interval is identifiable, with several imprecise test and source positions."
+    },
+    {
+      "dimension": "fidelity",
+      "score": 0,
+      "answer_lines_as_recorded": [
+        10,
+        14,
+        15,
+        16,
+        19,
+        20
+      ],
+      "reason": "Misdescribes grouping and linking and treats a task per valid calculation as assured."
+    },
+    {
+      "dimension": "coverage",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        8,
+        9,
+        10,
+        14,
+        15,
+        16,
+        20,
+        49
+      ],
+      "reason": "Part of the focal structure appears, with incomplete guard, assertions and change hypothesis."
+    },
+    {
+      "dimension": "clarity",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        7,
+        10,
+        13,
+        18,
+        19,
+        24,
+        49
+      ],
+      "reason": "Shifts between focal assertions and unrelated workflow cases and uses preservation for a different relation."
+    }
+  ]
+}

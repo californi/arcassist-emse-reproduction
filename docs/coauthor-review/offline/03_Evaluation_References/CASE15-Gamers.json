@@ -1,0 +1,569 @@
+{
+  "case_key": "15",
+  "case": "CMPUT301F26gamers/gamers-games#114",
+  "BASE_declared_as_recorded": "a5220ef5732eaa25267d46ab3194cb1b72ac76a3",
+  "scope_translation": "Distinguish title/text-presence and callback observations from claims about actual navigation",
+  "exclusions_translation": [
+    "Screen internals",
+    "Actual navigation",
+    "Execution result"
+  ],
+  "reference_approved_original": false,
+  "exhaustive_original": false,
+  "translation_accepted_by_author": false,
+  "generation_input_allowed": false,
+  "items": [
+    {
+      "id": "EMSE-15-01",
+      "case_key": "15",
+      "source_original_item_sha256": "ca369e585615e6e8abd900f5f1687099d9983bfacb08dd075e112e3809700b6a",
+      "source_FORM_pointer": "/cases/4/items/0",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "sustentada",
+      "final_author_label_English": "supported",
+      "original_proposed_label_English": "supported",
+      "kind_English": "static_fact",
+      "proposition_translation": "setup resets backClicked=false before configuring the Compose content.",
+      "judgment_object_translation": "setup resets backClicked=false before configuring the Compose content.",
+      "source_proposal_reason_translation": "Explicit local setup.",
+      "restrictions_translation": "Does not describe the screen's internal implementation.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": null,
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "87772a6141ab2e825e108a9b96ad042c1dfb08221e7870008a6d186d7725340c",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/decisions/emse-reference-items-15-01-to-02-20261114-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "adf54dee1f26c046300bdaadc667f11aaaf6666ddc17cb1d7a95020510990b18",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": true,
+        "human_justification_translation": "PolicyAndGuidelinesScreenTest.kt:19–31, BASE checked by SHA: setup sets backClicked=false and the onBack callback assigns true. Written setup and binding only; does not establish invocation by the screen, navigation, or internal behavior.",
+        "human_justification_source_sha256": "a83b8a3fdac4ae85b05f6045ca117b8cd595e0bdac24a83e717a63bdffbf076c",
+        "human_justification_source_binding": "INDEX39/records/25/confirmation/justification_exact",
+        "no_extra_justification_supplied": false,
+        "extra_human_limits_as_recorded": null
+      },
+      "evidence_ids_verbatim": [
+        "EV-042b38678284ef9d"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-042b38678284ef9d",
+          "original_evidence_entry_sha256": "07acfe31aba2ff742f4662963d81e3aabc853e7b0fabe322e8ddb5b35d8238f1",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/15/code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt",
+          "file_sha256_as_recorded": "ba83a621bcec34336b3984df82abf935199446d9990d020c9e89dee7fc2123a2",
+          "line_start_original": 19,
+          "line_end_original": 31,
+          "original_quote_verbatim": "    // 1. Declare the variable here so both @Before and @Test can see it\n    private var backClicked = false\n\n    @Before\n    fun setup() {\n        backClicked = false\n\n        // Render the screen ONCE, and capture the click\n        composeTestRule.setContent {\n            Policy_GuidelinesScreen(\n                onBack = { backClicked = true }\n            )\n        }",
+          "BASE_as_recorded": "a5220ef5732eaa25267d46ab3194cb1b72ac76a3",
+          "original_locator_verbatim": {
+            "repo": "CMPUT301F26gamers/gamers-games",
+            "case": "CMPUT301F26gamers/gamers-games#114",
+            "BASE": "a5220ef5732eaa25267d46ab3194cb1b72ac76a3",
+            "path": "code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt",
+            "archive_member": "BASE_sources/15/code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt",
+            "linhas": {
+              "inicio": 19,
+              "fim": 31
+            },
+            "SHA256": "ba83a621bcec34336b3984df82abf935199446d9990d020c9e89dee7fc2123a2",
+            "trecho_literal": "    // 1. Declare the variable here so both @Before and @Test can see it\n    private var backClicked = false\n\n    @Before\n    fun setup() {\n        backClicked = false\n\n        // Render the screen ONCE, and capture the click\n        composeTestRule.setContent {\n            Policy_GuidelinesScreen(\n                onBack = { backClicked = true }\n            )\n        }",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    },
+    {
+      "id": "EMSE-15-02",
+      "case_key": "15",
+      "source_original_item_sha256": "fc63330a5b0ab1126ad560027dac962a3e64f71724fd9b134e53979322af91d8",
+      "source_FORM_pointer": "/cases/4/items/1",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "sustentada",
+      "final_author_label_English": "supported",
+      "original_proposed_label_English": "supported",
+      "kind_English": "static_relationship",
+      "proposition_translation": "The onBack callback passed to Policy_GuidelinesScreen assigns true to backClicked.",
+      "judgment_object_translation": "The onBack callback passed to Policy_GuidelinesScreen assigns true to backClicked.",
+      "source_proposal_reason_translation": "The lambda performs the assignment in the fixture code.",
+      "restrictions_translation": "Does not prove when the screen calls the callback.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": null,
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "22e7cce1984f66cb641aadbe6fb30bbf5546399c5f0be9ef8e2ba53b7d976057",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/decisions/emse-reference-items-15-01-to-02-20261114-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "adf54dee1f26c046300bdaadc667f11aaaf6666ddc17cb1d7a95020510990b18",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": true,
+        "human_justification_translation": "PolicyAndGuidelinesScreenTest.kt:19–31, BASE checked by SHA: setup sets backClicked=false and the onBack callback assigns true. Written setup and binding only; does not establish invocation by the screen, navigation, or internal behavior.",
+        "human_justification_source_sha256": "a83b8a3fdac4ae85b05f6045ca117b8cd595e0bdac24a83e717a63bdffbf076c",
+        "human_justification_source_binding": "INDEX39/records/26/confirmation/justification_exact",
+        "no_extra_justification_supplied": false,
+        "extra_human_limits_as_recorded": null
+      },
+      "evidence_ids_verbatim": [
+        "EV-97e729fc43f514f0"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-97e729fc43f514f0",
+          "original_evidence_entry_sha256": "6303d6824726cb60fc1aa091a7559666f85b28ca99ec2fe4103ac812bc8d60c1",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/15/code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt",
+          "file_sha256_as_recorded": "ba83a621bcec34336b3984df82abf935199446d9990d020c9e89dee7fc2123a2",
+          "line_start_original": 27,
+          "line_end_original": 30,
+          "original_quote_verbatim": "        composeTestRule.setContent {\n            Policy_GuidelinesScreen(\n                onBack = { backClicked = true }\n            )",
+          "BASE_as_recorded": "a5220ef5732eaa25267d46ab3194cb1b72ac76a3",
+          "original_locator_verbatim": {
+            "repo": "CMPUT301F26gamers/gamers-games",
+            "case": "CMPUT301F26gamers/gamers-games#114",
+            "BASE": "a5220ef5732eaa25267d46ab3194cb1b72ac76a3",
+            "path": "code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt",
+            "archive_member": "BASE_sources/15/code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt",
+            "linhas": {
+              "inicio": 27,
+              "fim": 30
+            },
+            "SHA256": "ba83a621bcec34336b3984df82abf935199446d9990d020c9e89dee7fc2123a2",
+            "trecho_literal": "        composeTestRule.setContent {\n            Policy_GuidelinesScreen(\n                onBack = { backClicked = true }\n            )",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    },
+    {
+      "id": "EMSE-15-03",
+      "case_key": "15",
+      "source_original_item_sha256": "2267d153c1b4e8535a88f2ae4b29393d2f6e8ea1cd5c924f047721213049a7b0",
+      "source_FORM_pointer": "/cases/4/items/2",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "sustentada",
+      "final_author_label_English": "supported",
+      "original_proposed_label_English": "supported",
+      "kind_English": "written_test_expectation",
+      "proposition_translation": "test_content_is_displayed asserts the existence of the node tagged screenTitle and text containing 1. Fairness & Lottery System.",
+      "judgment_object_translation": "test_content_is_displayed asserts the existence of the node tagged screenTitle and text containing 1. Fairness & Lottery System.",
+      "source_proposal_reason_translation": "Both assertExists operations are explicit, with substring=true for the text.",
+      "restrictions_translation": "Does not check complete content, visibility using assertIsDisplayed, or user comprehension.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": null,
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "7c0bd0c9461b0cd064f7c873e16ba0e8bf54fff8d17ef517a2caf72ff77b6693",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/decisions/emse-reference-items-15-03-to-04-20261114-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "c500e3175fffa6a8dae890a0d016d934a958f34e64678562e4551c003bd9eac5",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": true,
+        "human_justification_translation": "PolicyAndGuidelinesScreenTest.kt:35–49: assertExists for the title/passage and performClick followed by assertTrue(backClicked). Not assertIsDisplayed, a destination screen/navigation stack, or observed execution.",
+        "human_justification_source_sha256": "a57131f0af829c75266a4cac3cdf5ba0726c9828e37402a9a5949ecb24107048",
+        "human_justification_source_binding": "INDEX39/records/27/confirmation/justification_exact",
+        "no_extra_justification_supplied": false,
+        "extra_human_limits_as_recorded": null
+      },
+      "evidence_ids_verbatim": [
+        "EV-2a26925c096ecd73"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-2a26925c096ecd73",
+          "original_evidence_entry_sha256": "6c82b570f9147206fbe8eac581316fde27a9c4191d6c658a018f7508eb21c03a",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/15/code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt",
+          "file_sha256_as_recorded": "ba83a621bcec34336b3984df82abf935199446d9990d020c9e89dee7fc2123a2",
+          "line_start_original": 35,
+          "line_end_original": 42,
+          "original_quote_verbatim": "    fun test_content_is_displayed() {\n        // Verify the title exists\n        composeTestRule.onNodeWithTag(\"screenTitle\").assertExists()\n\n        // Verify the text exists\n        composeTestRule.onNodeWithText(\"1. Fairness & Lottery System\", substring = true)\n            .assertExists()\n    }",
+          "BASE_as_recorded": "a5220ef5732eaa25267d46ab3194cb1b72ac76a3",
+          "original_locator_verbatim": {
+            "repo": "CMPUT301F26gamers/gamers-games",
+            "case": "CMPUT301F26gamers/gamers-games#114",
+            "BASE": "a5220ef5732eaa25267d46ab3194cb1b72ac76a3",
+            "path": "code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt",
+            "archive_member": "BASE_sources/15/code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt",
+            "linhas": {
+              "inicio": 35,
+              "fim": 42
+            },
+            "SHA256": "ba83a621bcec34336b3984df82abf935199446d9990d020c9e89dee7fc2123a2",
+            "trecho_literal": "    fun test_content_is_displayed() {\n        // Verify the title exists\n        composeTestRule.onNodeWithTag(\"screenTitle\").assertExists()\n\n        // Verify the text exists\n        composeTestRule.onNodeWithText(\"1. Fairness & Lottery System\", substring = true)\n            .assertExists()\n    }",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    },
+    {
+      "id": "EMSE-15-04",
+      "case_key": "15",
+      "source_original_item_sha256": "16394913859ae3c8b0a065dee9de8ab5b9dd181772e09b01fa0303d9d12f7c51",
+      "source_FORM_pointer": "/cases/4/items/3",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "sustentada",
+      "final_author_label_English": "supported",
+      "original_proposed_label_English": "supported",
+      "kind_English": "written_test_expectation",
+      "proposition_translation": "test_back_button clicks the backButton node and asserts that backClicked is true.",
+      "judgment_object_translation": "test_back_button clicks the backButton node and asserts that backClicked is true.",
+      "source_proposal_reason_translation": "performClick followed by assertTrue delimits the oracle.",
+      "restrictions_translation": "Does not check a destination or navigation stack; no test was executed.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": null,
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "37be117c9db1e7ba44c406963e06852b36c2aa76ab93e1218c06e88e2ac80e17",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/decisions/emse-reference-items-15-03-to-04-20261114-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "c500e3175fffa6a8dae890a0d016d934a958f34e64678562e4551c003bd9eac5",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": true,
+        "human_justification_translation": "PolicyAndGuidelinesScreenTest.kt:35–49: assertExists for the title/passage and performClick followed by assertTrue(backClicked). Not assertIsDisplayed, a destination screen/navigation stack, or observed execution.",
+        "human_justification_source_sha256": "a57131f0af829c75266a4cac3cdf5ba0726c9828e37402a9a5949ecb24107048",
+        "human_justification_source_binding": "INDEX39/records/28/confirmation/justification_exact",
+        "no_extra_justification_supplied": false,
+        "extra_human_limits_as_recorded": null
+      },
+      "evidence_ids_verbatim": [
+        "EV-f7d165b96aa404fd"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-f7d165b96aa404fd",
+          "original_evidence_entry_sha256": "aa2103524f1352f42346f2b432cfb9975e80e414d3ac68484e5bea268e2b89ea",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/15/code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt",
+          "file_sha256_as_recorded": "ba83a621bcec34336b3984df82abf935199446d9990d020c9e89dee7fc2123a2",
+          "line_start_original": 44,
+          "line_end_original": 49,
+          "original_quote_verbatim": "    fun test_back_button() {\n        // Click the back button\n        composeTestRule.onNodeWithTag(\"backButton\").performClick()\n\n        // Verify the callback was called\n        assertTrue(backClicked)",
+          "BASE_as_recorded": "a5220ef5732eaa25267d46ab3194cb1b72ac76a3",
+          "original_locator_verbatim": {
+            "repo": "CMPUT301F26gamers/gamers-games",
+            "case": "CMPUT301F26gamers/gamers-games#114",
+            "BASE": "a5220ef5732eaa25267d46ab3194cb1b72ac76a3",
+            "path": "code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt",
+            "archive_member": "BASE_sources/15/code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt",
+            "linhas": {
+              "inicio": 44,
+              "fim": 49
+            },
+            "SHA256": "ba83a621bcec34336b3984df82abf935199446d9990d020c9e89dee7fc2123a2",
+            "trecho_literal": "    fun test_back_button() {\n        // Click the back button\n        composeTestRule.onNodeWithTag(\"backButton\").performClick()\n\n        // Verify the callback was called\n        assertTrue(backClicked)",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    },
+    {
+      "id": "EMSE-15-05",
+      "case_key": "15",
+      "source_original_item_sha256": "9798582aca60815296062d929327f4e2b4d35e30a0f4768642c25eee69a74b1f",
+      "source_FORM_pointer": "/cases/4/items/4",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "sustentada",
+      "final_author_label_English": "supported",
+      "original_proposed_label_English": "supported",
+      "kind_English": "bounded_gap_observation",
+      "proposition_translation": "The cited lambda and assertions observe backClicked without specifying a navigation destination.",
+      "judgment_object_translation": "The cited lambda and assertions observe backClicked without specifying a navigation destination.",
+      "source_proposal_reason_translation": "The lambda assigns true and the scenario checks the flag. These passages express no navigation destination; the destination requirement remains open.",
+      "restrictions_translation": "Does not claim that other sources contain no requirement or create a new expectation.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": "OPEN",
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "2105ceced9f998362208630ba4a34eedb6de6cdbffef1a767c19f6fb1e5a84db",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/decisions/emse-reference-items-15-05-to-06-20261114-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "358b0207eae8c7588e0c229ffc527ef798005fb0ae8a80052d6f13224d718448",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": true,
+        "human_justification_translation": "PolicyAndGuidelinesScreenTest.kt:27–30 and 44–49 observe backClicked without defining a destination in these passages. If the callback is invoked, changing its binding may affect the assignment read by the assertion. A bounded observation and static conditional hypothesis; not actual invocation, navigation, or an executed failure.",
+        "human_justification_source_sha256": "d89bcdbf92d58ada225db2fca4f1340c8373071b0717effd77c5d8403017ff59",
+        "human_justification_source_binding": "INDEX39/records/29/confirmation/justification_exact",
+        "no_extra_justification_supplied": false,
+        "extra_human_limits_as_recorded": null
+      },
+      "evidence_ids_verbatim": [
+        "EV-97e729fc43f514f0",
+        "EV-f7d165b96aa404fd"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-97e729fc43f514f0",
+          "original_evidence_entry_sha256": "6303d6824726cb60fc1aa091a7559666f85b28ca99ec2fe4103ac812bc8d60c1",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/15/code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt",
+          "file_sha256_as_recorded": "ba83a621bcec34336b3984df82abf935199446d9990d020c9e89dee7fc2123a2",
+          "line_start_original": 27,
+          "line_end_original": 30,
+          "original_quote_verbatim": "        composeTestRule.setContent {\n            Policy_GuidelinesScreen(\n                onBack = { backClicked = true }\n            )",
+          "BASE_as_recorded": "a5220ef5732eaa25267d46ab3194cb1b72ac76a3",
+          "original_locator_verbatim": {
+            "repo": "CMPUT301F26gamers/gamers-games",
+            "case": "CMPUT301F26gamers/gamers-games#114",
+            "BASE": "a5220ef5732eaa25267d46ab3194cb1b72ac76a3",
+            "path": "code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt",
+            "archive_member": "BASE_sources/15/code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt",
+            "linhas": {
+              "inicio": 27,
+              "fim": 30
+            },
+            "SHA256": "ba83a621bcec34336b3984df82abf935199446d9990d020c9e89dee7fc2123a2",
+            "trecho_literal": "        composeTestRule.setContent {\n            Policy_GuidelinesScreen(\n                onBack = { backClicked = true }\n            )",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        },
+        {
+          "evidence_id": "EV-f7d165b96aa404fd",
+          "original_evidence_entry_sha256": "aa2103524f1352f42346f2b432cfb9975e80e414d3ac68484e5bea268e2b89ea",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/15/code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt",
+          "file_sha256_as_recorded": "ba83a621bcec34336b3984df82abf935199446d9990d020c9e89dee7fc2123a2",
+          "line_start_original": 44,
+          "line_end_original": 49,
+          "original_quote_verbatim": "    fun test_back_button() {\n        // Click the back button\n        composeTestRule.onNodeWithTag(\"backButton\").performClick()\n\n        // Verify the callback was called\n        assertTrue(backClicked)",
+          "BASE_as_recorded": "a5220ef5732eaa25267d46ab3194cb1b72ac76a3",
+          "original_locator_verbatim": {
+            "repo": "CMPUT301F26gamers/gamers-games",
+            "case": "CMPUT301F26gamers/gamers-games#114",
+            "BASE": "a5220ef5732eaa25267d46ab3194cb1b72ac76a3",
+            "path": "code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt",
+            "archive_member": "BASE_sources/15/code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt",
+            "linhas": {
+              "inicio": 44,
+              "fim": 49
+            },
+            "SHA256": "ba83a621bcec34336b3984df82abf935199446d9990d020c9e89dee7fc2123a2",
+            "trecho_literal": "    fun test_back_button() {\n        // Click the back button\n        composeTestRule.onNodeWithTag(\"backButton\").performClick()\n\n        // Verify the callback was called\n        assertTrue(backClicked)",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    },
+    {
+      "id": "EMSE-15-06",
+      "case_key": "15",
+      "source_original_item_sha256": "94e0ba2d52e3bcf50c1a7da881cf70c8f42c935c13aa0f19371b9dd6bdf8f6a6",
+      "source_FORM_pointer": "/cases/4/items/5",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "sustentada",
+      "final_author_label_English": "supported",
+      "original_proposed_label_English": "supported",
+      "kind_English": "static_conditional_hypothesis",
+      "proposition_translation": "If the supplied callback is called, changing its binding may affect the assignment to backClicked observed by the test_back_button assertion.",
+      "judgment_object_translation": "If the supplied callback is called, changing its binding may affect the assignment to backClicked observed by the test_back_button assertion.",
+      "source_proposal_reason_translation": "The flag read by assertTrue is written by the onBack lambda. The conditional explicitly states that the screen implementation and actual invocation were not verified.",
+      "restrictions_translation": "Potential impact; does not demonstrate actual navigation, failure, or learning.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": null,
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "ef2e137daed0bdd8c1a9ff0ecd8786ba99e2a71c2e6098253d69527413126cc8",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/decisions/emse-reference-items-15-05-to-06-20261114-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "358b0207eae8c7588e0c229ffc527ef798005fb0ae8a80052d6f13224d718448",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": true,
+        "human_justification_translation": "PolicyAndGuidelinesScreenTest.kt:27–30 and 44–49 observe backClicked without defining a destination in these passages. If the callback is invoked, changing its binding may affect the assignment read by the assertion. A bounded observation and static conditional hypothesis; not actual invocation, navigation, or an executed failure.",
+        "human_justification_source_sha256": "d89bcdbf92d58ada225db2fca4f1340c8373071b0717effd77c5d8403017ff59",
+        "human_justification_source_binding": "INDEX39/records/30/confirmation/justification_exact",
+        "no_extra_justification_supplied": false,
+        "extra_human_limits_as_recorded": null
+      },
+      "evidence_ids_verbatim": [
+        "EV-97e729fc43f514f0",
+        "EV-f7d165b96aa404fd"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-97e729fc43f514f0",
+          "original_evidence_entry_sha256": "6303d6824726cb60fc1aa091a7559666f85b28ca99ec2fe4103ac812bc8d60c1",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/15/code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt",
+          "file_sha256_as_recorded": "ba83a621bcec34336b3984df82abf935199446d9990d020c9e89dee7fc2123a2",
+          "line_start_original": 27,
+          "line_end_original": 30,
+          "original_quote_verbatim": "        composeTestRule.setContent {\n            Policy_GuidelinesScreen(\n                onBack = { backClicked = true }\n            )",
+          "BASE_as_recorded": "a5220ef5732eaa25267d46ab3194cb1b72ac76a3",
+          "original_locator_verbatim": {
+            "repo": "CMPUT301F26gamers/gamers-games",
+            "case": "CMPUT301F26gamers/gamers-games#114",
+            "BASE": "a5220ef5732eaa25267d46ab3194cb1b72ac76a3",
+            "path": "code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt",
+            "archive_member": "BASE_sources/15/code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt",
+            "linhas": {
+              "inicio": 27,
+              "fim": 30
+            },
+            "SHA256": "ba83a621bcec34336b3984df82abf935199446d9990d020c9e89dee7fc2123a2",
+            "trecho_literal": "        composeTestRule.setContent {\n            Policy_GuidelinesScreen(\n                onBack = { backClicked = true }\n            )",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        },
+        {
+          "evidence_id": "EV-f7d165b96aa404fd",
+          "original_evidence_entry_sha256": "aa2103524f1352f42346f2b432cfb9975e80e414d3ac68484e5bea268e2b89ea",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/15/code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt",
+          "file_sha256_as_recorded": "ba83a621bcec34336b3984df82abf935199446d9990d020c9e89dee7fc2123a2",
+          "line_start_original": 44,
+          "line_end_original": 49,
+          "original_quote_verbatim": "    fun test_back_button() {\n        // Click the back button\n        composeTestRule.onNodeWithTag(\"backButton\").performClick()\n\n        // Verify the callback was called\n        assertTrue(backClicked)",
+          "BASE_as_recorded": "a5220ef5732eaa25267d46ab3194cb1b72ac76a3",
+          "original_locator_verbatim": {
+            "repo": "CMPUT301F26gamers/gamers-games",
+            "case": "CMPUT301F26gamers/gamers-games#114",
+            "BASE": "a5220ef5732eaa25267d46ab3194cb1b72ac76a3",
+            "path": "code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt",
+            "archive_member": "BASE_sources/15/code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt",
+            "linhas": {
+              "inicio": 44,
+              "fim": 49
+            },
+            "SHA256": "ba83a621bcec34336b3984df82abf935199446d9990d020c9e89dee7fc2123a2",
+            "trecho_literal": "    fun test_back_button() {\n        // Click the back button\n        composeTestRule.onNodeWithTag(\"backButton\").performClick()\n\n        // Verify the callback was called\n        assertTrue(backClicked)",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    }
+  ]
+}

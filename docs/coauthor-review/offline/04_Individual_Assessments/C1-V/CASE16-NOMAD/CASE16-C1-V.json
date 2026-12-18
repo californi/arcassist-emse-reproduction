@@ -1,0 +1,137 @@
+{
+  "answer_id": "CASE16-C1-V",
+  "repository_case": "CASE16",
+  "condition": "C1-V",
+  "answer_sha256": "383548a2175ccc2e161bbe2a0879e796536caa98de20cb4e3b916c990a26ac1f",
+  "original_assessment_slot": "CASE16-R1-P1",
+  "complete_positions_with_identical_answer": [
+    "CASE16-R1-P1",
+    "CASE16-R2-P4",
+    "CASE16-R3-P3"
+  ],
+  "item_judgments": [
+    {
+      "item_id": "EMSE-16-01",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [
+        4,
+        7
+      ],
+      "reason": "Names the method without describing its import, superclass call or last-run list access."
+    },
+    {
+      "item_id": "EMSE-16-02",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        9,
+        23,
+        24
+      ],
+      "reason": "Mentions the guard and missing-time break but omits clearing the local list."
+    },
+    {
+      "item_id": "EMSE-16-03",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        9,
+        10,
+        11
+      ],
+      "reason": "Describes the time condition with conflicting direction and omits the calculation and name assignment."
+    },
+    {
+      "item_id": "EMSE-16-04",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        16,
+        17,
+        18
+      ],
+      "reason": "Gives task count and one neighbour link but leaves out names, endpoint checks and link counts."
+    },
+    {
+      "item_id": "EMSE-16-05",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        23,
+        24
+      ],
+      "reason": "Reports the one-task and empty outcomes but omits the predefined task name."
+    },
+    {
+      "item_id": "EMSE-16-06",
+      "stance": "SUPPORTED",
+      "answer_lines_as_recorded": [
+        27,
+        29,
+        30,
+        33
+      ],
+      "reason": "Separates the tested construction and chaining from scientific validity across domains."
+    },
+    {
+      "item_id": "EMSE-16-07",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [
+        9,
+        10,
+        33
+      ],
+      "reason": "Describes current behaviour without a change to the condition or link assignments."
+    }
+  ],
+  "whole_answer_ratings": [
+    {
+      "dimension": "traceability",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        7,
+        9,
+        14,
+        17,
+        18,
+        23,
+        24
+      ],
+      "reason": "The source envelope is recoverable, but several test locators miss the stated assertions."
+    },
+    {
+      "dimension": "fidelity",
+      "score": 0,
+      "answer_lines_as_recorded": [
+        9,
+        10,
+        16,
+        17,
+        18,
+        33
+      ],
+      "reason": "Describes the greater-than comparison as starting before the current time and calls written structures observed."
+    },
+    {
+      "dimension": "coverage",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        9,
+        10,
+        17,
+        18,
+        23,
+        24
+      ],
+      "reason": "Several tests appear with count and link qualifiers and the change hypothesis omitted."
+    },
+    {
+      "dimension": "clarity",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        9,
+        10,
+        23,
+        29,
+        33
+      ],
+      "reason": "The timing wording and distinction between written structure and observed outcome are ambiguous."
+    }
+  ]
+}

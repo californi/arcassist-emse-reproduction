@@ -1,0 +1,5 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>EMSE review portal</title>
+<script>const query=new URLSearchParams(location.search);const found=/^(CASE\d+)-(C0|C1-T|C1-V|C2)$/.exec(query.get("answer")||"");
+if(found){query.set("case",found[1]);query.set("condition",found[2]);}
+query.set("mode","review");location.replace("INDEX.html?"+query);</script>
+<a href="INDEX.html?mode=review">Open the review workspace</a></html>

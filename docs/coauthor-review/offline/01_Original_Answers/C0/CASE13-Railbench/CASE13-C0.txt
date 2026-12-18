@@ -1,0 +1,66 @@
+Based on the supplied files, here is the analysis of the local relationships between the implementation (`common/src/main.ts`, `common/src/core/snapping.ts`, `common/src/core/geometry.ts`, `common/src/catalog/catalog.ts`, `common/src/catalog/systems/generic-streets-h0.ts`) and the tests (`common/tests/snapping.test.ts`), specifically addressing the scope of T28, T524, T547, and T692.
+
+### 1. Analysis of Snapping Logic and Test Rationale (T28, T524, T547)
+
+The core functionality tested in `common/tests/snapping.test.ts` relies heavily on the implementation found in `common/src/core/snapping.ts` and `common/src/core/geometry.ts`.
+
+**Evidence of Implementation:**
+*   **`common/src/core/snapping.ts` (Lines 47–135):** Defines `findBestSnapForPiece`. This function calculates the "best" snap point by iterating through local connectors (`getLocalConnectors`), transforming them to world coordinates (`transformPoint`), and comparing distances and angles against existing pieces.
+    *   *Line 79:* Enforces type separation: `if (Boolean(targetEntry?.isRoad) !== Boolean(entry.isRoad)) continue;`. This ensures roads only snap to roads and tracks to tracks.
+    *   *Lines 100–103:* Implements "snap-in-place" tolerance: `const effectiveAngleTolerance = d <= 28 ? 180 : angleTolerance;`. If the distance is small ($\le 28$mm), the angle tolerance is relaxed to 180 degrees, allowing the piece to snap even if the angle is slightly off.
+*   **`common/src/core/geometry.ts` (Lines 281–335):** Implements `getPieceLocalCenter` and `getPieceCenterWorld`.
+    *   *Lines 284–298:* Calculates local centers for roads based on `entry.kind` (straight, curve, etc.).
+    *   *Lines 350–352:* `getPieceCenterWorld` transforms the local center into world coordinates using the piece's transform. This is critical for the rotation logic in `snapping.ts` (Line 72: `const movingWorldPos = transformPoint(local, candidateTransform);`).
+
+**Test Rationale Support:**
+*   **T28 (Snap to opposing free connector):** The test `it("rastet an gegenläufigem, freiem Connector ein", ...)` validates the basic logic in `snapping.ts` (Lines 21–32). It checks that a moving connector snaps to a target connector if the distance is within radius and the angle difference is within tolerance.
+    *   *Insufficiency:* The test uses a hardcoded `TrackPiece` with a single connector. It does not verify the `isRoad` vs. `isTrack` filtering logic present in `snapping.ts` Line 79. A test case verifying that a road piece *fails* to snap to a track piece would strengthen the rationale for Line 79.
+*   **T524 (Crossing KW 24640):** The test `it("berechnet Kreuzung KW 24640 ... Anschlusspunkte mit 24,3°", ...)` validates the geometry of specific catalog entries.
+    *   *Relationship:* It relies on `getLocalConnectors` (Line 65 in `snapping.ts`) to retrieve the 4 connectors for the crossing. The test manually calculates expected world coordinates based on the angle (24.3°) and length (188.3mm).
+    *   *Insufficiency:* The test assumes `getLocalConnectors` returns the correct values for ID "24640". It does not test the *calculation* of these connectors if the entry were missing or malformed. It also does not test the interaction between this specific geometry and the snapping logic (e.g., snapping a straight track to this crossing).
+*   **T547 (DKW 24624):** Similar to T524, this tests the complex geometry of a double crossing.
+    *   *Relationship:* Validates the `localConnectors` array structure and the specific coordinates of the branch points.
+    *   *Insufficiency:* Like T524, it does not test the *behavior* of snapping to this geometry. It only validates the data structure. The test `it("trennt Gleise und Straßen strikt voneinander beim Snapping", ...)` in the test file *does* address the filtering logic, but the T547 test itself is purely geometric validation.
+
+### 2. Analysis of Rotation and Group Logic (T692)
+
+The test `it("rotateGroupAroundCentroid dreht mehrere Gleise starr als eine Einheit um ihren gemeinsamen Schwerpunkt", ...)` in `common/tests/snapping.test.ts` (lines 379–415) tests the rigid body rotation logic.
+
+**Evidence of Implementation:**
+*   **`common/src/core/geometry.ts` (Lines 397–435):** Implements `rotateGroupAroundCentroid`.
+    *   *Lines 406–407:* Calculates the centroid: `const center = centroid ?? computeGroupCentroid(items);`.
+    *   *Lines 412–414:* Rotates the offset of each piece relative to the centroid: `const rotatedOffset = rotate(offset, deltaDeg);`.
+    *   *Lines 419–422:* Updates the transform for each piece based on the new center and rotation.
+*   **`common/src/core/geometry.ts` (Lines 379–394):** `computeGroupCentroid` aggregates the world centers of all items in the group.
+
+**Test Rationale Support:**
+*   **T692:** The test creates two pieces (G1 at 0,0 and G2 at 188.3,0), computes the centroid (188.3, 0), and rotates the group by 90°.
+    *   *Relationship:* It directly exercises `computeGroupCentroid` and `rotateGroupAroundCentroid`.
+    *   *Insufficiency:* The test verifies the *mathematical result* of the rotation (distance between centers remains 188.3mm). It does not verify the *consequences* of this rotation on the track geometry, specifically the `connectors`.
+    *   *Gap:* The implementation in `main.ts` (Line 126) updates `piece.connectors` after rotation: `piece.connectors = computeWorldConnectors(entry, p.transform);`. The test suite provided does not contain a test that verifies if the connectors remain valid (i.e., still lie on the track path) after a group rotation. This is a critical dependency for the "snap-in-place" feature to work correctly after rotation.
+
+### 3. Evidence Insufficiency and Gaps
+
+The provided material omits several requirements and dependencies necessary for a complete test rationale regarding runtime behavior:
+
+1.  **Connector Validity After Rotation:**
+    *   *Missing Evidence:* No test verifies that `computeWorldConnectors` (in `catalog/catalog.ts`, Lines 219–230) produces valid connector coordinates after a `rotateGroupAroundCentroid` operation.
+    *   *Impact:* If connectors are not updated correctly, the "snap-in-place" feature (T28/T524) would fail because the new endpoints would not align with the track geometry.
+    *   *Resolution:* A test calling `rotateGroupAroundCentroid` followed by `computeWorldConnectors` and checking that the resulting points lie within the track's bounding box or specific geometric path is required.
+
+2.  **Road/Track Filtering in Dynamic Scenarios:**
+    *   *Missing Evidence:* While T524/T547 validate road geometries, and the test `it("trennt Gleise und Straßen strikt voneinander beim Snapping", ...)` validates the filter, there is no test that combines a dynamic rotation of a road piece with a static track piece to ensure the `isRoad` check in `snapping.ts` (Line 79) holds up under transformation.
+    *   *Impact:* Ensures that a rotated road does not accidentally snap to a track due to coordinate proximity.
+
+3.  **Catalog Entry Dependency:**
+    *   *Missing Evidence:* The tests hardcode specific IDs (e.g., "24640", "24624") and assume `catalogRegistry` or direct imports (`maerklinCCatalog`) return these entries.
+    *   *Impact:* If the catalog system changes or entries are missing, the tests pass but the runtime fails. A test that mocks `getLocalConnectors` to return invalid data would better test the robustness of the snapping logic.
+
+### Conclusion
+
+The local relationships support a test rationale where:
+*   **Geometry Tests (T524, T547)** validate the *data integrity* of catalog entries and the `getLocalCenter` logic.
+*   **Snapping Tests (T28)** validate the *distance and angle* logic in `findBestSnapForPiece`.
+*   **Rotation Tests (T692)** validate the *rigid body transformation* logic in `rotateGroupAroundCentroid`.
+
+However, the evidence is **insufficient** to prove the *integration* of these systems. Specifically, there is no evidence in the tests confirming that **rotating a piece updates its connectors correctly** (a requirement in `main.ts` Line 126) or that **road/track filtering persists correctly** during complex geometric transformations. The tests verify the math of the components but not the correctness of the resulting track geometry after those math operations are applied to the layout.

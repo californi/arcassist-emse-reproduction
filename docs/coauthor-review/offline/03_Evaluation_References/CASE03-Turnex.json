@@ -1,0 +1,602 @@
+{
+  "case_key": "03",
+  "case": "one-centavo/turnex#116",
+  "BASE_declared_as_recorded": "a0bf99ffa0b443788901eba0bb7f8c2a2648e874",
+  "scope_translation": "DatabaseSeeder guard/calls and written production/non-production expectations",
+  "exclusions_translation": [
+    "Execution of public tests",
+    "Database isolation",
+    "Internal seeder safeguards"
+  ],
+  "reference_approved_original": false,
+  "exhaustive_original": false,
+  "translation_accepted_by_author": false,
+  "generation_input_allowed": false,
+  "items": [
+    {
+      "id": "EMSE-03-01",
+      "case_key": "03",
+      "source_original_item_sha256": "8b9556b2fdd8049354d7c44f94463cd6d341150085259f1a1b6add86dc0425da",
+      "source_FORM_pointer": "/cases/0/items/0",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "sustentada",
+      "final_author_label_English": "supported",
+      "original_proposed_label_English": "supported",
+      "kind_English": "static_relationship",
+      "proposition_translation": "DatabaseSeeder.run contains an !app()->isProduction() guard enclosing the calls to BusinessSeeder and CustomerSeeder.",
+      "judgment_object_translation": "DatabaseSeeder.run contains an !app()->isProduction() guard enclosing the calls to BusinessSeeder and CustomerSeeder.",
+      "source_proposal_reason_translation": "The guard and both classes occur in the same block.",
+      "restrictions_translation": "Does not describe internal seeder safeguards or persisted effects.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": null,
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "543521ee2e3780b155e144ecfdb367dfe7dda0392ae75823fb76ae83fdcfc911",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/decisions/emse-reference-items-03-01-to-05-20261114-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "b1af3c390af2ce5c9f3a6dee4ad171eed15c47f44657a814b1db074b68d5c5fa",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": true,
+        "human_justification_translation": "The guard encloses the BusinessSeeder and CustomerSeeder calls; structural support, not execution.",
+        "human_justification_source_sha256": "cede041d5a2ece521273ea9b38b214b5886b41a5f3dce0b12e27171202051142",
+        "human_justification_source_binding": "INDEX39/records/0/confirmation/justification_exact",
+        "no_extra_justification_supplied": false,
+        "extra_human_limits_as_recorded": null
+      },
+      "evidence_ids_verbatim": [
+        "EV-2d69a8341e9f085a"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-2d69a8341e9f085a",
+          "original_evidence_entry_sha256": "680140f30addef7849269ae8fbe52cb1952da73920698e07d23c57bd50747ff8",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/03/database/seeders/DatabaseSeeder.php",
+          "file_sha256_as_recorded": "39e6f26626876a2a660de2e28353b5363606cecb22cd76d37fe9382fd70789f8",
+          "line_start_original": 34,
+          "line_end_original": 39,
+          "original_quote_verbatim": "        if (! app()->isProduction()) {\n            $this->call([\n                BusinessSeeder::class,\n                CustomerSeeder::class,\n            ]);\n        }",
+          "BASE_as_recorded": "a0bf99ffa0b443788901eba0bb7f8c2a2648e874",
+          "original_locator_verbatim": {
+            "repo": "one-centavo/turnex",
+            "case": "one-centavo/turnex#116",
+            "BASE": "a0bf99ffa0b443788901eba0bb7f8c2a2648e874",
+            "path": "database/seeders/DatabaseSeeder.php",
+            "archive_member": "BASE_sources/03/database/seeders/DatabaseSeeder.php",
+            "linhas": {
+              "inicio": 34,
+              "fim": 39
+            },
+            "SHA256": "39e6f26626876a2a660de2e28353b5363606cecb22cd76d37fe9382fd70789f8",
+            "trecho_literal": "        if (! app()->isProduction()) {\n            $this->call([\n                BusinessSeeder::class,\n                CustomerSeeder::class,\n            ]);\n        }",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    },
+    {
+      "id": "EMSE-03-02",
+      "case_key": "03",
+      "source_original_item_sha256": "6bb896b8f996184d6fe1253941aaec042f81791120d84e39c8981e312965bfcd",
+      "source_FORM_pointer": "/cases/0/items/1",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "sustentada",
+      "final_author_label_English": "supported",
+      "original_proposed_label_English": "supported",
+      "kind_English": "static_fact",
+      "proposition_translation": "The CategorySeeder call precedes the production guard enclosing BusinessSeeder and CustomerSeeder.",
+      "judgment_object_translation": "The CategorySeeder call precedes the production guard enclosing BusinessSeeder and CustomerSeeder.",
+      "source_proposal_reason_translation": "The textual position distinguishes the earlier call from the conditional block.",
+      "restrictions_translation": "Does not imply that the call succeeds or establish its operational reach.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": null,
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "ac06457379e90ff3bf8d254a305c4d7b844d3fdb02b84be53a659c0e3bff2d2c",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/decisions/emse-reference-items-03-01-to-05-20261114-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "b1af3c390af2ce5c9f3a6dee4ad171eed15c47f44657a814b1db074b68d5c5fa",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": true,
+        "human_justification_translation": "CategorySeeder is called before the focal guard; this does not imply knowledge of all seeder effects.",
+        "human_justification_source_sha256": "1bf6cfeeba23fb66c887f9ccc2b19e91366bdce760286efab534edfe75217860",
+        "human_justification_source_binding": "INDEX39/records/1/confirmation/justification_exact",
+        "no_extra_justification_supplied": false,
+        "extra_human_limits_as_recorded": null
+      },
+      "evidence_ids_verbatim": [
+        "EV-ad6aac02fa737cac",
+        "EV-2d69a8341e9f085a"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-ad6aac02fa737cac",
+          "original_evidence_entry_sha256": "62718cdd903ed62a270449d596c008369c1896ed6b5a5cda27c6b07622588735",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/03/database/seeders/DatabaseSeeder.php",
+          "file_sha256_as_recorded": "39e6f26626876a2a660de2e28353b5363606cecb22cd76d37fe9382fd70789f8",
+          "line_start_original": 19,
+          "line_end_original": 23,
+          "original_quote_verbatim": "    public function run(): void\n    {\n        $this->call([\n            CategorySeeder::class,\n        ]);",
+          "BASE_as_recorded": "a0bf99ffa0b443788901eba0bb7f8c2a2648e874",
+          "original_locator_verbatim": {
+            "repo": "one-centavo/turnex",
+            "case": "one-centavo/turnex#116",
+            "BASE": "a0bf99ffa0b443788901eba0bb7f8c2a2648e874",
+            "path": "database/seeders/DatabaseSeeder.php",
+            "archive_member": "BASE_sources/03/database/seeders/DatabaseSeeder.php",
+            "linhas": {
+              "inicio": 19,
+              "fim": 23
+            },
+            "SHA256": "39e6f26626876a2a660de2e28353b5363606cecb22cd76d37fe9382fd70789f8",
+            "trecho_literal": "    public function run(): void\n    {\n        $this->call([\n            CategorySeeder::class,\n        ]);",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        },
+        {
+          "evidence_id": "EV-2d69a8341e9f085a",
+          "original_evidence_entry_sha256": "680140f30addef7849269ae8fbe52cb1952da73920698e07d23c57bd50747ff8",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/03/database/seeders/DatabaseSeeder.php",
+          "file_sha256_as_recorded": "39e6f26626876a2a660de2e28353b5363606cecb22cd76d37fe9382fd70789f8",
+          "line_start_original": 34,
+          "line_end_original": 39,
+          "original_quote_verbatim": "        if (! app()->isProduction()) {\n            $this->call([\n                BusinessSeeder::class,\n                CustomerSeeder::class,\n            ]);\n        }",
+          "BASE_as_recorded": "a0bf99ffa0b443788901eba0bb7f8c2a2648e874",
+          "original_locator_verbatim": {
+            "repo": "one-centavo/turnex",
+            "case": "one-centavo/turnex#116",
+            "BASE": "a0bf99ffa0b443788901eba0bb7f8c2a2648e874",
+            "path": "database/seeders/DatabaseSeeder.php",
+            "archive_member": "BASE_sources/03/database/seeders/DatabaseSeeder.php",
+            "linhas": {
+              "inicio": 34,
+              "fim": 39
+            },
+            "SHA256": "39e6f26626876a2a660de2e28353b5363606cecb22cd76d37fe9382fd70789f8",
+            "trecho_literal": "        if (! app()->isProduction()) {\n            $this->call([\n                BusinessSeeder::class,\n                CustomerSeeder::class,\n            ]);\n        }",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    },
+    {
+      "id": "EMSE-03-03",
+      "case_key": "03",
+      "source_original_item_sha256": "32e13005dfdfd1e65499fa37d68539b47bcf624c2b2396abd5fcdb5d306a8b50",
+      "source_FORM_pointer": "/cases/0/items/2",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "sustentada",
+      "final_author_label_English": "supported",
+      "original_proposed_label_English": "supported",
+      "kind_English": "written_test_expectation",
+      "proposition_translation": "The test named non-production calls seed(DatabaseSeeder::class) and expects exists()==true for the Business and Customer queries written there.",
+      "judgment_object_translation": "The test named non-production calls seed(DatabaseSeeder::class) and expects exists()==true for the Business and Customer queries written there.",
+      "source_proposal_reason_translation": "Both toBeTrue expectations are literal.",
+      "restrictions_translation": "The scenario name and its expectations do not demonstrate execution, isolation, or all records.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": null,
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "59186b66bb49a14f978a893fe79494fc663b90f2619d8bd22d457e20dfb7d89e",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/decisions/emse-reference-items-03-01-to-05-20261114-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "b1af3c390af2ce5c9f3a6dee4ad171eed15c47f44657a814b1db074b68d5c5fa",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": true,
+        "human_justification_translation": "The non-production test writes two true expectations for the queries; no claim is made that it passed.",
+        "human_justification_source_sha256": "ca851948e4895c7efd166fcf67c9eeabdffebda0ba758dc0d3830c73fc7610b7",
+        "human_justification_source_binding": "INDEX39/records/2/confirmation/justification_exact",
+        "no_extra_justification_supplied": false,
+        "extra_human_limits_as_recorded": null
+      },
+      "evidence_ids_verbatim": [
+        "EV-7dfb58b6ce676121"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-7dfb58b6ce676121",
+          "original_evidence_entry_sha256": "737d702961bdca89f1ae6b8faf9a365dc42fd5aa861ed0acd376b896d812ceaf",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/03/tests/Feature/Seeders/DatabaseSeedersTest.php",
+          "file_sha256_as_recorded": "8d16595d7ee692133f6a7aa6626e0de63405e72243e75869464e6d31c6e90bf8",
+          "line_start_original": 70,
+          "line_end_original": 75,
+          "original_quote_verbatim": "test('database seeder calls test seeders in non-production environment', function (): void {\n    $this->seed(DatabaseSeeder::class);\n\n    expect(Business::where('email', 'contacto@panaderia.test')->exists())->toBeTrue()\n        ->and(Customer::where('email', 'carlos.perez@turnex.test')->exists())->toBeTrue();\n});",
+          "BASE_as_recorded": "a0bf99ffa0b443788901eba0bb7f8c2a2648e874",
+          "original_locator_verbatim": {
+            "repo": "one-centavo/turnex",
+            "case": "one-centavo/turnex#116",
+            "BASE": "a0bf99ffa0b443788901eba0bb7f8c2a2648e874",
+            "path": "tests/Feature/Seeders/DatabaseSeedersTest.php",
+            "archive_member": "BASE_sources/03/tests/Feature/Seeders/DatabaseSeedersTest.php",
+            "linhas": {
+              "inicio": 70,
+              "fim": 75
+            },
+            "SHA256": "8d16595d7ee692133f6a7aa6626e0de63405e72243e75869464e6d31c6e90bf8",
+            "trecho_literal": "test('database seeder calls test seeders in non-production environment', function (): void {\n    $this->seed(DatabaseSeeder::class);\n\n    expect(Business::where('email', 'contacto@panaderia.test')->exists())->toBeTrue()\n        ->and(Customer::where('email', 'carlos.perez@turnex.test')->exists())->toBeTrue();\n});",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    },
+    {
+      "id": "EMSE-03-04",
+      "case_key": "03",
+      "source_original_item_sha256": "e43301f66951d06f5a61a5d585c5b4875c91c517ef8590ee80949db822a1c1fa",
+      "source_FORM_pointer": "/cases/0/items/3",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "sustentada",
+      "final_author_label_English": "supported",
+      "original_proposed_label_English": "supported",
+      "kind_English": "written_test_expectation",
+      "proposition_translation": "The production test sets env=production, expects isProduction()==true, invokes db:seed with --force, and expects exists()==false in both written queries.",
+      "judgment_object_translation": "The production test sets env=production, expects isProduction()==true, invokes db:seed with --force, and expects exists()==false in both written queries.",
+      "source_proposal_reason_translation": "The scenario explicitly states setup, invocation, and assertions.",
+      "restrictions_translation": "Does not guarantee that pre-existing data are removed or that the test passes.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": null,
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "d5c85a3a039de11d3b01a8744410a8e66568d049838c5cbaa917be80674cb1f9",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/decisions/emse-reference-items-03-01-to-05-20261114-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "b1af3c390af2ce5c9f3a6dee4ad171eed15c47f44657a814b1db074b68d5c5fa",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": true,
+        "human_justification_translation": "The production test writes two false expectations for the queries; no claim is made that it passed or that existing data are removed.",
+        "human_justification_source_sha256": "421e50948a47c1817fe5eef6749aed20af158d66c2d875fddba4069a372fc902",
+        "human_justification_source_binding": "INDEX39/records/3/confirmation/justification_exact",
+        "no_extra_justification_supplied": false,
+        "extra_human_limits_as_recorded": null
+      },
+      "evidence_ids_verbatim": [
+        "EV-b365c4347b4fa0ab"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-b365c4347b4fa0ab",
+          "original_evidence_entry_sha256": "2d7145231c02bee0b0489aae337fb7d581d1f8345193d222fd0bcf76861c7143",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/03/tests/Feature/Seeders/DatabaseSeedersTest.php",
+          "file_sha256_as_recorded": "8d16595d7ee692133f6a7aa6626e0de63405e72243e75869464e6d31c6e90bf8",
+          "line_start_original": 77,
+          "line_end_original": 86,
+          "original_quote_verbatim": "test('database seeder skips test seeders in production environment', function (): void {\n    $this->app->instance('env', 'production');\n\n    expect(app()->isProduction())->toBeTrue();\n\n    $this->artisan('db:seed', ['--class' => DatabaseSeeder::class, '--force' => true]);\n\n    expect(Business::where('email', 'contacto@panaderia.test')->exists())->toBeFalse()\n        ->and(Customer::where('email', 'carlos.perez@turnex.test')->exists())->toBeFalse();\n});",
+          "BASE_as_recorded": "a0bf99ffa0b443788901eba0bb7f8c2a2648e874",
+          "original_locator_verbatim": {
+            "repo": "one-centavo/turnex",
+            "case": "one-centavo/turnex#116",
+            "BASE": "a0bf99ffa0b443788901eba0bb7f8c2a2648e874",
+            "path": "tests/Feature/Seeders/DatabaseSeedersTest.php",
+            "archive_member": "BASE_sources/03/tests/Feature/Seeders/DatabaseSeedersTest.php",
+            "linhas": {
+              "inicio": 77,
+              "fim": 86
+            },
+            "SHA256": "8d16595d7ee692133f6a7aa6626e0de63405e72243e75869464e6d31c6e90bf8",
+            "trecho_literal": "test('database seeder skips test seeders in production environment', function (): void {\n    $this->app->instance('env', 'production');\n\n    expect(app()->isProduction())->toBeTrue();\n\n    $this->artisan('db:seed', ['--class' => DatabaseSeeder::class, '--force' => true]);\n\n    expect(Business::where('email', 'contacto@panaderia.test')->exists())->toBeFalse()\n        ->and(Customer::where('email', 'carlos.perez@turnex.test')->exists())->toBeFalse();\n});",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    },
+    {
+      "id": "EMSE-03-05",
+      "case_key": "03",
+      "source_original_item_sha256": "df4650daa025aaa31b077eb6e43b8a75716fbad7c6a355c8f5ac4b6f37e8cb5d",
+      "source_FORM_pointer": "/cases/0/items/4",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "sustentada",
+      "final_author_label_English": "supported",
+      "original_proposed_label_English": "supported",
+      "kind_English": "bounded_gap_observation",
+      "proposition_translation": "The cited guards and assertions do not specify database isolation or enumerate all data allowed in production.",
+      "judgment_object_translation": "The cited guards and assertions do not specify database isolation or enumerate all data allowed in production.",
+      "source_proposal_reason_translation": "The guard controls two calls; exists() queries two email addresses. Neither passage enumerates the initial state or the complete policy. The universal contract remains an open question.",
+      "restrictions_translation": "Indeterminacy is restricted to these sources and this perimeter; does not claim that the project has no requirement.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": "OPEN",
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "493d09577a331acf90b9e61b3a76a25abffd8aa17e5c0399737b785e511486a9",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/decisions/emse-reference-items-03-01-to-05-20261114-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "b1af3c390af2ce5c9f3a6dee4ad171eed15c47f44657a814b1db074b68d5c5fa",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": true,
+        "human_justification_translation": "These passages do not specify database isolation or all data allowed in production; the global policy remains open. This is not a claim of absence throughout the repository.",
+        "human_justification_source_sha256": "62b9701b76a497f5fbb8a1a4b9b4d0eace99ec381aa7612bd93b5c403297513e",
+        "human_justification_source_binding": "INDEX39/records/4/confirmation/justification_exact",
+        "no_extra_justification_supplied": false,
+        "extra_human_limits_as_recorded": null
+      },
+      "evidence_ids_verbatim": [
+        "EV-2d69a8341e9f085a",
+        "EV-b365c4347b4fa0ab"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-2d69a8341e9f085a",
+          "original_evidence_entry_sha256": "680140f30addef7849269ae8fbe52cb1952da73920698e07d23c57bd50747ff8",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/03/database/seeders/DatabaseSeeder.php",
+          "file_sha256_as_recorded": "39e6f26626876a2a660de2e28353b5363606cecb22cd76d37fe9382fd70789f8",
+          "line_start_original": 34,
+          "line_end_original": 39,
+          "original_quote_verbatim": "        if (! app()->isProduction()) {\n            $this->call([\n                BusinessSeeder::class,\n                CustomerSeeder::class,\n            ]);\n        }",
+          "BASE_as_recorded": "a0bf99ffa0b443788901eba0bb7f8c2a2648e874",
+          "original_locator_verbatim": {
+            "repo": "one-centavo/turnex",
+            "case": "one-centavo/turnex#116",
+            "BASE": "a0bf99ffa0b443788901eba0bb7f8c2a2648e874",
+            "path": "database/seeders/DatabaseSeeder.php",
+            "archive_member": "BASE_sources/03/database/seeders/DatabaseSeeder.php",
+            "linhas": {
+              "inicio": 34,
+              "fim": 39
+            },
+            "SHA256": "39e6f26626876a2a660de2e28353b5363606cecb22cd76d37fe9382fd70789f8",
+            "trecho_literal": "        if (! app()->isProduction()) {\n            $this->call([\n                BusinessSeeder::class,\n                CustomerSeeder::class,\n            ]);\n        }",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        },
+        {
+          "evidence_id": "EV-b365c4347b4fa0ab",
+          "original_evidence_entry_sha256": "2d7145231c02bee0b0489aae337fb7d581d1f8345193d222fd0bcf76861c7143",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/03/tests/Feature/Seeders/DatabaseSeedersTest.php",
+          "file_sha256_as_recorded": "8d16595d7ee692133f6a7aa6626e0de63405e72243e75869464e6d31c6e90bf8",
+          "line_start_original": 77,
+          "line_end_original": 86,
+          "original_quote_verbatim": "test('database seeder skips test seeders in production environment', function (): void {\n    $this->app->instance('env', 'production');\n\n    expect(app()->isProduction())->toBeTrue();\n\n    $this->artisan('db:seed', ['--class' => DatabaseSeeder::class, '--force' => true]);\n\n    expect(Business::where('email', 'contacto@panaderia.test')->exists())->toBeFalse()\n        ->and(Customer::where('email', 'carlos.perez@turnex.test')->exists())->toBeFalse();\n});",
+          "BASE_as_recorded": "a0bf99ffa0b443788901eba0bb7f8c2a2648e874",
+          "original_locator_verbatim": {
+            "repo": "one-centavo/turnex",
+            "case": "one-centavo/turnex#116",
+            "BASE": "a0bf99ffa0b443788901eba0bb7f8c2a2648e874",
+            "path": "tests/Feature/Seeders/DatabaseSeedersTest.php",
+            "archive_member": "BASE_sources/03/tests/Feature/Seeders/DatabaseSeedersTest.php",
+            "linhas": {
+              "inicio": 77,
+              "fim": 86
+            },
+            "SHA256": "8d16595d7ee692133f6a7aa6626e0de63405e72243e75869464e6d31c6e90bf8",
+            "trecho_literal": "test('database seeder skips test seeders in production environment', function (): void {\n    $this->app->instance('env', 'production');\n\n    expect(app()->isProduction())->toBeTrue();\n\n    $this->artisan('db:seed', ['--class' => DatabaseSeeder::class, '--force' => true]);\n\n    expect(Business::where('email', 'contacto@panaderia.test')->exists())->toBeFalse()\n        ->and(Customer::where('email', 'carlos.perez@turnex.test')->exists())->toBeFalse();\n});",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    },
+    {
+      "id": "EMSE-03-06",
+      "case_key": "03",
+      "source_original_item_sha256": "3c3a557cbf05a4b907e1a22fcb94e62ce50deb0f3c532a2afd1820e04bc9cae2",
+      "source_FORM_pointer": "/cases/0/items/5",
+      "source_FORM_sha256": "6323cbc9d7a4d6ff02e30a77b0626d73fd0a24eb807ba48ac57f4e325c5163fa",
+      "final_author_label_original_literal": "sustentada",
+      "final_author_label_English": "supported",
+      "original_proposed_label_English": "supported",
+      "kind_English": "static_conditional_hypothesis",
+      "proposition_translation": "Changing the guard may change which local calls are reachable on the production path.",
+      "judgment_object_translation": "Changing the guard may change which local calls are reachable on the production path.",
+      "source_proposal_reason_translation": "The guard encloses BusinessSeeder and CustomerSeeder: changing its condition may change the eligibility of those calls if execution reaches the block. Does not predict persisted data.",
+      "restrictions_translation": "No modification or execution; no causal effect was observed.",
+      "conditional_impact_translation": null,
+      "normative_question_translation": null,
+      "normative_question_field_present_in_original": true,
+      "execution_observed_original_literal": "NAO_AVALIADA",
+      "execution_observed_English": "NOT_ASSESSED",
+      "source_item_original_human_fields": {
+        "decisao_humana": null,
+        "rotulo_humano": null,
+        "justificativa_humana": null,
+        "fonte_humana": null
+      },
+      "human_confirmation": {
+        "kind": "Guided AI-assisted author confirmation; not an independent gold standard",
+        "author_label_applies_to_original_PT": true,
+        "translation_author_approval": false,
+        "whole_final_record_sha256_as_recorded": "db546d08c78f7da1abcf7fd866b6047b1e0faf891a38962a42c5802d64c743fe",
+        "decision_path_as_recorded": "/home/bento/Research/bentolab/decisions/emse-reference-item-03-06-20261114-v1/DECISAO.json",
+        "decision_document_sha256_as_recorded": "b13da2b3e5b5b9bb3e95d24a3b8d3efdf9cd4c88e39456af6ecbe7d5efbcd43a",
+        "decision_document_reverification_in_this_task": false,
+        "additional_human_justification_available_locally": true,
+        "human_justification_translation": "The guard encloses both calls; changing the condition may change their reachability if the flow reaches the block. Does not demonstrate changed persisted data or an observed test failure.",
+        "human_justification_source_sha256": "d9dc06f117d3a276c4e690ee30a1f3f222b8e423cfe23701c714ae1317fa31a1",
+        "human_justification_source_binding": "INDEX39/records/5/confirmation/justification_exact",
+        "no_extra_justification_supplied": false,
+        "extra_human_limits_as_recorded": null
+      },
+      "evidence_ids_verbatim": [
+        "EV-2d69a8341e9f085a",
+        "EV-b365c4347b4fa0ab"
+      ],
+      "evidence_anchor_status": "Original supplied quotations retained verbatim; no new source/runtime validation",
+      "English_reading_status": "EDITORIAL_TRANSLATION_REQUIRES_REVIEW_NOT_NEW_AUTHOR_DECISION",
+      "access_class": "LOCAL_ASSESSMENT_HOLDOUT_NOT_GENERATION_INPUT",
+      "anchors": [
+        {
+          "evidence_id": "EV-2d69a8341e9f085a",
+          "original_evidence_entry_sha256": "680140f30addef7849269ae8fbe52cb1952da73920698e07d23c57bd50747ff8",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/03/database/seeders/DatabaseSeeder.php",
+          "file_sha256_as_recorded": "39e6f26626876a2a660de2e28353b5363606cecb22cd76d37fe9382fd70789f8",
+          "line_start_original": 34,
+          "line_end_original": 39,
+          "original_quote_verbatim": "        if (! app()->isProduction()) {\n            $this->call([\n                BusinessSeeder::class,\n                CustomerSeeder::class,\n            ]);\n        }",
+          "BASE_as_recorded": "a0bf99ffa0b443788901eba0bb7f8c2a2648e874",
+          "original_locator_verbatim": {
+            "repo": "one-centavo/turnex",
+            "case": "one-centavo/turnex#116",
+            "BASE": "a0bf99ffa0b443788901eba0bb7f8c2a2648e874",
+            "path": "database/seeders/DatabaseSeeder.php",
+            "archive_member": "BASE_sources/03/database/seeders/DatabaseSeeder.php",
+            "linhas": {
+              "inicio": 34,
+              "fim": 39
+            },
+            "SHA256": "39e6f26626876a2a660de2e28353b5363606cecb22cd76d37fe9382fd70789f8",
+            "trecho_literal": "        if (! app()->isProduction()) {\n            $this->call([\n                BusinessSeeder::class,\n                CustomerSeeder::class,\n            ]);\n        }",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        },
+        {
+          "evidence_id": "EV-b365c4347b4fa0ab",
+          "original_evidence_entry_sha256": "2d7145231c02bee0b0489aae337fb7d581d1f8345193d222fd0bcf76861c7143",
+          "original_EVIDENCIAS_sha256": "cc4a86136592d2e80f01dea5aa4154557632d060e2f8a0dd8853764ad9aa4548",
+          "location_verbatim": "seven/inputs/INPUTS.zip!BASE_sources/03/tests/Feature/Seeders/DatabaseSeedersTest.php",
+          "file_sha256_as_recorded": "8d16595d7ee692133f6a7aa6626e0de63405e72243e75869464e6d31c6e90bf8",
+          "line_start_original": 77,
+          "line_end_original": 86,
+          "original_quote_verbatim": "test('database seeder skips test seeders in production environment', function (): void {\n    $this->app->instance('env', 'production');\n\n    expect(app()->isProduction())->toBeTrue();\n\n    $this->artisan('db:seed', ['--class' => DatabaseSeeder::class, '--force' => true]);\n\n    expect(Business::where('email', 'contacto@panaderia.test')->exists())->toBeFalse()\n        ->and(Customer::where('email', 'carlos.perez@turnex.test')->exists())->toBeFalse();\n});",
+          "BASE_as_recorded": "a0bf99ffa0b443788901eba0bb7f8c2a2648e874",
+          "original_locator_verbatim": {
+            "repo": "one-centavo/turnex",
+            "case": "one-centavo/turnex#116",
+            "BASE": "a0bf99ffa0b443788901eba0bb7f8c2a2648e874",
+            "path": "tests/Feature/Seeders/DatabaseSeedersTest.php",
+            "archive_member": "BASE_sources/03/tests/Feature/Seeders/DatabaseSeedersTest.php",
+            "linhas": {
+              "inicio": 77,
+              "fim": 86
+            },
+            "SHA256": "8d16595d7ee692133f6a7aa6626e0de63405e72243e75869464e6d31c6e90bf8",
+            "trecho_literal": "test('database seeder skips test seeders in production environment', function (): void {\n    $this->app->instance('env', 'production');\n\n    expect(app()->isProduction())->toBeTrue();\n\n    $this->artisan('db:seed', ['--class' => DatabaseSeeder::class, '--force' => true]);\n\n    expect(Business::where('email', 'contacto@panaderia.test')->exists())->toBeFalse()\n        ->and(Customer::where('email', 'carlos.perez@turnex.test')->exists())->toBeFalse();\n});",
+            "origem": "inputs/INPUTS.zip",
+            "convencao": "UTF-8 splitlines; linhas 1-based inclusivas; trecho unido por LF; SHA dos bytes integrais"
+          },
+          "original_validation_as_recorded": {
+            "hash_matches": true,
+            "range_valid": true,
+            "literal_matches": true
+          },
+          "validation_rerun_here": false
+        }
+      ]
+    }
+  ]
+}

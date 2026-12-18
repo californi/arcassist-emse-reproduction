@@ -43,7 +43,12 @@ See the [data dictionary](DATA.md) for the unit of analysis, input sources and l
 
 ## What the package can verify
 
-The public data support numerical reproduction from derived measurements. They do not contain raw answers, model requests, native receipts, the held-out reference, individual assessment forms, model files or ArcAssist software. The archived study established that complete repetitions within a case and condition had identical text. A reader can check equality of their reported measurements here. Checking text identity, re-extracting citations, reassessing answers or repeating model inference requires additional evidence or software. Access to controlled records is subject to study permissions and applicable rights. No software test verdicts were observed in this analysis.
+The numerical reproduction files validate calculations from derived measurements. The archived study established that complete repetitions within a case and condition had identical text. A reader can check equality of their reported measurements with the verifier and inspect the archived study material in the study review package. Repeating model inference requires the original software and model setup. The analysis recorded written test expectations.
+
+## Study review package
+
+The [offline review portal and five artifact folders](docs/coauthor-review/offline) contain the 29 distinct answers, original requests and evidence, evaluation references, individual judgments and condition attachments. Download the ZIP from the [study artifacts page](https://californi.github.io/arcassist-emse-reproduction/coauthor-review/) to review locally. This package is separate from the numerical release.
+
 
 ## Earlier release
 

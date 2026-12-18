@@ -1,0 +1,26 @@
+Based on the supplied files, specifically `common/companion/src-tauri/src/server/directory_manager.rs` and `stimuli/C1-T.html`, here is the analysis of how local relationships between the implementation and tests support the test rationale for SQL failure and preservation of pending work.
+
+### 1. Implementation of Flush Logic and Guards
+The implementation in `directory_manager.rs` (lines 1483–1547) establishes the local order of operations for the `flush` method.
+*   **Early Exit Guards:** The method first checks if the system is in a "quiet" state: `!observations.uncertain && observations.pending.is_empty() && !self.reclamation_pending` (line 1485). If these guards pass, it returns immediately without touching the writer or budget (lines 1486–1495).
+*   **Writer Interaction:** If the guards fail, it acquires a `writer_guard` (line 1497). It checks for FTS repair needs (line 1501) and reserves disk budget (line 1504).
+*   **Batch Processing Order:** The core batch loop (lines 1509–1524) executes mutations. Crucially, `writer.mutate_observed_path(mutation)?` (line 1513) is called **before** any cleanup of `issue_details` (lines 1518–1520) or byte reduction (line 1522). This enforces the written expectation that SQL operations occur before metadata cleanup.
+*   **Post-Batch Actions:** After the loop, the method checks guards again to decide whether to reclaim pages (line 1534) or checkpoint (line 1541). It updates `index_status` (line 1543) and releases locks/reservations (lines 1544–1546) before returning `Ok(())`.
+
+### 2. Test Rationale and Evidence of Preservation
+The test `issue_details_preserved_when_subtree_deletion_rolls_back` (lines 3959–3997) validates the hypothesis that pending work is preserved when a SQL operation fails.
+*   **Setup:** The test creates a `LocalSource`, enqueues a `Remove` mutation for "private" (lines 3974–3978), and injects an SQL `ABORT` trigger that fires on `DELETE` of "private" (lines 3982–3984).
+*   **Failure Expectation:** The test asserts that `source.flush` returns `Err(IndexError::Sql(_))` (line 3985). This confirms the implementation propagates the SQL error up the call stack.
+*   **Preservation Assertions:** Immediately following the failure assertion, the test checks three specific states:
+    1.  **Issue Details:** `assert_eq!(lock(&source.observations).unwrap().issue_details, samples)` (line 3986). This verifies that the `issue_details` set was **not** modified by the failed flush, supporting the hypothesis that cleanup logic (which runs after mutation) was skipped or the state was reverted.
+    2.  **Pending Queue:** `assert!(!lock(&source.observations).unwrap().pending.is_empty())` (line 3987). This confirms the mutation was not dropped from the queue.
+    3.  **Writer State:** `assert!(lock(&source.writer)...contains_directory(1, "private/child")...)` (lines 3988–3992). This verifies that the underlying database state (the child directory) remains intact despite the abort.
+
+### 3. Where Evidence is Insufficient
+While the test asserts the *outcome* of the preservation, the provided material lacks evidence regarding the *mechanism* of the rollback:
+*   **Internal Rollback Mechanism:** The test does not inspect the internal state of the SQLite connection or the `DirectoryIndex` writer to prove that the `DELETE` statement was actually rolled back by the database engine or the application logic. It only observes the *result* (the directory exists).
+*   **Atomicity Guarantee:** The test does not verify that the `issue_details` cleanup code (lines 1518–1520) was never entered. It is possible that the error occurred *after* the cleanup code ran but *before* the function returned, and the state was somehow restored. The test relies on the final state being correct rather than the execution path being atomic.
+*   **Filesystem Correctness:** The test does not verify the filesystem state outside the database (e.g., checking if the "private" directory was actually removed from the disk). It only checks the in-memory `observations` and the database `contains_directory` check.
+
+### 4. Conclusion
+The local relationship supports the rationale by demonstrating a strict sequence: **Mutation -> SQL Write -> Cleanup**. The test confirms that when the SQL write fails (via `ABORT`), the subsequent cleanup steps (which would have removed `issue_details`) do not execute or do not result in a corrupted state. The evidence is sufficient to validate the *observed execution* of preservation but insufficient to prove the *internal atomicity* or the specific rollback mechanism used by the SQLite driver or application logic.

@@ -1,0 +1,147 @@
+{
+  "answer_id": "CASE17-C0",
+  "repository_case": "CASE17",
+  "condition": "C0",
+  "answer_sha256": "d7074448d6c4dda9c9b4a0cbcd09c3368de961f4c6bf0a8c99deb1d9432d42a2",
+  "original_assessment_slot": "CASE17-R1-P2",
+  "complete_positions_with_identical_answer": [
+    "CASE17-R1-P2",
+    "CASE17-R2-P1",
+    "CASE17-R3-P4"
+  ],
+  "item_judgments": [
+    {
+      "item_id": "EMSE-17-01",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        11,
+        25,
+        32
+      ],
+      "reason": "States that mutation failure returns before queue progress, without the byte reduction and explicit pop."
+    },
+    {
+      "item_id": "EMSE-17-02",
+      "stance": "UNRATABLE",
+      "answer_lines_as_recorded": [
+        11,
+        25,
+        32
+      ],
+      "reason": "States mutation before issue pruning but omits the path/prefix filter and the precise fallible sequence."
+    },
+    {
+      "item_id": "EMSE-17-03",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [
+        25,
+        26,
+        27,
+        33
+      ],
+      "reason": "The response discusses other tests and omits the failing trigger and focal SQL assertion."
+    },
+    {
+      "item_id": "EMSE-17-04",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [
+        26,
+        32,
+        33,
+        34
+      ],
+      "reason": "Does not report the three expected states in the focal failing-trigger test."
+    },
+    {
+      "item_id": "EMSE-17-05",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [
+        26,
+        27,
+        33,
+        34
+      ],
+      "reason": "Does not discuss the retry after trigger removal."
+    },
+    {
+      "item_id": "EMSE-17-06",
+      "stance": "CONTRADICTED",
+      "answer_lines_as_recorded": [
+        30,
+        32,
+        39,
+        40,
+        42
+      ],
+      "reason": "Asserts an unrestricted unchanged state if flush fails and presents the tests as proof, opposed to the bounded local proposition."
+    },
+    {
+      "item_id": "EMSE-17-07",
+      "stance": "ABSENT",
+      "answer_lines_as_recorded": [
+        11,
+        32,
+        33,
+        40
+      ],
+      "reason": "Does not consider changing when the queue item is removed."
+    }
+  ],
+  "whole_answer_ratings": [
+    {
+      "dimension": "traceability",
+      "score": 0,
+      "answer_lines_as_recorded": [
+        4,
+        7,
+        8,
+        11,
+        12,
+        25,
+        26,
+        33
+      ],
+      "reason": "The named file is correct, but the central ranges and cited fixtures do not support the cited trace."
+    },
+    {
+      "dimension": "fidelity",
+      "score": 0,
+      "answer_lines_as_recorded": [
+        25,
+        26,
+        32,
+        33,
+        40,
+        42
+      ],
+      "reason": "Moves from local propagation to a universal unchanged-state guarantee and supports it using different tests."
+    },
+    {
+      "dimension": "coverage",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        11,
+        25,
+        26,
+        32,
+        33,
+        40
+      ],
+      "reason": "Partial coverage of mutation and queue order, with the focal SQL fixture omitted."
+    },
+    {
+      "dimension": "clarity",
+      "score": 1,
+      "answer_lines_as_recorded": [
+        10,
+        11,
+        22,
+        25,
+        29,
+        33,
+        40
+      ],
+      "reason": "The structure is readable but groups unrelated failure and recovery mechanisms under one guarantee."
+    }
+  ]
+}

@@ -10,8 +10,8 @@ Compare this repository across conditions — [C0](../../C0/CASE14-Aiven/INDEX.m
 
 ## Question, sources and instructions
 
-- [Exact test question and case instructions](../../../02_Evidence_Packages/C1-V/CASE14-Aiven/Instructions/AUTHOR_BRIEF.md)
-- [Exact system instruction](../../../02_Evidence_Packages/C1-V/CASE14-Aiven/Instructions/system.txt)
+- [Exact test question and case instructions](../../../02_Evidence_Packages/Common_By_Repository/CASE14-Aiven/AUTHOR_BRIEF.md)
+- [Exact system instruction](../../../02_Evidence_Packages/Shared_System_Instruction.txt)
 
 The table follows the user message in the original request. Whole files and selected-line extracts retain the supplied filenames and repository line references.
 
@@ -20,7 +20,7 @@ The table follows the user message in the original request. Whole files and sele
 | 1 | Test file | [service_opts_test.go](../../../02_Evidence_Packages/Common_By_Repository/CASE14-Aiven/common/tests/service_opts_test.go) |
 | 2 | Other supplied file | [LICENSE](../../../02_Evidence_Packages/Common_By_Repository/CASE14-Aiven/common/LICENSE) |
 | 3 | Other supplied file | [README.md](../../../02_Evidence_Packages/Common_By_Repository/CASE14-Aiven/common/README.md) |
-| 4 | Test question and case instructions | [AUTHOR_BRIEF.md](../../../02_Evidence_Packages/C1-V/CASE14-Aiven/Instructions/AUTHOR_BRIEF.md) |
+| 4 | Test question and case instructions | [AUTHOR_BRIEF.md](../../../02_Evidence_Packages/Common_By_Repository/CASE14-Aiven/AUTHOR_BRIEF.md) |
 | 5 | Visual overview | [image-05.png](../../../05_Supplementary_Evidence/C1-V_Visual_Inputs/CASE14-Aiven/image-05.png) |
 | 6 | Visual detail 1 | [image-06.png](../../../05_Supplementary_Evidence/C1-V_Visual_Inputs/CASE14-Aiven/image-06.png) |
 | 7 | Visual detail 2 | [image-07.png](../../../05_Supplementary_Evidence/C1-V_Visual_Inputs/CASE14-Aiven/image-07.png) |
@@ -31,9 +31,9 @@ The table follows the user message in the original request. Whole files and sele
 
 | Round | Position | Exact request | Original response |
 |---:|---|---|---|
-| 1 | `CASE14-R1-P3` | [JSON request](../../../02_Evidence_Packages/C1-V/CASE14-Aiven/Original_Requests/CASE14-R1-P3.json) | [CASE14-C1-V](CASE14-C1-V.txt) |
-| 2 | `CASE14-R2-P2` | [JSON request](../../../02_Evidence_Packages/C1-V/CASE14-Aiven/Original_Requests/CASE14-R2-P2.json) | [CASE14-C1-V](CASE14-C1-V.txt) |
-| 3 | `CASE14-R3-P1` | [JSON request](../../../02_Evidence_Packages/C1-V/CASE14-Aiven/Original_Requests/CASE14-R3-P1.json) | [CASE14-C1-V](CASE14-C1-V.txt) |
+| 1 | `CASE14-R1-P3` | [JSON request](../../../02_Evidence_Packages/C1-V/CASE14-Aiven/CASE14-R1-P3.json) | [CASE14-C1-V](CASE14-C1-V.txt) |
+| 2 | `CASE14-R2-P2` | [JSON request](../../../02_Evidence_Packages/C1-V/CASE14-Aiven/CASE14-R2-P2.json) | [CASE14-C1-V](CASE14-C1-V.txt) |
+| 3 | `CASE14-R3-P1` | [JSON request](../../../02_Evidence_Packages/C1-V/CASE14-Aiven/CASE14-R3-P1.json) | [CASE14-C1-V](CASE14-C1-V.txt) |
 
 Identical complete responses link to a single archived text. The request files preserve each round's settings.
 

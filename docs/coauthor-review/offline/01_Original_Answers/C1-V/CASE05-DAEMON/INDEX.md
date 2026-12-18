@@ -10,8 +10,8 @@ Compare this repository across conditions — [C0](../../C0/CASE05-DAEMON/INDEX.
 
 ## Question, sources and instructions
 
-- [Exact test question and case instructions](../../../02_Evidence_Packages/C1-V/CASE05-DAEMON/Instructions/AUTHOR_BRIEF.md)
-- [Exact system instruction](../../../02_Evidence_Packages/C1-V/CASE05-DAEMON/Instructions/system.txt)
+- [Exact test question and case instructions](../../../02_Evidence_Packages/Common_By_Repository/CASE05-DAEMON/AUTHOR_BRIEF.md)
+- [Exact system instruction](../../../02_Evidence_Packages/Shared_System_Instruction.txt)
 
 The table follows the user message in the original request. Whole files and selected-line extracts retain the supplied filenames and repository line references.
 
@@ -25,7 +25,7 @@ The table follows the user message in the original request. Whole files and sele
 | 6 | Implementation | [User.kt](../../../02_Evidence_Packages/Common_By_Repository/CASE05-DAEMON/common/code/app/src/main/java/com/example/daemon_expedite/backend/User.kt) |
 | 7 | Implementation | [WaitingList.kt](../../../02_Evidence_Packages/Common_By_Repository/CASE05-DAEMON/common/code/app/src/main/java/com/example/daemon_expedite/backend/WaitingList.kt) |
 | 8 | Other supplied file | [LICENSE.md](../../../02_Evidence_Packages/Common_By_Repository/CASE05-DAEMON/common/LICENSE.md) |
-| 9 | Test question and case instructions | [AUTHOR_BRIEF.md](../../../02_Evidence_Packages/C1-V/CASE05-DAEMON/Instructions/AUTHOR_BRIEF.md) |
+| 9 | Test question and case instructions | [AUTHOR_BRIEF.md](../../../02_Evidence_Packages/Common_By_Repository/CASE05-DAEMON/AUTHOR_BRIEF.md) |
 | 10 | Visual overview | [image-10.png](../../../05_Supplementary_Evidence/C1-V_Visual_Inputs/CASE05-DAEMON/image-10.png) |
 | 11 | Visual detail 1 | [image-11.png](../../../05_Supplementary_Evidence/C1-V_Visual_Inputs/CASE05-DAEMON/image-11.png) |
 | 12 | Visual detail 2 | [image-12.png](../../../05_Supplementary_Evidence/C1-V_Visual_Inputs/CASE05-DAEMON/image-12.png) |
@@ -36,9 +36,9 @@ The table follows the user message in the original request. Whole files and sele
 
 | Round | Position | Exact request | Original response |
 |---:|---|---|---|
-| 1 | `CASE05-R1-P2` | [JSON request](../../../02_Evidence_Packages/C1-V/CASE05-DAEMON/Original_Requests/CASE05-R1-P2.json) | [CASE05-C1-V](CASE05-C1-V.txt) |
-| 2 | `CASE05-R2-P1` | [JSON request](../../../02_Evidence_Packages/C1-V/CASE05-DAEMON/Original_Requests/CASE05-R2-P1.json) | [CASE05-C1-V](CASE05-C1-V.txt) |
-| 3 | `CASE05-R3-P4` | [JSON request](../../../02_Evidence_Packages/C1-V/CASE05-DAEMON/Original_Requests/CASE05-R3-P4.json) | Execution interrupted without a complete answer |
+| 1 | `CASE05-R1-P2` | [JSON request](../../../02_Evidence_Packages/C1-V/CASE05-DAEMON/CASE05-R1-P2.json) | [CASE05-C1-V](CASE05-C1-V.txt) |
+| 2 | `CASE05-R2-P1` | [JSON request](../../../02_Evidence_Packages/C1-V/CASE05-DAEMON/CASE05-R2-P1.json) | [CASE05-C1-V](CASE05-C1-V.txt) |
+| 3 | `CASE05-R3-P4` | [JSON request](../../../02_Evidence_Packages/C1-V/CASE05-DAEMON/CASE05-R3-P4.json) | Execution interrupted without a complete answer |
 
 Identical complete responses link to a single archived text. The request files preserve each round's settings.
 

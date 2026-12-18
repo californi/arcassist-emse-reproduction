@@ -10,8 +10,8 @@ Compare this repository across conditions — [C0](../../C0/CASE06-Checkbox/INDE
 
 ## Question, sources and instructions
 
-- [Exact test question and case instructions](../../../02_Evidence_Packages/C1-V/CASE06-Checkbox/Instructions/AUTHOR_BRIEF.md)
-- [Exact system instruction](../../../02_Evidence_Packages/C1-V/CASE06-Checkbox/Instructions/system.txt)
+- [Exact test question and case instructions](../../../02_Evidence_Packages/Common_By_Repository/CASE06-Checkbox/AUTHOR_BRIEF.md)
+- [Exact system instruction](../../../02_Evidence_Packages/Shared_System_Instruction.txt)
 
 The table follows the user message in the original request. Whole files and selected-line extracts retain the supplied filenames and repository line references.
 
@@ -19,7 +19,7 @@ The table follows the user message in the original request. Whole files and sele
 |---:|---|---|
 | 1 | Test script with the implementation | [network_ntp_test.py](../../../02_Evidence_Packages/Common_By_Repository/CASE06-Checkbox/common/providers/base/bin/network_ntp_test.py) |
 | 2 | Other supplied file | [README.md](../../../02_Evidence_Packages/Common_By_Repository/CASE06-Checkbox/common/README.md) |
-| 3 | Test question and case instructions | [AUTHOR_BRIEF.md](../../../02_Evidence_Packages/C1-V/CASE06-Checkbox/Instructions/AUTHOR_BRIEF.md) |
+| 3 | Test question and case instructions | [AUTHOR_BRIEF.md](../../../02_Evidence_Packages/Common_By_Repository/CASE06-Checkbox/AUTHOR_BRIEF.md) |
 | 4 | Visual overview | [image-04.png](../../../05_Supplementary_Evidence/C1-V_Visual_Inputs/CASE06-Checkbox/image-04.png) |
 | 5 | Visual detail 1 | [image-05.png](../../../05_Supplementary_Evidence/C1-V_Visual_Inputs/CASE06-Checkbox/image-05.png) |
 | 6 | Visual detail 2 | [image-06.png](../../../05_Supplementary_Evidence/C1-V_Visual_Inputs/CASE06-Checkbox/image-06.png) |
@@ -30,9 +30,9 @@ The table follows the user message in the original request. Whole files and sele
 
 | Round | Position | Exact request | Original response |
 |---:|---|---|---|
-| 1 | `CASE06-R1-P1` | [JSON request](../../../02_Evidence_Packages/C1-V/CASE06-Checkbox/Original_Requests/CASE06-R1-P1.json) | [CASE06-C1-V](CASE06-C1-V.txt) |
-| 2 | `CASE06-R2-P4` | [JSON request](../../../02_Evidence_Packages/C1-V/CASE06-Checkbox/Original_Requests/CASE06-R2-P4.json) | [CASE06-C1-V](CASE06-C1-V.txt) |
-| 3 | `CASE06-R3-P3` | [JSON request](../../../02_Evidence_Packages/C1-V/CASE06-Checkbox/Original_Requests/CASE06-R3-P3.json) | [CASE06-C1-V](CASE06-C1-V.txt) |
+| 1 | `CASE06-R1-P1` | [JSON request](../../../02_Evidence_Packages/C1-V/CASE06-Checkbox/CASE06-R1-P1.json) | [CASE06-C1-V](CASE06-C1-V.txt) |
+| 2 | `CASE06-R2-P4` | [JSON request](../../../02_Evidence_Packages/C1-V/CASE06-Checkbox/CASE06-R2-P4.json) | [CASE06-C1-V](CASE06-C1-V.txt) |
+| 3 | `CASE06-R3-P3` | [JSON request](../../../02_Evidence_Packages/C1-V/CASE06-Checkbox/CASE06-R3-P3.json) | [CASE06-C1-V](CASE06-C1-V.txt) |
 
 Identical complete responses link to a single archived text. The request files preserve each round's settings.
 

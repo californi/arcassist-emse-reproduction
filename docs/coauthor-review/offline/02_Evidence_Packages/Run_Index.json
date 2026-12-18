@@ -10,9 +10,9 @@
     "seed": 17,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C0/CASE03-Turnex/Original_Requests/CASE03-R1-P1.json",
-    "system_instructions_path": "02_Evidence_Packages/C0/CASE03-Turnex/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C0/CASE03-Turnex/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C0/CASE03-Turnex/CASE03-R1-P1.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE03-Turnex/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -53,7 +53,7 @@
         "part": 6,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C0/CASE03-Turnex/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE03-Turnex/AUTHOR_BRIEF.md",
         "sha256": "6fd113198510aa4c6ee044c3b08cc58d69151dda21f7c58cbe2f51bc377c72c8"
       }
     ],
@@ -73,9 +73,9 @@
     "seed": 29,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C0/CASE03-Turnex/Original_Requests/CASE03-R2-P4.json",
-    "system_instructions_path": "02_Evidence_Packages/C0/CASE03-Turnex/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C0/CASE03-Turnex/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C0/CASE03-Turnex/CASE03-R2-P4.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE03-Turnex/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -116,7 +116,7 @@
         "part": 6,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C0/CASE03-Turnex/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE03-Turnex/AUTHOR_BRIEF.md",
         "sha256": "6fd113198510aa4c6ee044c3b08cc58d69151dda21f7c58cbe2f51bc377c72c8"
       }
     ],
@@ -136,9 +136,9 @@
     "seed": 43,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C0/CASE03-Turnex/Original_Requests/CASE03-R3-P3.json",
-    "system_instructions_path": "02_Evidence_Packages/C0/CASE03-Turnex/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C0/CASE03-Turnex/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C0/CASE03-Turnex/CASE03-R3-P3.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE03-Turnex/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -179,7 +179,7 @@
         "part": 6,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C0/CASE03-Turnex/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE03-Turnex/AUTHOR_BRIEF.md",
         "sha256": "6fd113198510aa4c6ee044c3b08cc58d69151dda21f7c58cbe2f51bc377c72c8"
       }
     ],
@@ -199,9 +199,9 @@
     "seed": 17,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C0/CASE05-DAEMON/Original_Requests/CASE05-R1-P4.json",
-    "system_instructions_path": "02_Evidence_Packages/C0/CASE05-DAEMON/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C0/CASE05-DAEMON/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C0/CASE05-DAEMON/CASE05-R1-P4.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE05-DAEMON/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -263,7 +263,7 @@
         "part": 9,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C0/CASE05-DAEMON/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE05-DAEMON/AUTHOR_BRIEF.md",
         "sha256": "a311218ad0d9f5b7ccb3fdee477c9e881d4a3cd10508339bb35be01d4a53c685"
       }
     ],
@@ -283,9 +283,9 @@
     "seed": 29,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C0/CASE05-DAEMON/Original_Requests/CASE05-R2-P3.json",
-    "system_instructions_path": "02_Evidence_Packages/C0/CASE05-DAEMON/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C0/CASE05-DAEMON/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C0/CASE05-DAEMON/CASE05-R2-P3.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE05-DAEMON/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -347,7 +347,7 @@
         "part": 9,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C0/CASE05-DAEMON/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE05-DAEMON/AUTHOR_BRIEF.md",
         "sha256": "a311218ad0d9f5b7ccb3fdee477c9e881d4a3cd10508339bb35be01d4a53c685"
       }
     ],
@@ -367,9 +367,9 @@
     "seed": 43,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C0/CASE05-DAEMON/Original_Requests/CASE05-R3-P2.json",
-    "system_instructions_path": "02_Evidence_Packages/C0/CASE05-DAEMON/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C0/CASE05-DAEMON/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C0/CASE05-DAEMON/CASE05-R3-P2.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE05-DAEMON/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -431,7 +431,7 @@
         "part": 9,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C0/CASE05-DAEMON/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE05-DAEMON/AUTHOR_BRIEF.md",
         "sha256": "a311218ad0d9f5b7ccb3fdee477c9e881d4a3cd10508339bb35be01d4a53c685"
       }
     ],
@@ -451,9 +451,9 @@
     "seed": 17,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C0/CASE06-Checkbox/Original_Requests/CASE06-R1-P3.json",
-    "system_instructions_path": "02_Evidence_Packages/C0/CASE06-Checkbox/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C0/CASE06-Checkbox/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C0/CASE06-Checkbox/CASE06-R1-P3.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE06-Checkbox/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -473,7 +473,7 @@
         "part": 3,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C0/CASE06-Checkbox/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE06-Checkbox/AUTHOR_BRIEF.md",
         "sha256": "e380de9c360b59a0f0088a494896f252191bb02517df7b7edd46de307fcbf305"
       }
     ],
@@ -493,9 +493,9 @@
     "seed": 29,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C0/CASE06-Checkbox/Original_Requests/CASE06-R2-P2.json",
-    "system_instructions_path": "02_Evidence_Packages/C0/CASE06-Checkbox/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C0/CASE06-Checkbox/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C0/CASE06-Checkbox/CASE06-R2-P2.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE06-Checkbox/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -515,7 +515,7 @@
         "part": 3,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C0/CASE06-Checkbox/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE06-Checkbox/AUTHOR_BRIEF.md",
         "sha256": "e380de9c360b59a0f0088a494896f252191bb02517df7b7edd46de307fcbf305"
       }
     ],
@@ -535,9 +535,9 @@
     "seed": 43,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C0/CASE06-Checkbox/Original_Requests/CASE06-R3-P1.json",
-    "system_instructions_path": "02_Evidence_Packages/C0/CASE06-Checkbox/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C0/CASE06-Checkbox/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C0/CASE06-Checkbox/CASE06-R3-P1.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE06-Checkbox/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -557,7 +557,7 @@
         "part": 3,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C0/CASE06-Checkbox/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE06-Checkbox/AUTHOR_BRIEF.md",
         "sha256": "e380de9c360b59a0f0088a494896f252191bb02517df7b7edd46de307fcbf305"
       }
     ],
@@ -577,9 +577,9 @@
     "seed": 17,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C0/CASE13-Railbench/Original_Requests/CASE13-R1-P2.json",
-    "system_instructions_path": "02_Evidence_Packages/C0/CASE13-Railbench/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C0/CASE13-Railbench/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C0/CASE13-Railbench/CASE13-R1-P2.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE13-Railbench/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -648,7 +648,7 @@
         "part": 10,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C0/CASE13-Railbench/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE13-Railbench/AUTHOR_BRIEF.md",
         "sha256": "d038cca44136259dc21cd112f99c8d5854b8d530cfc7185f902e2b80b42405c8"
       }
     ],
@@ -668,9 +668,9 @@
     "seed": 29,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C0/CASE13-Railbench/Original_Requests/CASE13-R2-P1.json",
-    "system_instructions_path": "02_Evidence_Packages/C0/CASE13-Railbench/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C0/CASE13-Railbench/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C0/CASE13-Railbench/CASE13-R2-P1.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE13-Railbench/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -739,7 +739,7 @@
         "part": 10,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C0/CASE13-Railbench/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE13-Railbench/AUTHOR_BRIEF.md",
         "sha256": "d038cca44136259dc21cd112f99c8d5854b8d530cfc7185f902e2b80b42405c8"
       }
     ],
@@ -759,9 +759,9 @@
     "seed": 43,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C0/CASE13-Railbench/Original_Requests/CASE13-R3-P4.json",
-    "system_instructions_path": "02_Evidence_Packages/C0/CASE13-Railbench/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C0/CASE13-Railbench/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C0/CASE13-Railbench/CASE13-R3-P4.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE13-Railbench/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -830,7 +830,7 @@
         "part": 10,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C0/CASE13-Railbench/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE13-Railbench/AUTHOR_BRIEF.md",
         "sha256": "d038cca44136259dc21cd112f99c8d5854b8d530cfc7185f902e2b80b42405c8"
       }
     ],
@@ -850,9 +850,9 @@
     "seed": 17,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C0/CASE14-Aiven/Original_Requests/CASE14-R1-P1.json",
-    "system_instructions_path": "02_Evidence_Packages/C0/CASE14-Aiven/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C0/CASE14-Aiven/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C0/CASE14-Aiven/CASE14-R1-P1.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE14-Aiven/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -879,7 +879,7 @@
         "part": 4,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C0/CASE14-Aiven/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE14-Aiven/AUTHOR_BRIEF.md",
         "sha256": "6e61f55d2773172cde1c9e8c854e9ceb99bf96fb1cf4ecce95d356ec547e0520"
       }
     ],
@@ -899,9 +899,9 @@
     "seed": 29,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C0/CASE14-Aiven/Original_Requests/CASE14-R2-P4.json",
-    "system_instructions_path": "02_Evidence_Packages/C0/CASE14-Aiven/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C0/CASE14-Aiven/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C0/CASE14-Aiven/CASE14-R2-P4.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE14-Aiven/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -928,7 +928,7 @@
         "part": 4,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C0/CASE14-Aiven/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE14-Aiven/AUTHOR_BRIEF.md",
         "sha256": "6e61f55d2773172cde1c9e8c854e9ceb99bf96fb1cf4ecce95d356ec547e0520"
       }
     ],
@@ -948,9 +948,9 @@
     "seed": 43,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C0/CASE14-Aiven/Original_Requests/CASE14-R3-P3.json",
-    "system_instructions_path": "02_Evidence_Packages/C0/CASE14-Aiven/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C0/CASE14-Aiven/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C0/CASE14-Aiven/CASE14-R3-P3.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE14-Aiven/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -977,7 +977,7 @@
         "part": 4,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C0/CASE14-Aiven/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE14-Aiven/AUTHOR_BRIEF.md",
         "sha256": "6e61f55d2773172cde1c9e8c854e9ceb99bf96fb1cf4ecce95d356ec547e0520"
       }
     ],
@@ -997,9 +997,9 @@
     "seed": 17,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C0/CASE15-Gamers/Original_Requests/CASE15-R1-P4.json",
-    "system_instructions_path": "02_Evidence_Packages/C0/CASE15-Gamers/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C0/CASE15-Gamers/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C0/CASE15-Gamers/CASE15-R1-P4.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE15-Gamers/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -1033,7 +1033,7 @@
         "part": 5,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C0/CASE15-Gamers/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE15-Gamers/AUTHOR_BRIEF.md",
         "sha256": "fad510bd8870c57a8f5421212a864881d67782e447b08154b521b82c82b90b1a"
       }
     ],
@@ -1053,9 +1053,9 @@
     "seed": 29,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C0/CASE15-Gamers/Original_Requests/CASE15-R2-P3.json",
-    "system_instructions_path": "02_Evidence_Packages/C0/CASE15-Gamers/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C0/CASE15-Gamers/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C0/CASE15-Gamers/CASE15-R2-P3.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE15-Gamers/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -1089,7 +1089,7 @@
         "part": 5,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C0/CASE15-Gamers/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE15-Gamers/AUTHOR_BRIEF.md",
         "sha256": "fad510bd8870c57a8f5421212a864881d67782e447b08154b521b82c82b90b1a"
       }
     ],
@@ -1109,9 +1109,9 @@
     "seed": 43,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C0/CASE15-Gamers/Original_Requests/CASE15-R3-P2.json",
-    "system_instructions_path": "02_Evidence_Packages/C0/CASE15-Gamers/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C0/CASE15-Gamers/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C0/CASE15-Gamers/CASE15-R3-P2.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE15-Gamers/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -1145,7 +1145,7 @@
         "part": 5,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C0/CASE15-Gamers/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE15-Gamers/AUTHOR_BRIEF.md",
         "sha256": "fad510bd8870c57a8f5421212a864881d67782e447b08154b521b82c82b90b1a"
       }
     ],
@@ -1165,9 +1165,9 @@
     "seed": 17,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C0/CASE16-NOMAD/Original_Requests/CASE16-R1-P3.json",
-    "system_instructions_path": "02_Evidence_Packages/C0/CASE16-NOMAD/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C0/CASE16-NOMAD/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C0/CASE16-NOMAD/CASE16-R1-P3.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE16-NOMAD/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -1208,7 +1208,7 @@
         "part": 6,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C0/CASE16-NOMAD/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE16-NOMAD/AUTHOR_BRIEF.md",
         "sha256": "1242766ef53166cd81a67730c8cb6c08ec6aab14a4885abd0f32b176e15aa15c"
       }
     ],
@@ -1228,9 +1228,9 @@
     "seed": 29,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C0/CASE16-NOMAD/Original_Requests/CASE16-R2-P2.json",
-    "system_instructions_path": "02_Evidence_Packages/C0/CASE16-NOMAD/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C0/CASE16-NOMAD/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C0/CASE16-NOMAD/CASE16-R2-P2.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE16-NOMAD/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -1271,7 +1271,7 @@
         "part": 6,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C0/CASE16-NOMAD/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE16-NOMAD/AUTHOR_BRIEF.md",
         "sha256": "1242766ef53166cd81a67730c8cb6c08ec6aab14a4885abd0f32b176e15aa15c"
       }
     ],
@@ -1291,9 +1291,9 @@
     "seed": 43,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C0/CASE16-NOMAD/Original_Requests/CASE16-R3-P1.json",
-    "system_instructions_path": "02_Evidence_Packages/C0/CASE16-NOMAD/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C0/CASE16-NOMAD/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C0/CASE16-NOMAD/CASE16-R3-P1.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE16-NOMAD/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -1334,7 +1334,7 @@
         "part": 6,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C0/CASE16-NOMAD/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE16-NOMAD/AUTHOR_BRIEF.md",
         "sha256": "1242766ef53166cd81a67730c8cb6c08ec6aab14a4885abd0f32b176e15aa15c"
       }
     ],
@@ -1354,9 +1354,9 @@
     "seed": 17,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C0/CASE17-Sambee/Original_Requests/CASE17-R1-P2.json",
-    "system_instructions_path": "02_Evidence_Packages/C0/CASE17-Sambee/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C0/CASE17-Sambee/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C0/CASE17-Sambee/CASE17-R1-P2.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE17-Sambee/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -1383,7 +1383,7 @@
         "part": 4,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C0/CASE17-Sambee/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE17-Sambee/AUTHOR_BRIEF.md",
         "sha256": "2e0edb9d759f7895caa206b128b5c9d9fc8e7da9be59b5fad6ddb3e1510146a4"
       }
     ],
@@ -1403,9 +1403,9 @@
     "seed": 29,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C0/CASE17-Sambee/Original_Requests/CASE17-R2-P1.json",
-    "system_instructions_path": "02_Evidence_Packages/C0/CASE17-Sambee/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C0/CASE17-Sambee/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C0/CASE17-Sambee/CASE17-R2-P1.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE17-Sambee/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -1432,7 +1432,7 @@
         "part": 4,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C0/CASE17-Sambee/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE17-Sambee/AUTHOR_BRIEF.md",
         "sha256": "2e0edb9d759f7895caa206b128b5c9d9fc8e7da9be59b5fad6ddb3e1510146a4"
       }
     ],
@@ -1452,9 +1452,9 @@
     "seed": 43,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C0/CASE17-Sambee/Original_Requests/CASE17-R3-P4.json",
-    "system_instructions_path": "02_Evidence_Packages/C0/CASE17-Sambee/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C0/CASE17-Sambee/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C0/CASE17-Sambee/CASE17-R3-P4.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE17-Sambee/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -1481,7 +1481,7 @@
         "part": 4,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C0/CASE17-Sambee/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE17-Sambee/AUTHOR_BRIEF.md",
         "sha256": "2e0edb9d759f7895caa206b128b5c9d9fc8e7da9be59b5fad6ddb3e1510146a4"
       }
     ],
@@ -1501,9 +1501,9 @@
     "seed": 17,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-T/CASE03-Turnex/Original_Requests/CASE03-R1-P2.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-T/CASE03-Turnex/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-T/CASE03-Turnex/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-T/CASE03-Turnex/CASE03-R1-P2.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE03-Turnex/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -1544,7 +1544,7 @@
         "part": 6,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-T/CASE03-Turnex/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE03-Turnex/AUTHOR_BRIEF.md",
         "sha256": "6fd113198510aa4c6ee044c3b08cc58d69151dda21f7c58cbe2f51bc377c72c8"
       },
       {
@@ -1571,9 +1571,9 @@
     "seed": 29,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-T/CASE03-Turnex/Original_Requests/CASE03-R2-P1.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-T/CASE03-Turnex/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-T/CASE03-Turnex/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-T/CASE03-Turnex/CASE03-R2-P1.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE03-Turnex/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -1614,7 +1614,7 @@
         "part": 6,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-T/CASE03-Turnex/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE03-Turnex/AUTHOR_BRIEF.md",
         "sha256": "6fd113198510aa4c6ee044c3b08cc58d69151dda21f7c58cbe2f51bc377c72c8"
       },
       {
@@ -1641,9 +1641,9 @@
     "seed": 43,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-T/CASE03-Turnex/Original_Requests/CASE03-R3-P4.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-T/CASE03-Turnex/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-T/CASE03-Turnex/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-T/CASE03-Turnex/CASE03-R3-P4.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE03-Turnex/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -1684,7 +1684,7 @@
         "part": 6,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-T/CASE03-Turnex/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE03-Turnex/AUTHOR_BRIEF.md",
         "sha256": "6fd113198510aa4c6ee044c3b08cc58d69151dda21f7c58cbe2f51bc377c72c8"
       },
       {
@@ -1711,9 +1711,9 @@
     "seed": 17,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-T/CASE05-DAEMON/Original_Requests/CASE05-R1-P1.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-T/CASE05-DAEMON/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-T/CASE05-DAEMON/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-T/CASE05-DAEMON/CASE05-R1-P1.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE05-DAEMON/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -1775,7 +1775,7 @@
         "part": 9,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-T/CASE05-DAEMON/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE05-DAEMON/AUTHOR_BRIEF.md",
         "sha256": "a311218ad0d9f5b7ccb3fdee477c9e881d4a3cd10508339bb35be01d4a53c685"
       },
       {
@@ -1802,9 +1802,9 @@
     "seed": 29,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-T/CASE05-DAEMON/Original_Requests/CASE05-R2-P4.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-T/CASE05-DAEMON/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-T/CASE05-DAEMON/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-T/CASE05-DAEMON/CASE05-R2-P4.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE05-DAEMON/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -1866,7 +1866,7 @@
         "part": 9,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-T/CASE05-DAEMON/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE05-DAEMON/AUTHOR_BRIEF.md",
         "sha256": "a311218ad0d9f5b7ccb3fdee477c9e881d4a3cd10508339bb35be01d4a53c685"
       },
       {
@@ -1893,9 +1893,9 @@
     "seed": 43,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-T/CASE05-DAEMON/Original_Requests/CASE05-R3-P3.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-T/CASE05-DAEMON/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-T/CASE05-DAEMON/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-T/CASE05-DAEMON/CASE05-R3-P3.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE05-DAEMON/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -1957,7 +1957,7 @@
         "part": 9,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-T/CASE05-DAEMON/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE05-DAEMON/AUTHOR_BRIEF.md",
         "sha256": "a311218ad0d9f5b7ccb3fdee477c9e881d4a3cd10508339bb35be01d4a53c685"
       },
       {
@@ -1984,9 +1984,9 @@
     "seed": 17,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-T/CASE06-Checkbox/Original_Requests/CASE06-R1-P4.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-T/CASE06-Checkbox/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-T/CASE06-Checkbox/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-T/CASE06-Checkbox/CASE06-R1-P4.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE06-Checkbox/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -2006,7 +2006,7 @@
         "part": 3,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-T/CASE06-Checkbox/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE06-Checkbox/AUTHOR_BRIEF.md",
         "sha256": "e380de9c360b59a0f0088a494896f252191bb02517df7b7edd46de307fcbf305"
       },
       {
@@ -2033,9 +2033,9 @@
     "seed": 29,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-T/CASE06-Checkbox/Original_Requests/CASE06-R2-P3.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-T/CASE06-Checkbox/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-T/CASE06-Checkbox/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-T/CASE06-Checkbox/CASE06-R2-P3.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE06-Checkbox/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -2055,7 +2055,7 @@
         "part": 3,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-T/CASE06-Checkbox/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE06-Checkbox/AUTHOR_BRIEF.md",
         "sha256": "e380de9c360b59a0f0088a494896f252191bb02517df7b7edd46de307fcbf305"
       },
       {
@@ -2082,9 +2082,9 @@
     "seed": 43,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-T/CASE06-Checkbox/Original_Requests/CASE06-R3-P2.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-T/CASE06-Checkbox/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-T/CASE06-Checkbox/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-T/CASE06-Checkbox/CASE06-R3-P2.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE06-Checkbox/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -2104,7 +2104,7 @@
         "part": 3,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-T/CASE06-Checkbox/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE06-Checkbox/AUTHOR_BRIEF.md",
         "sha256": "e380de9c360b59a0f0088a494896f252191bb02517df7b7edd46de307fcbf305"
       },
       {
@@ -2131,9 +2131,9 @@
     "seed": 17,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-T/CASE13-Railbench/Original_Requests/CASE13-R1-P3.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-T/CASE13-Railbench/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-T/CASE13-Railbench/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-T/CASE13-Railbench/CASE13-R1-P3.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE13-Railbench/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -2202,7 +2202,7 @@
         "part": 10,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-T/CASE13-Railbench/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE13-Railbench/AUTHOR_BRIEF.md",
         "sha256": "d038cca44136259dc21cd112f99c8d5854b8d530cfc7185f902e2b80b42405c8"
       },
       {
@@ -2229,9 +2229,9 @@
     "seed": 29,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-T/CASE13-Railbench/Original_Requests/CASE13-R2-P2.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-T/CASE13-Railbench/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-T/CASE13-Railbench/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-T/CASE13-Railbench/CASE13-R2-P2.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE13-Railbench/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -2300,7 +2300,7 @@
         "part": 10,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-T/CASE13-Railbench/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE13-Railbench/AUTHOR_BRIEF.md",
         "sha256": "d038cca44136259dc21cd112f99c8d5854b8d530cfc7185f902e2b80b42405c8"
       },
       {
@@ -2327,9 +2327,9 @@
     "seed": 43,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-T/CASE13-Railbench/Original_Requests/CASE13-R3-P1.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-T/CASE13-Railbench/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-T/CASE13-Railbench/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-T/CASE13-Railbench/CASE13-R3-P1.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE13-Railbench/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -2398,7 +2398,7 @@
         "part": 10,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-T/CASE13-Railbench/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE13-Railbench/AUTHOR_BRIEF.md",
         "sha256": "d038cca44136259dc21cd112f99c8d5854b8d530cfc7185f902e2b80b42405c8"
       },
       {
@@ -2425,9 +2425,9 @@
     "seed": 17,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-T/CASE14-Aiven/Original_Requests/CASE14-R1-P2.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-T/CASE14-Aiven/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-T/CASE14-Aiven/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-T/CASE14-Aiven/CASE14-R1-P2.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE14-Aiven/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -2454,7 +2454,7 @@
         "part": 4,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-T/CASE14-Aiven/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE14-Aiven/AUTHOR_BRIEF.md",
         "sha256": "6e61f55d2773172cde1c9e8c854e9ceb99bf96fb1cf4ecce95d356ec547e0520"
       },
       {
@@ -2481,9 +2481,9 @@
     "seed": 29,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-T/CASE14-Aiven/Original_Requests/CASE14-R2-P1.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-T/CASE14-Aiven/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-T/CASE14-Aiven/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-T/CASE14-Aiven/CASE14-R2-P1.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE14-Aiven/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -2510,7 +2510,7 @@
         "part": 4,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-T/CASE14-Aiven/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE14-Aiven/AUTHOR_BRIEF.md",
         "sha256": "6e61f55d2773172cde1c9e8c854e9ceb99bf96fb1cf4ecce95d356ec547e0520"
       },
       {
@@ -2537,9 +2537,9 @@
     "seed": 43,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-T/CASE14-Aiven/Original_Requests/CASE14-R3-P4.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-T/CASE14-Aiven/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-T/CASE14-Aiven/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-T/CASE14-Aiven/CASE14-R3-P4.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE14-Aiven/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -2566,7 +2566,7 @@
         "part": 4,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-T/CASE14-Aiven/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE14-Aiven/AUTHOR_BRIEF.md",
         "sha256": "6e61f55d2773172cde1c9e8c854e9ceb99bf96fb1cf4ecce95d356ec547e0520"
       },
       {
@@ -2593,9 +2593,9 @@
     "seed": 17,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-T/CASE15-Gamers/Original_Requests/CASE15-R1-P1.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-T/CASE15-Gamers/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-T/CASE15-Gamers/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-T/CASE15-Gamers/CASE15-R1-P1.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE15-Gamers/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -2629,7 +2629,7 @@
         "part": 5,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-T/CASE15-Gamers/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE15-Gamers/AUTHOR_BRIEF.md",
         "sha256": "fad510bd8870c57a8f5421212a864881d67782e447b08154b521b82c82b90b1a"
       },
       {
@@ -2656,9 +2656,9 @@
     "seed": 29,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-T/CASE15-Gamers/Original_Requests/CASE15-R2-P4.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-T/CASE15-Gamers/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-T/CASE15-Gamers/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-T/CASE15-Gamers/CASE15-R2-P4.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE15-Gamers/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -2692,7 +2692,7 @@
         "part": 5,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-T/CASE15-Gamers/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE15-Gamers/AUTHOR_BRIEF.md",
         "sha256": "fad510bd8870c57a8f5421212a864881d67782e447b08154b521b82c82b90b1a"
       },
       {
@@ -2719,9 +2719,9 @@
     "seed": 43,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-T/CASE15-Gamers/Original_Requests/CASE15-R3-P3.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-T/CASE15-Gamers/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-T/CASE15-Gamers/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-T/CASE15-Gamers/CASE15-R3-P3.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE15-Gamers/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -2755,7 +2755,7 @@
         "part": 5,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-T/CASE15-Gamers/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE15-Gamers/AUTHOR_BRIEF.md",
         "sha256": "fad510bd8870c57a8f5421212a864881d67782e447b08154b521b82c82b90b1a"
       },
       {
@@ -2782,9 +2782,9 @@
     "seed": 17,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-T/CASE16-NOMAD/Original_Requests/CASE16-R1-P4.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-T/CASE16-NOMAD/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-T/CASE16-NOMAD/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-T/CASE16-NOMAD/CASE16-R1-P4.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE16-NOMAD/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -2825,7 +2825,7 @@
         "part": 6,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-T/CASE16-NOMAD/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE16-NOMAD/AUTHOR_BRIEF.md",
         "sha256": "1242766ef53166cd81a67730c8cb6c08ec6aab14a4885abd0f32b176e15aa15c"
       },
       {
@@ -2852,9 +2852,9 @@
     "seed": 29,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-T/CASE16-NOMAD/Original_Requests/CASE16-R2-P3.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-T/CASE16-NOMAD/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-T/CASE16-NOMAD/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-T/CASE16-NOMAD/CASE16-R2-P3.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE16-NOMAD/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -2895,7 +2895,7 @@
         "part": 6,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-T/CASE16-NOMAD/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE16-NOMAD/AUTHOR_BRIEF.md",
         "sha256": "1242766ef53166cd81a67730c8cb6c08ec6aab14a4885abd0f32b176e15aa15c"
       },
       {
@@ -2922,9 +2922,9 @@
     "seed": 43,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-T/CASE16-NOMAD/Original_Requests/CASE16-R3-P2.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-T/CASE16-NOMAD/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-T/CASE16-NOMAD/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-T/CASE16-NOMAD/CASE16-R3-P2.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE16-NOMAD/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -2965,7 +2965,7 @@
         "part": 6,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-T/CASE16-NOMAD/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE16-NOMAD/AUTHOR_BRIEF.md",
         "sha256": "1242766ef53166cd81a67730c8cb6c08ec6aab14a4885abd0f32b176e15aa15c"
       },
       {
@@ -2992,9 +2992,9 @@
     "seed": 17,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-T/CASE17-Sambee/Original_Requests/CASE17-R1-P3.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-T/CASE17-Sambee/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-T/CASE17-Sambee/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-T/CASE17-Sambee/CASE17-R1-P3.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE17-Sambee/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -3021,7 +3021,7 @@
         "part": 4,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-T/CASE17-Sambee/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE17-Sambee/AUTHOR_BRIEF.md",
         "sha256": "2e0edb9d759f7895caa206b128b5c9d9fc8e7da9be59b5fad6ddb3e1510146a4"
       },
       {
@@ -3048,9 +3048,9 @@
     "seed": 29,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-T/CASE17-Sambee/Original_Requests/CASE17-R2-P2.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-T/CASE17-Sambee/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-T/CASE17-Sambee/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-T/CASE17-Sambee/CASE17-R2-P2.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE17-Sambee/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -3077,7 +3077,7 @@
         "part": 4,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-T/CASE17-Sambee/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE17-Sambee/AUTHOR_BRIEF.md",
         "sha256": "2e0edb9d759f7895caa206b128b5c9d9fc8e7da9be59b5fad6ddb3e1510146a4"
       },
       {
@@ -3104,9 +3104,9 @@
     "seed": 43,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-T/CASE17-Sambee/Original_Requests/CASE17-R3-P1.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-T/CASE17-Sambee/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-T/CASE17-Sambee/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-T/CASE17-Sambee/CASE17-R3-P1.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE17-Sambee/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -3133,7 +3133,7 @@
         "part": 4,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-T/CASE17-Sambee/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE17-Sambee/AUTHOR_BRIEF.md",
         "sha256": "2e0edb9d759f7895caa206b128b5c9d9fc8e7da9be59b5fad6ddb3e1510146a4"
       },
       {
@@ -3160,9 +3160,9 @@
     "seed": 17,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-V/CASE03-Turnex/Original_Requests/CASE03-R1-P3.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-V/CASE03-Turnex/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-V/CASE03-Turnex/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-V/CASE03-Turnex/CASE03-R1-P3.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE03-Turnex/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -3203,7 +3203,7 @@
         "part": 6,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-V/CASE03-Turnex/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE03-Turnex/AUTHOR_BRIEF.md",
         "sha256": "6fd113198510aa4c6ee044c3b08cc58d69151dda21f7c58cbe2f51bc377c72c8"
       },
       {
@@ -3258,9 +3258,9 @@
     "seed": 29,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-V/CASE03-Turnex/Original_Requests/CASE03-R2-P2.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-V/CASE03-Turnex/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-V/CASE03-Turnex/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-V/CASE03-Turnex/CASE03-R2-P2.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE03-Turnex/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -3301,7 +3301,7 @@
         "part": 6,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-V/CASE03-Turnex/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE03-Turnex/AUTHOR_BRIEF.md",
         "sha256": "6fd113198510aa4c6ee044c3b08cc58d69151dda21f7c58cbe2f51bc377c72c8"
       },
       {
@@ -3356,9 +3356,9 @@
     "seed": 43,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-V/CASE03-Turnex/Original_Requests/CASE03-R3-P1.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-V/CASE03-Turnex/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-V/CASE03-Turnex/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-V/CASE03-Turnex/CASE03-R3-P1.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE03-Turnex/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -3399,7 +3399,7 @@
         "part": 6,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-V/CASE03-Turnex/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE03-Turnex/AUTHOR_BRIEF.md",
         "sha256": "6fd113198510aa4c6ee044c3b08cc58d69151dda21f7c58cbe2f51bc377c72c8"
       },
       {
@@ -3454,9 +3454,9 @@
     "seed": 17,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-V/CASE05-DAEMON/Original_Requests/CASE05-R1-P2.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-V/CASE05-DAEMON/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-V/CASE05-DAEMON/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-V/CASE05-DAEMON/CASE05-R1-P2.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE05-DAEMON/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -3518,7 +3518,7 @@
         "part": 9,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-V/CASE05-DAEMON/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE05-DAEMON/AUTHOR_BRIEF.md",
         "sha256": "a311218ad0d9f5b7ccb3fdee477c9e881d4a3cd10508339bb35be01d4a53c685"
       },
       {
@@ -3573,9 +3573,9 @@
     "seed": 29,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-V/CASE05-DAEMON/Original_Requests/CASE05-R2-P1.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-V/CASE05-DAEMON/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-V/CASE05-DAEMON/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-V/CASE05-DAEMON/CASE05-R2-P1.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE05-DAEMON/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -3637,7 +3637,7 @@
         "part": 9,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-V/CASE05-DAEMON/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE05-DAEMON/AUTHOR_BRIEF.md",
         "sha256": "a311218ad0d9f5b7ccb3fdee477c9e881d4a3cd10508339bb35be01d4a53c685"
       },
       {
@@ -3692,9 +3692,9 @@
     "seed": 43,
     "status": "INTERRUPTED_NO_RESPONSE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-V/CASE05-DAEMON/Original_Requests/CASE05-R3-P4.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-V/CASE05-DAEMON/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-V/CASE05-DAEMON/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-V/CASE05-DAEMON/CASE05-R3-P4.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE05-DAEMON/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -3756,7 +3756,7 @@
         "part": 9,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-V/CASE05-DAEMON/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE05-DAEMON/AUTHOR_BRIEF.md",
         "sha256": "a311218ad0d9f5b7ccb3fdee477c9e881d4a3cd10508339bb35be01d4a53c685"
       },
       {
@@ -3811,9 +3811,9 @@
     "seed": 17,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-V/CASE06-Checkbox/Original_Requests/CASE06-R1-P1.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-V/CASE06-Checkbox/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-V/CASE06-Checkbox/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-V/CASE06-Checkbox/CASE06-R1-P1.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE06-Checkbox/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -3833,7 +3833,7 @@
         "part": 3,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-V/CASE06-Checkbox/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE06-Checkbox/AUTHOR_BRIEF.md",
         "sha256": "e380de9c360b59a0f0088a494896f252191bb02517df7b7edd46de307fcbf305"
       },
       {
@@ -3888,9 +3888,9 @@
     "seed": 29,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-V/CASE06-Checkbox/Original_Requests/CASE06-R2-P4.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-V/CASE06-Checkbox/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-V/CASE06-Checkbox/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-V/CASE06-Checkbox/CASE06-R2-P4.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE06-Checkbox/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -3910,7 +3910,7 @@
         "part": 3,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-V/CASE06-Checkbox/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE06-Checkbox/AUTHOR_BRIEF.md",
         "sha256": "e380de9c360b59a0f0088a494896f252191bb02517df7b7edd46de307fcbf305"
       },
       {
@@ -3965,9 +3965,9 @@
     "seed": 43,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-V/CASE06-Checkbox/Original_Requests/CASE06-R3-P3.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-V/CASE06-Checkbox/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-V/CASE06-Checkbox/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-V/CASE06-Checkbox/CASE06-R3-P3.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE06-Checkbox/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -3987,7 +3987,7 @@
         "part": 3,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-V/CASE06-Checkbox/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE06-Checkbox/AUTHOR_BRIEF.md",
         "sha256": "e380de9c360b59a0f0088a494896f252191bb02517df7b7edd46de307fcbf305"
       },
       {
@@ -4042,9 +4042,9 @@
     "seed": 17,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-V/CASE13-Railbench/Original_Requests/CASE13-R1-P4.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-V/CASE13-Railbench/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-V/CASE13-Railbench/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-V/CASE13-Railbench/CASE13-R1-P4.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE13-Railbench/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -4113,7 +4113,7 @@
         "part": 10,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-V/CASE13-Railbench/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE13-Railbench/AUTHOR_BRIEF.md",
         "sha256": "d038cca44136259dc21cd112f99c8d5854b8d530cfc7185f902e2b80b42405c8"
       },
       {
@@ -4196,9 +4196,9 @@
     "seed": 29,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-V/CASE13-Railbench/Original_Requests/CASE13-R2-P3.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-V/CASE13-Railbench/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-V/CASE13-Railbench/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-V/CASE13-Railbench/CASE13-R2-P3.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE13-Railbench/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -4267,7 +4267,7 @@
         "part": 10,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-V/CASE13-Railbench/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE13-Railbench/AUTHOR_BRIEF.md",
         "sha256": "d038cca44136259dc21cd112f99c8d5854b8d530cfc7185f902e2b80b42405c8"
       },
       {
@@ -4350,9 +4350,9 @@
     "seed": 43,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-V/CASE13-Railbench/Original_Requests/CASE13-R3-P2.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-V/CASE13-Railbench/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-V/CASE13-Railbench/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-V/CASE13-Railbench/CASE13-R3-P2.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE13-Railbench/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -4421,7 +4421,7 @@
         "part": 10,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-V/CASE13-Railbench/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE13-Railbench/AUTHOR_BRIEF.md",
         "sha256": "d038cca44136259dc21cd112f99c8d5854b8d530cfc7185f902e2b80b42405c8"
       },
       {
@@ -4504,9 +4504,9 @@
     "seed": 17,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-V/CASE14-Aiven/Original_Requests/CASE14-R1-P3.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-V/CASE14-Aiven/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-V/CASE14-Aiven/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-V/CASE14-Aiven/CASE14-R1-P3.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE14-Aiven/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -4533,7 +4533,7 @@
         "part": 4,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-V/CASE14-Aiven/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE14-Aiven/AUTHOR_BRIEF.md",
         "sha256": "6e61f55d2773172cde1c9e8c854e9ceb99bf96fb1cf4ecce95d356ec547e0520"
       },
       {
@@ -4588,9 +4588,9 @@
     "seed": 29,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-V/CASE14-Aiven/Original_Requests/CASE14-R2-P2.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-V/CASE14-Aiven/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-V/CASE14-Aiven/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-V/CASE14-Aiven/CASE14-R2-P2.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE14-Aiven/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -4617,7 +4617,7 @@
         "part": 4,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-V/CASE14-Aiven/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE14-Aiven/AUTHOR_BRIEF.md",
         "sha256": "6e61f55d2773172cde1c9e8c854e9ceb99bf96fb1cf4ecce95d356ec547e0520"
       },
       {
@@ -4672,9 +4672,9 @@
     "seed": 43,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-V/CASE14-Aiven/Original_Requests/CASE14-R3-P1.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-V/CASE14-Aiven/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-V/CASE14-Aiven/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-V/CASE14-Aiven/CASE14-R3-P1.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE14-Aiven/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -4701,7 +4701,7 @@
         "part": 4,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-V/CASE14-Aiven/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE14-Aiven/AUTHOR_BRIEF.md",
         "sha256": "6e61f55d2773172cde1c9e8c854e9ceb99bf96fb1cf4ecce95d356ec547e0520"
       },
       {
@@ -4756,9 +4756,9 @@
     "seed": 17,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-V/CASE15-Gamers/Original_Requests/CASE15-R1-P2.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-V/CASE15-Gamers/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-V/CASE15-Gamers/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-V/CASE15-Gamers/CASE15-R1-P2.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE15-Gamers/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -4792,7 +4792,7 @@
         "part": 5,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-V/CASE15-Gamers/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE15-Gamers/AUTHOR_BRIEF.md",
         "sha256": "fad510bd8870c57a8f5421212a864881d67782e447b08154b521b82c82b90b1a"
       },
       {
@@ -4847,9 +4847,9 @@
     "seed": 29,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-V/CASE15-Gamers/Original_Requests/CASE15-R2-P1.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-V/CASE15-Gamers/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-V/CASE15-Gamers/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-V/CASE15-Gamers/CASE15-R2-P1.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE15-Gamers/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -4883,7 +4883,7 @@
         "part": 5,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-V/CASE15-Gamers/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE15-Gamers/AUTHOR_BRIEF.md",
         "sha256": "fad510bd8870c57a8f5421212a864881d67782e447b08154b521b82c82b90b1a"
       },
       {
@@ -4938,9 +4938,9 @@
     "seed": 43,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-V/CASE15-Gamers/Original_Requests/CASE15-R3-P4.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-V/CASE15-Gamers/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-V/CASE15-Gamers/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-V/CASE15-Gamers/CASE15-R3-P4.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE15-Gamers/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -4974,7 +4974,7 @@
         "part": 5,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-V/CASE15-Gamers/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE15-Gamers/AUTHOR_BRIEF.md",
         "sha256": "fad510bd8870c57a8f5421212a864881d67782e447b08154b521b82c82b90b1a"
       },
       {
@@ -5029,9 +5029,9 @@
     "seed": 17,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-V/CASE16-NOMAD/Original_Requests/CASE16-R1-P1.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-V/CASE16-NOMAD/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-V/CASE16-NOMAD/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-V/CASE16-NOMAD/CASE16-R1-P1.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE16-NOMAD/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -5072,7 +5072,7 @@
         "part": 6,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-V/CASE16-NOMAD/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE16-NOMAD/AUTHOR_BRIEF.md",
         "sha256": "1242766ef53166cd81a67730c8cb6c08ec6aab14a4885abd0f32b176e15aa15c"
       },
       {
@@ -5141,9 +5141,9 @@
     "seed": 29,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-V/CASE16-NOMAD/Original_Requests/CASE16-R2-P4.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-V/CASE16-NOMAD/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-V/CASE16-NOMAD/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-V/CASE16-NOMAD/CASE16-R2-P4.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE16-NOMAD/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -5184,7 +5184,7 @@
         "part": 6,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-V/CASE16-NOMAD/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE16-NOMAD/AUTHOR_BRIEF.md",
         "sha256": "1242766ef53166cd81a67730c8cb6c08ec6aab14a4885abd0f32b176e15aa15c"
       },
       {
@@ -5253,9 +5253,9 @@
     "seed": 43,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-V/CASE16-NOMAD/Original_Requests/CASE16-R3-P3.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-V/CASE16-NOMAD/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-V/CASE16-NOMAD/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-V/CASE16-NOMAD/CASE16-R3-P3.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE16-NOMAD/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -5296,7 +5296,7 @@
         "part": 6,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-V/CASE16-NOMAD/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE16-NOMAD/AUTHOR_BRIEF.md",
         "sha256": "1242766ef53166cd81a67730c8cb6c08ec6aab14a4885abd0f32b176e15aa15c"
       },
       {
@@ -5365,9 +5365,9 @@
     "seed": 17,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-V/CASE17-Sambee/Original_Requests/CASE17-R1-P4.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-V/CASE17-Sambee/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-V/CASE17-Sambee/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-V/CASE17-Sambee/CASE17-R1-P4.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE17-Sambee/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -5394,7 +5394,7 @@
         "part": 4,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-V/CASE17-Sambee/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE17-Sambee/AUTHOR_BRIEF.md",
         "sha256": "2e0edb9d759f7895caa206b128b5c9d9fc8e7da9be59b5fad6ddb3e1510146a4"
       },
       {
@@ -5456,9 +5456,9 @@
     "seed": 29,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-V/CASE17-Sambee/Original_Requests/CASE17-R2-P3.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-V/CASE17-Sambee/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-V/CASE17-Sambee/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-V/CASE17-Sambee/CASE17-R2-P3.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE17-Sambee/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -5485,7 +5485,7 @@
         "part": 4,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-V/CASE17-Sambee/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE17-Sambee/AUTHOR_BRIEF.md",
         "sha256": "2e0edb9d759f7895caa206b128b5c9d9fc8e7da9be59b5fad6ddb3e1510146a4"
       },
       {
@@ -5547,9 +5547,9 @@
     "seed": 43,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C1-V/CASE17-Sambee/Original_Requests/CASE17-R3-P2.json",
-    "system_instructions_path": "02_Evidence_Packages/C1-V/CASE17-Sambee/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C1-V/CASE17-Sambee/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C1-V/CASE17-Sambee/CASE17-R3-P2.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE17-Sambee/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -5576,7 +5576,7 @@
         "part": 4,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C1-V/CASE17-Sambee/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE17-Sambee/AUTHOR_BRIEF.md",
         "sha256": "2e0edb9d759f7895caa206b128b5c9d9fc8e7da9be59b5fad6ddb3e1510146a4"
       },
       {
@@ -5638,9 +5638,9 @@
     "seed": 17,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C2/CASE03-Turnex/Original_Requests/CASE03-R1-P4.json",
-    "system_instructions_path": "02_Evidence_Packages/C2/CASE03-Turnex/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C2/CASE03-Turnex/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C2/CASE03-Turnex/CASE03-R1-P4.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE03-Turnex/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -5681,7 +5681,7 @@
         "part": 6,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C2/CASE03-Turnex/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE03-Turnex/AUTHOR_BRIEF.md",
         "sha256": "6fd113198510aa4c6ee044c3b08cc58d69151dda21f7c58cbe2f51bc377c72c8"
       },
       {
@@ -5708,9 +5708,9 @@
     "seed": 29,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C2/CASE03-Turnex/Original_Requests/CASE03-R2-P3.json",
-    "system_instructions_path": "02_Evidence_Packages/C2/CASE03-Turnex/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C2/CASE03-Turnex/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C2/CASE03-Turnex/CASE03-R2-P3.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE03-Turnex/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -5751,7 +5751,7 @@
         "part": 6,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C2/CASE03-Turnex/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE03-Turnex/AUTHOR_BRIEF.md",
         "sha256": "6fd113198510aa4c6ee044c3b08cc58d69151dda21f7c58cbe2f51bc377c72c8"
       },
       {
@@ -5778,9 +5778,9 @@
     "seed": 43,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C2/CASE03-Turnex/Original_Requests/CASE03-R3-P2.json",
-    "system_instructions_path": "02_Evidence_Packages/C2/CASE03-Turnex/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C2/CASE03-Turnex/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C2/CASE03-Turnex/CASE03-R3-P2.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE03-Turnex/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -5821,7 +5821,7 @@
         "part": 6,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C2/CASE03-Turnex/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE03-Turnex/AUTHOR_BRIEF.md",
         "sha256": "6fd113198510aa4c6ee044c3b08cc58d69151dda21f7c58cbe2f51bc377c72c8"
       },
       {
@@ -5908,9 +5908,9 @@
     "seed": 17,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C2/CASE06-Checkbox/Original_Requests/CASE06-R1-P2.json",
-    "system_instructions_path": "02_Evidence_Packages/C2/CASE06-Checkbox/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C2/CASE06-Checkbox/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C2/CASE06-Checkbox/CASE06-R1-P2.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE06-Checkbox/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -5930,7 +5930,7 @@
         "part": 3,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C2/CASE06-Checkbox/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE06-Checkbox/AUTHOR_BRIEF.md",
         "sha256": "e380de9c360b59a0f0088a494896f252191bb02517df7b7edd46de307fcbf305"
       },
       {
@@ -5957,9 +5957,9 @@
     "seed": 29,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C2/CASE06-Checkbox/Original_Requests/CASE06-R2-P1.json",
-    "system_instructions_path": "02_Evidence_Packages/C2/CASE06-Checkbox/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C2/CASE06-Checkbox/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C2/CASE06-Checkbox/CASE06-R2-P1.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE06-Checkbox/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -5979,7 +5979,7 @@
         "part": 3,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C2/CASE06-Checkbox/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE06-Checkbox/AUTHOR_BRIEF.md",
         "sha256": "e380de9c360b59a0f0088a494896f252191bb02517df7b7edd46de307fcbf305"
       },
       {
@@ -6006,9 +6006,9 @@
     "seed": 43,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C2/CASE06-Checkbox/Original_Requests/CASE06-R3-P4.json",
-    "system_instructions_path": "02_Evidence_Packages/C2/CASE06-Checkbox/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C2/CASE06-Checkbox/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C2/CASE06-Checkbox/CASE06-R3-P4.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE06-Checkbox/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -6028,7 +6028,7 @@
         "part": 3,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C2/CASE06-Checkbox/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE06-Checkbox/AUTHOR_BRIEF.md",
         "sha256": "e380de9c360b59a0f0088a494896f252191bb02517df7b7edd46de307fcbf305"
       },
       {
@@ -6115,9 +6115,9 @@
     "seed": 17,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C2/CASE14-Aiven/Original_Requests/CASE14-R1-P4.json",
-    "system_instructions_path": "02_Evidence_Packages/C2/CASE14-Aiven/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C2/CASE14-Aiven/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C2/CASE14-Aiven/CASE14-R1-P4.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE14-Aiven/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -6144,7 +6144,7 @@
         "part": 4,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C2/CASE14-Aiven/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE14-Aiven/AUTHOR_BRIEF.md",
         "sha256": "6e61f55d2773172cde1c9e8c854e9ceb99bf96fb1cf4ecce95d356ec547e0520"
       },
       {
@@ -6171,9 +6171,9 @@
     "seed": 29,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C2/CASE14-Aiven/Original_Requests/CASE14-R2-P3.json",
-    "system_instructions_path": "02_Evidence_Packages/C2/CASE14-Aiven/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C2/CASE14-Aiven/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C2/CASE14-Aiven/CASE14-R2-P3.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE14-Aiven/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -6200,7 +6200,7 @@
         "part": 4,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C2/CASE14-Aiven/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE14-Aiven/AUTHOR_BRIEF.md",
         "sha256": "6e61f55d2773172cde1c9e8c854e9ceb99bf96fb1cf4ecce95d356ec547e0520"
       },
       {
@@ -6227,9 +6227,9 @@
     "seed": 43,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C2/CASE14-Aiven/Original_Requests/CASE14-R3-P2.json",
-    "system_instructions_path": "02_Evidence_Packages/C2/CASE14-Aiven/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C2/CASE14-Aiven/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C2/CASE14-Aiven/CASE14-R3-P2.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE14-Aiven/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -6256,7 +6256,7 @@
         "part": 4,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C2/CASE14-Aiven/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE14-Aiven/AUTHOR_BRIEF.md",
         "sha256": "6e61f55d2773172cde1c9e8c854e9ceb99bf96fb1cf4ecce95d356ec547e0520"
       },
       {
@@ -6343,9 +6343,9 @@
     "seed": 17,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C2/CASE16-NOMAD/Original_Requests/CASE16-R1-P2.json",
-    "system_instructions_path": "02_Evidence_Packages/C2/CASE16-NOMAD/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C2/CASE16-NOMAD/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C2/CASE16-NOMAD/CASE16-R1-P2.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE16-NOMAD/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -6386,7 +6386,7 @@
         "part": 6,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C2/CASE16-NOMAD/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE16-NOMAD/AUTHOR_BRIEF.md",
         "sha256": "1242766ef53166cd81a67730c8cb6c08ec6aab14a4885abd0f32b176e15aa15c"
       },
       {
@@ -6413,9 +6413,9 @@
     "seed": 29,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C2/CASE16-NOMAD/Original_Requests/CASE16-R2-P1.json",
-    "system_instructions_path": "02_Evidence_Packages/C2/CASE16-NOMAD/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C2/CASE16-NOMAD/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C2/CASE16-NOMAD/CASE16-R2-P1.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE16-NOMAD/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -6456,7 +6456,7 @@
         "part": 6,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C2/CASE16-NOMAD/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE16-NOMAD/AUTHOR_BRIEF.md",
         "sha256": "1242766ef53166cd81a67730c8cb6c08ec6aab14a4885abd0f32b176e15aa15c"
       },
       {
@@ -6483,9 +6483,9 @@
     "seed": 43,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C2/CASE16-NOMAD/Original_Requests/CASE16-R3-P4.json",
-    "system_instructions_path": "02_Evidence_Packages/C2/CASE16-NOMAD/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C2/CASE16-NOMAD/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C2/CASE16-NOMAD/CASE16-R3-P4.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE16-NOMAD/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -6526,7 +6526,7 @@
         "part": 6,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C2/CASE16-NOMAD/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE16-NOMAD/AUTHOR_BRIEF.md",
         "sha256": "1242766ef53166cd81a67730c8cb6c08ec6aab14a4885abd0f32b176e15aa15c"
       },
       {
@@ -6553,9 +6553,9 @@
     "seed": 17,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C2/CASE17-Sambee/Original_Requests/CASE17-R1-P1.json",
-    "system_instructions_path": "02_Evidence_Packages/C2/CASE17-Sambee/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C2/CASE17-Sambee/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C2/CASE17-Sambee/CASE17-R1-P1.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE17-Sambee/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -6582,7 +6582,7 @@
         "part": 4,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C2/CASE17-Sambee/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE17-Sambee/AUTHOR_BRIEF.md",
         "sha256": "2e0edb9d759f7895caa206b128b5c9d9fc8e7da9be59b5fad6ddb3e1510146a4"
       },
       {
@@ -6609,9 +6609,9 @@
     "seed": 29,
     "status": "COMPLETE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C2/CASE17-Sambee/Original_Requests/CASE17-R2-P4.json",
-    "system_instructions_path": "02_Evidence_Packages/C2/CASE17-Sambee/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C2/CASE17-Sambee/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C2/CASE17-Sambee/CASE17-R2-P4.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE17-Sambee/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -6638,7 +6638,7 @@
         "part": 4,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C2/CASE17-Sambee/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE17-Sambee/AUTHOR_BRIEF.md",
         "sha256": "2e0edb9d759f7895caa206b128b5c9d9fc8e7da9be59b5fad6ddb3e1510146a4"
       },
       {
@@ -6665,9 +6665,9 @@
     "seed": 43,
     "status": "INTERRUPTED_NO_RESPONSE",
     "preparation_gap": null,
-    "request_path": "02_Evidence_Packages/C2/CASE17-Sambee/Original_Requests/CASE17-R3-P3.json",
-    "system_instructions_path": "02_Evidence_Packages/C2/CASE17-Sambee/Instructions/system.txt",
-    "test_question_and_instructions_path": "02_Evidence_Packages/C2/CASE17-Sambee/Instructions/AUTHOR_BRIEF.md",
+    "request_path": "02_Evidence_Packages/C2/CASE17-Sambee/CASE17-R3-P3.json",
+    "system_instructions_path": "02_Evidence_Packages/Shared_System_Instruction.txt",
+    "test_question_and_instructions_path": "02_Evidence_Packages/Common_By_Repository/CASE17-Sambee/AUTHOR_BRIEF.md",
     "request_parts_in_order": [
       {
         "part": 1,
@@ -6694,7 +6694,7 @@
         "part": 4,
         "role": "Test question and case instructions",
         "request_label": "AUTHOR_BRIEF.md",
-        "path": "02_Evidence_Packages/C2/CASE17-Sambee/Instructions/AUTHOR_BRIEF.md",
+        "path": "02_Evidence_Packages/Common_By_Repository/CASE17-Sambee/AUTHOR_BRIEF.md",
         "sha256": "2e0edb9d759f7895caa206b128b5c9d9fc8e7da9be59b5fad6ddb3e1510146a4"
       },
       {

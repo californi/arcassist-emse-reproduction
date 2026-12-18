@@ -10,8 +10,8 @@ Compare this repository across conditions — [C0](../../C0/CASE03-Turnex/INDEX.
 
 ## Question, sources and instructions
 
-- [Exact test question and case instructions](../../../02_Evidence_Packages/C1-V/CASE03-Turnex/Instructions/AUTHOR_BRIEF.md)
-- [Exact system instruction](../../../02_Evidence_Packages/C1-V/CASE03-Turnex/Instructions/system.txt)
+- [Exact test question and case instructions](../../../02_Evidence_Packages/Common_By_Repository/CASE03-Turnex/AUTHOR_BRIEF.md)
+- [Exact system instruction](../../../02_Evidence_Packages/Shared_System_Instruction.txt)
 
 The table follows the user message in the original request. Whole files and selected-line extracts retain the supplied filenames and repository line references.
 
@@ -22,7 +22,7 @@ The table follows the user message in the original request. Whole files and sele
 | 3 | Test file | [DatabaseSeedersTest.php](../../../02_Evidence_Packages/Common_By_Repository/CASE03-Turnex/common/tests/Feature/Seeders/DatabaseSeedersTest.php) |
 | 4 | Other supplied file | [LICENSE](../../../02_Evidence_Packages/Common_By_Repository/CASE03-Turnex/common/LICENSE) |
 | 5 | Other supplied file | [README.md](../../../02_Evidence_Packages/Common_By_Repository/CASE03-Turnex/common/README.md) |
-| 6 | Test question and case instructions | [AUTHOR_BRIEF.md](../../../02_Evidence_Packages/C1-V/CASE03-Turnex/Instructions/AUTHOR_BRIEF.md) |
+| 6 | Test question and case instructions | [AUTHOR_BRIEF.md](../../../02_Evidence_Packages/Common_By_Repository/CASE03-Turnex/AUTHOR_BRIEF.md) |
 | 7 | Visual overview | [image-07.png](../../../05_Supplementary_Evidence/C1-V_Visual_Inputs/CASE03-Turnex/image-07.png) |
 | 8 | Visual detail 1 | [image-08.png](../../../05_Supplementary_Evidence/C1-V_Visual_Inputs/CASE03-Turnex/image-08.png) |
 | 9 | Visual detail 2 | [image-09.png](../../../05_Supplementary_Evidence/C1-V_Visual_Inputs/CASE03-Turnex/image-09.png) |
@@ -33,9 +33,9 @@ The table follows the user message in the original request. Whole files and sele
 
 | Round | Position | Exact request | Original response |
 |---:|---|---|---|
-| 1 | `CASE03-R1-P3` | [JSON request](../../../02_Evidence_Packages/C1-V/CASE03-Turnex/Original_Requests/CASE03-R1-P3.json) | [CASE03-C1-V](CASE03-C1-V.txt) |
-| 2 | `CASE03-R2-P2` | [JSON request](../../../02_Evidence_Packages/C1-V/CASE03-Turnex/Original_Requests/CASE03-R2-P2.json) | [CASE03-C1-V](CASE03-C1-V.txt) |
-| 3 | `CASE03-R3-P1` | [JSON request](../../../02_Evidence_Packages/C1-V/CASE03-Turnex/Original_Requests/CASE03-R3-P1.json) | [CASE03-C1-V](CASE03-C1-V.txt) |
+| 1 | `CASE03-R1-P3` | [JSON request](../../../02_Evidence_Packages/C1-V/CASE03-Turnex/CASE03-R1-P3.json) | [CASE03-C1-V](CASE03-C1-V.txt) |
+| 2 | `CASE03-R2-P2` | [JSON request](../../../02_Evidence_Packages/C1-V/CASE03-Turnex/CASE03-R2-P2.json) | [CASE03-C1-V](CASE03-C1-V.txt) |
+| 3 | `CASE03-R3-P1` | [JSON request](../../../02_Evidence_Packages/C1-V/CASE03-Turnex/CASE03-R3-P1.json) | [CASE03-C1-V](CASE03-C1-V.txt) |
 
 Identical complete responses link to a single archived text. The request files preserve each round's settings.
 

@@ -10,8 +10,8 @@ Compare this repository across conditions — [C0](../../C0/CASE13-Railbench/IND
 
 ## Question, sources and instructions
 
-- [Exact test question and case instructions](../../../02_Evidence_Packages/C1-V/CASE13-Railbench/Instructions/AUTHOR_BRIEF.md)
-- [Exact system instruction](../../../02_Evidence_Packages/C1-V/CASE13-Railbench/Instructions/system.txt)
+- [Exact test question and case instructions](../../../02_Evidence_Packages/Common_By_Repository/CASE13-Railbench/AUTHOR_BRIEF.md)
+- [Exact system instruction](../../../02_Evidence_Packages/Shared_System_Instruction.txt)
 
 The table follows the user message in the original request. Whole files and selected-line extracts retain the supplied filenames and repository line references.
 
@@ -26,7 +26,7 @@ The table follows the user message in the original request. Whole files and sele
 | 7 | Implementation | [catalog.ts.selected-lines.json](../../../02_Evidence_Packages/Common_By_Repository/CASE13-Railbench/common/src/catalog/catalog.ts.selected-lines.json) |
 | 8 | Implementation | [types.ts.selected-lines.json](../../../02_Evidence_Packages/Common_By_Repository/CASE13-Railbench/common/src/core/types.ts.selected-lines.json) |
 | 9 | Implementation | [generic-streets-h0.ts](../../../02_Evidence_Packages/Common_By_Repository/CASE13-Railbench/common/src/catalog/systems/generic-streets-h0.ts) |
-| 10 | Test question and case instructions | [AUTHOR_BRIEF.md](../../../02_Evidence_Packages/C1-V/CASE13-Railbench/Instructions/AUTHOR_BRIEF.md) |
+| 10 | Test question and case instructions | [AUTHOR_BRIEF.md](../../../02_Evidence_Packages/Common_By_Repository/CASE13-Railbench/AUTHOR_BRIEF.md) |
 | 11 | Visual overview | [image-11.png](../../../05_Supplementary_Evidence/C1-V_Visual_Inputs/CASE13-Railbench/image-11.png) |
 | 12 | Visual detail 1 | [image-12.png](../../../05_Supplementary_Evidence/C1-V_Visual_Inputs/CASE13-Railbench/image-12.png) |
 | 13 | Visual detail 2 | [image-13.png](../../../05_Supplementary_Evidence/C1-V_Visual_Inputs/CASE13-Railbench/image-13.png) |
@@ -41,9 +41,9 @@ The table follows the user message in the original request. Whole files and sele
 
 | Round | Position | Exact request | Original response |
 |---:|---|---|---|
-| 1 | `CASE13-R1-P4` | [JSON request](../../../02_Evidence_Packages/C1-V/CASE13-Railbench/Original_Requests/CASE13-R1-P4.json) | [CASE13-C1-V](CASE13-C1-V.txt) |
-| 2 | `CASE13-R2-P3` | [JSON request](../../../02_Evidence_Packages/C1-V/CASE13-Railbench/Original_Requests/CASE13-R2-P3.json) | [CASE13-C1-V](CASE13-C1-V.txt) |
-| 3 | `CASE13-R3-P2` | [JSON request](../../../02_Evidence_Packages/C1-V/CASE13-Railbench/Original_Requests/CASE13-R3-P2.json) | [CASE13-C1-V](CASE13-C1-V.txt) |
+| 1 | `CASE13-R1-P4` | [JSON request](../../../02_Evidence_Packages/C1-V/CASE13-Railbench/CASE13-R1-P4.json) | [CASE13-C1-V](CASE13-C1-V.txt) |
+| 2 | `CASE13-R2-P3` | [JSON request](../../../02_Evidence_Packages/C1-V/CASE13-Railbench/CASE13-R2-P3.json) | [CASE13-C1-V](CASE13-C1-V.txt) |
+| 3 | `CASE13-R3-P2` | [JSON request](../../../02_Evidence_Packages/C1-V/CASE13-Railbench/CASE13-R3-P2.json) | [CASE13-C1-V](CASE13-C1-V.txt) |
 
 Identical complete responses link to a single archived text. The request files preserve each round's settings.
 

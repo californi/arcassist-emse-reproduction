@@ -10,8 +10,8 @@ Compare this repository across conditions — [C0](../../C0/CASE16-NOMAD/INDEX.m
 
 ## Question, sources and instructions
 
-- [Exact test question and case instructions](../../../02_Evidence_Packages/C2/CASE16-NOMAD/Instructions/AUTHOR_BRIEF.md)
-- [Exact system instruction](../../../02_Evidence_Packages/C2/CASE16-NOMAD/Instructions/system.txt)
+- [Exact test question and case instructions](../../../02_Evidence_Packages/Common_By_Repository/CASE16-NOMAD/AUTHOR_BRIEF.md)
+- [Exact system instruction](../../../02_Evidence_Packages/Shared_System_Instruction.txt)
 
 The table follows the user message in the original request. Whole files and selected-line extracts retain the supplied filenames and repository line references.
 
@@ -22,16 +22,16 @@ The table follows the user message in the original request. Whole files and sele
 | 3 | Other supplied file | [LICENSE](../../../02_Evidence_Packages/Common_By_Repository/CASE16-NOMAD/common/LICENSE) |
 | 4 | Other supplied file | [README.md](../../../02_Evidence_Packages/Common_By_Repository/CASE16-NOMAD/common/README.md) |
 | 5 | Implementation | [general.py](../../../02_Evidence_Packages/Common_By_Repository/CASE16-NOMAD/common/simulationworkflowschema/general.py) |
-| 6 | Test question and case instructions | [AUTHOR_BRIEF.md](../../../02_Evidence_Packages/C2/CASE16-NOMAD/Instructions/AUTHOR_BRIEF.md) |
+| 6 | Test question and case instructions | [AUTHOR_BRIEF.md](../../../02_Evidence_Packages/Common_By_Repository/CASE16-NOMAD/AUTHOR_BRIEF.md) |
 | 7 | Architectural preparation | [ArcAssist-preparation.json](../../../05_Supplementary_Evidence/C2_Architectural_Preparations/CASE16-NOMAD/ArcAssist-preparation.json) |
 
 ## Original requests and responses
 
 | Round | Position | Exact request | Original response |
 |---:|---|---|---|
-| 1 | `CASE16-R1-P2` | [JSON request](../../../02_Evidence_Packages/C2/CASE16-NOMAD/Original_Requests/CASE16-R1-P2.json) | [CASE16-C2](CASE16-C2.txt) |
-| 2 | `CASE16-R2-P1` | [JSON request](../../../02_Evidence_Packages/C2/CASE16-NOMAD/Original_Requests/CASE16-R2-P1.json) | [CASE16-C2](CASE16-C2.txt) |
-| 3 | `CASE16-R3-P4` | [JSON request](../../../02_Evidence_Packages/C2/CASE16-NOMAD/Original_Requests/CASE16-R3-P4.json) | [CASE16-C2](CASE16-C2.txt) |
+| 1 | `CASE16-R1-P2` | [JSON request](../../../02_Evidence_Packages/C2/CASE16-NOMAD/CASE16-R1-P2.json) | [CASE16-C2](CASE16-C2.txt) |
+| 2 | `CASE16-R2-P1` | [JSON request](../../../02_Evidence_Packages/C2/CASE16-NOMAD/CASE16-R2-P1.json) | [CASE16-C2](CASE16-C2.txt) |
+| 3 | `CASE16-R3-P4` | [JSON request](../../../02_Evidence_Packages/C2/CASE16-NOMAD/CASE16-R3-P4.json) | [CASE16-C2](CASE16-C2.txt) |
 
 Identical complete responses link to a single archived text. The request files preserve each round's settings.
 

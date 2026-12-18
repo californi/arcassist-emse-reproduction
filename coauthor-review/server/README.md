@@ -1,6 +1,6 @@
 # Authenticated EMSE review service
 
-The public Pages entry links to this service’s sign-in page. The workbench, evidence, authenticated sessions and SQLite database are served from the private application. The original evidence remains in the private GitHub repository.
+The [public study page](https://californi.github.io/arcassist-emse-reproduction/coauthor-review/) provides the offline review portal and the artifact folders. This directory documents a separate authenticated service for deployments that need a shared SQLite database.
 
 ## Server configuration
 
@@ -13,7 +13,7 @@ python3 review_service.py --seed-database "$EMSE_DATABASE"
 gunicorn --bind 127.0.0.1:8765 'review_service:create_app()'
 ```
 
-Place the service behind an HTTPS reverse proxy that preserves the configured hostname. Check sign-in and archive access for both roles before setting the HTTPS origin in `docs/coauthor-review/portal-config.json`.
+Place the service behind an HTTPS reverse proxy that preserves the configured hostname. Check sign-in and archive access for both roles at the service’s `/login` endpoint.
 
 Bento can open the archived A records. Gustavo can record the independent B round and see A after closing B. The workspace generates individual reports and the combined HTML and CSV reports. Keep a backup of the live SQLite file on the server.
 

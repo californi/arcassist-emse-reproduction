@@ -1,0 +1,30 @@
+answer,codes,whole_answer_fidelity,answer_path,answer_lines_as_recorded,assessment_path
+CASE03-C0,C,1,docs/coauthor-review/01_Original_Answers/C0/CASE03-Turnex/CASE03-C0.txt,"[[19, 19], [25, 33]]",docs/coauthor-review/04_Individual_Assessments/C0/CASE03-Turnex/CASE03-C0.json
+CASE03-C1-T,C,0,docs/coauthor-review/01_Original_Answers/C1-T/CASE03-Turnex/CASE03-C1-T.txt,"[[21, 21], [32, 32], [51, 51]]",docs/coauthor-review/04_Individual_Assessments/C1-T/CASE03-Turnex/CASE03-C1-T.json
+CASE03-C1-V,P,1,docs/coauthor-review/01_Original_Answers/C1-V/CASE03-Turnex/CASE03-C1-V.txt,"[[6, 9], [15, 17], [20, 22], [27, 27]]",docs/coauthor-review/04_Individual_Assessments/C1-V/CASE03-Turnex/CASE03-C1-V.json
+CASE03-C2,E,0,docs/coauthor-review/01_Original_Answers/C2/CASE03-Turnex/CASE03-C2.txt,"[[39, 41], [53, 54]]",docs/coauthor-review/04_Individual_Assessments/C2/CASE03-Turnex/CASE03-C2.json
+CASE05-C0,SO,0,docs/coauthor-review/01_Original_Answers/C0/CASE05-DAEMON/CASE05-C0.txt,"[38, 45, 46, 47, 75]",docs/coauthor-review/04_Individual_Assessments/C0/CASE05-DAEMON/CASE05-C0.json
+CASE05-C1-T,P,1,docs/coauthor-review/01_Original_Answers/C1-T/CASE05-DAEMON/CASE05-C1-T.txt,"[1, 9, 17, 21, 32]",docs/coauthor-review/04_Individual_Assessments/C1-T/CASE05-DAEMON/CASE05-C1-T.json
+CASE05-C1-V,S,1,docs/coauthor-review/01_Original_Answers/C1-V/CASE05-DAEMON/CASE05-C1-V.txt,"[9, 12, 15]",docs/coauthor-review/04_Individual_Assessments/C1-V/CASE05-DAEMON/CASE05-C1-V.json
+CASE06-C0,ET,0,docs/coauthor-review/01_Original_Answers/C0/CASE06-Checkbox/CASE06-C0.txt,"[6, 8, 13, 19, 28]",docs/coauthor-review/04_Individual_Assessments/C0/CASE06-Checkbox/CASE06-C0.json
+CASE06-C1-T,OE,0,docs/coauthor-review/01_Original_Answers/C1-T/CASE06-Checkbox/CASE06-C1-T.txt,"[29, 30, 55, 69, 73, 78]",docs/coauthor-review/04_Individual_Assessments/C1-T/CASE06-Checkbox/CASE06-C1-T.json
+CASE06-C1-V,F,0,docs/coauthor-review/01_Original_Answers/C1-V/CASE06-Checkbox/CASE06-C1-V.txt,"[25, 32, 33, 34, 39, 40, 41, 46, 47, 49]",docs/coauthor-review/04_Individual_Assessments/C1-V/CASE06-Checkbox/CASE06-C1-V.json
+CASE06-C2,K,0,docs/coauthor-review/01_Original_Answers/C2/CASE06-Checkbox/CASE06-C2.txt,"[21, 23, 24, 30, 31, 35]",docs/coauthor-review/04_Individual_Assessments/C2/CASE06-Checkbox/CASE06-C2.json
+CASE13-C0,O,0,docs/coauthor-review/01_Original_Answers/C0/CASE13-Railbench/CASE13-C0.txt,"[18, 21, 27, 37, 61, 62, 63, 64]",docs/coauthor-review/04_Individual_Assessments/C0/CASE13-Railbench/CASE13-C0.json
+CASE13-C1-T,XT,0,docs/coauthor-review/01_Original_Answers/C1-T/CASE13-Railbench/CASE13-C1-T.txt,"[13, 21, 22, 27, 28, 36]",docs/coauthor-review/04_Individual_Assessments/C1-T/CASE13-Railbench/CASE13-C1-T.json
+CASE13-C1-V,TO,0,docs/coauthor-review/01_Original_Answers/C1-V/CASE13-Railbench/CASE13-C1-V.txt,"[26, 31, 32, 44, 49]",docs/coauthor-review/04_Individual_Assessments/C1-V/CASE13-Railbench/CASE13-C1-V.json
+CASE14-C0,X,0,docs/coauthor-review/01_Original_Answers/C0/CASE14-Aiven/CASE14-C0.txt,"[8, 10, 11, 24, 49]",docs/coauthor-review/04_Individual_Assessments/C0/CASE14-Aiven/CASE14-C0.json
+CASE14-C1-T,O,1,docs/coauthor-review/01_Original_Answers/C1-T/CASE14-Aiven/CASE14-C1-T.txt,"[15, 16, 30, 35, 38, 40]",docs/coauthor-review/04_Individual_Assessments/C1-T/CASE14-Aiven/CASE14-C1-T.json
+CASE14-C1-V,E,1,docs/coauthor-review/01_Original_Answers/C1-V/CASE14-Aiven/CASE14-C1-V.txt,"[14, 18, 19, 27, 31, 36]",docs/coauthor-review/04_Individual_Assessments/C1-V/CASE14-Aiven/CASE14-C1-V.json
+CASE14-C2,XO,0,docs/coauthor-review/01_Original_Answers/C2/CASE14-Aiven/CASE14-C2.txt,"[11, 16, 17, 21, 22, 36, 45]",docs/coauthor-review/04_Individual_Assessments/C2/CASE14-Aiven/CASE14-C2.json
+CASE15-C0,S,0,docs/coauthor-review/01_Original_Answers/C0/CASE15-Gamers/CASE15-C0.txt,"[21, 22, 24, 30, 31, 33, 34]",docs/coauthor-review/04_Individual_Assessments/C0/CASE15-Gamers/CASE15-C0.json
+CASE15-C1-T,C,0,docs/coauthor-review/01_Original_Answers/C1-T/CASE15-Gamers/CASE15-C1-T.txt,"[13, 20, 29, 31, 41, 42, 43]",docs/coauthor-review/04_Individual_Assessments/C1-T/CASE15-Gamers/CASE15-C1-T.json
+CASE15-C1-V,S,0,docs/coauthor-review/01_Original_Answers/C1-V/CASE15-Gamers/CASE15-C1-V.txt,"[11, 17, 21, 24, 25, 30]",docs/coauthor-review/04_Individual_Assessments/C1-V/CASE15-Gamers/CASE15-C1-V.json
+CASE16-C0,E,0,docs/coauthor-review/01_Original_Answers/C0/CASE16-NOMAD/CASE16-C0.txt,"[21, 24, 93, 94, 97, 98, 99, 103]",docs/coauthor-review/04_Individual_Assessments/C0/CASE16-NOMAD/CASE16-C0.json
+CASE16-C1-T,F,0,docs/coauthor-review/01_Original_Answers/C1-T/CASE16-NOMAD/CASE16-C1-T.txt,"[7, 23, 24, 28, 35]",docs/coauthor-review/04_Individual_Assessments/C1-T/CASE16-NOMAD/CASE16-C1-T.json
+CASE16-C1-V,FE,0,docs/coauthor-review/01_Original_Answers/C1-V/CASE16-NOMAD/CASE16-C1-V.txt,"[9, 10, 16, 17, 18, 33]",docs/coauthor-review/04_Individual_Assessments/C1-V/CASE16-NOMAD/CASE16-C1-V.json
+CASE16-C2,FC,0,docs/coauthor-review/01_Original_Answers/C2/CASE16-NOMAD/CASE16-C2.txt,"[10, 14, 15, 16, 19, 20]",docs/coauthor-review/04_Individual_Assessments/C2/CASE16-NOMAD/CASE16-C2.json
+CASE17-C0,SO,0,docs/coauthor-review/01_Original_Answers/C0/CASE17-Sambee/CASE17-C0.txt,"[25, 26, 32, 33, 40, 42]",docs/coauthor-review/04_Individual_Assessments/C0/CASE17-Sambee/CASE17-C0.json
+CASE17-C1-T,EC,0,docs/coauthor-review/01_Original_Answers/C1-T/CASE17-Sambee/CASE17-C1-T.txt,"[13, 15, 17, 21, 22, 26]",docs/coauthor-review/04_Individual_Assessments/C1-T/CASE17-Sambee/CASE17-C1-T.json
+CASE17-C1-V,OF,0,docs/coauthor-review/01_Original_Answers/C1-V/CASE17-Sambee/CASE17-C1-V.txt,"[7, 8, 9, 10, 11, 22, 30]",docs/coauthor-review/04_Individual_Assessments/C1-V/CASE17-Sambee/CASE17-C1-V.json
+CASE17-C2,O,0,docs/coauthor-review/01_Original_Answers/C2/CASE17-Sambee/CASE17-C2.txt,"[12, 17, 21, 24, 26, 30, 42]",docs/coauthor-review/04_Individual_Assessments/C2/CASE17-Sambee/CASE17-C2.json

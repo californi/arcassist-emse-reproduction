@@ -1,0 +1,12 @@
+C0,C1-T,items
+disagreement,match,3
+disagreement,unratable,3
+match,match,7
+match,omitted,1
+match,unratable,1
+omitted,match,9
+omitted,omitted,16
+omitted,unratable,5
+unratable,match,6
+unratable,omitted,1
+unratable,unratable,11

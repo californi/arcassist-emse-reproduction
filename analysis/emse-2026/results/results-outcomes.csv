@@ -1,0 +1,8 @@
+scope,condition,match,disagreement,unratable,omitted,total
+all,C0,9,6,18,30,63
+shared,C0,3,1,12,16,32
+all,C1-T,25,0,20,18,63
+shared,C1-T,14,0,10,8,32
+all,C1-V,20,0,19,24,63
+shared,C1-V,13,0,10,9,32
+shared,C2,5,0,14,13,32

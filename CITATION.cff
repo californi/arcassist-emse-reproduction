@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Please cite this reproduction package and identify the commit used."
 type: dataset
-title: "Why Should This Test Pass? An Empirical Study of AI-Assisted Test Oracle Interpretation — Data and numerical reproduction"
+title: "Why Should This Test Pass? An Empirical Study of LLM-Generated Test Explanations — Data and numerical reproduction"
 authors:
   - family-names: Siqueira
     given-names: Bento Rafael

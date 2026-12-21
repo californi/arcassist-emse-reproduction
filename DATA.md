@@ -1,5 +1,9 @@
 # Data dictionary and reproduction boundaries
 
+## Revised research-question analyses
+
+The [current output dictionary and paper crosswalk](analysis/emse-2026/README.md) define the units for revised Tables 5–10, link the item and case calculations, and document provisional AI-assisted annotations. The files below retain historical names and calculations.
+
 ## Units
 
 One row of [positions.csv](positions.csv) represents a scheduled combination of repository case, repetition and condition. A blank measurement indicates an unavailable answer. A measured zero is a result.

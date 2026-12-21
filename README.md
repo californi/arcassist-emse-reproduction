@@ -1,6 +1,6 @@
 # Why Should This Test Pass?
 
-**An Empirical Study of AI-Assisted Test Oracle Interpretation**
+**An Empirical Study of LLM-Generated Test Explanations**
 
 Bento Rafael Siqueira, Vanusa Rodrigues de Oliveira, Samira Santos da Silva, Diego Saqui, Gustavo Andrade do Vale and Heitor Augustus Xavier Costa
 
@@ -8,7 +8,13 @@ Federal University of Lavras, Brazil
 
 This package recalculates the numerical results of a study of AI-assisted answers about existing tests. It covers eight repository cases, four conditions and three rounds. The two calibration cases were kept separate. The [citation metadata](CITATION.cff) identify the authors of this revision. For a stable citation, include the commit you used.
 
-## Check the results
+## Research-question analyses for the revised paper
+
+The [Section 4 analysis guide](analysis/emse-2026/README.md) links each research question to its inputs, calculation and downloadable CSV. RQ1 covers paired agreement and citation changes. RQ2 examines whether these improvements coincide with fidelity and how much information the supplied material contains. RQ3 compares reasoning failure categories across conditions.
+
+From the repository root, run `python3 -B analysis/emse-2026/analyse.py --verify` to recalculate revised Tables 5–10 offline. The author list above preserves dataset credit. Consult the final manuscript for its author order.
+
+## Check the historical results
 
 Download the repository at the commit cited by the article or clone it and check out that commit. From the directory containing `positions.csv`, run the following command with Python 3.10 or later. No model, network connection, TeX installation or third-party Python package is required for the numerical checks.
 
@@ -24,7 +30,7 @@ The verifier checks the input digests, copies the inputs and scripts into a fres
 
 Each baseline included the test question, instructions and versioned sources. The runner paired complete answers from the same repository case and round. Nine scheduled C2 positions had no accepted input. Two calls ended without a recoverable answer.
 
-## Follow a result back to its inputs
+## Historical paper-to-output map
 
 | In the article | Reproduction files |
 |---|---|

@@ -1,0 +1,52 @@
+# Reproduce the revised EMSE research questions
+
+From the repository root, run with Python 3.10 or later. The first command writes the CSVs under `analysis/emse-2026/results/`. The second calculates them in an empty temporary directory and compares every row and column. Use `--output DIRECTORY` to generate a separate copy. The third command checks the historical inputs, tables and figure calculations.
+
+```sh
+python3 -B analysis/emse-2026/analyse.py
+python3 -B analysis/emse-2026/analyse.py --verify
+python3 -I -B verify.py
+```
+
+## Section 4 results
+
+| Question and manuscript label | Calculation and output |
+|---|---|
+| RQ1. How does evidence affect correctness and traceability? Table 5, `tab:results-contrasts` | Pair complete slots within case and round, then weight cases equally. The table improved agreement by 26.1 percentage points over baseline. Replacing text with images reduced it by 7.3 points. Adding the architectural description increased it by 6.7 points across five eligible cases. [Contrast means](results/results-contrasts.csv) and [per-case changes for Figure 3](results/case_contrasts.csv). |
+| RQ1. Which item outcomes changed? Table 6, `tab:results-outcomes` | Pool one judgment per focal item per distinct answer. Of 18 new matches with text, nine had been omitted, six unratable and three explicitly wrong. Two previous matches were lost. [All cases and shared five](results/results-outcomes.csv) and [baseline-to-text transition counts](results/item_transitions.csv). |
+| RQ2. Does better traceability or agreement coincide with higher fidelity? Table 7, `tab:results-fidelity-changes` | Among five cases gaining citation coverage with text, one gained fidelity. Among seven gaining overall agreement, two gained fidelity. Compute both changes within the same case. [All four measures and three contrasts](results/results-fidelity-changes.csv). |
+| RQ2. How does fidelity vary with citation precision? Table 8, `tab:results-fidelity` | Group each distinct answer by its best citation. Seven of nine answers with an exact citation had a central reasoning error (fidelity 0). [Traceability and fidelity distributions](results/results-fidelity.csv). |
+| RQ2. How much information did the evidence supply? Table 9, `tab:results-overlap` | Use provisional labels to group focal items. Directly supplied items accounted for 16 of 18 gains with text, or 12 of 13 after removing Railbench. [Group counts](results/results-overlap.csv) and [Railbench sensitivity](results/overlap_sensitivity.csv). |
+| RQ3. Which reasoning failures occur across conditions? Table 10, `tab:results-failures` | Count each provisional category once per answer. Nine answers misidentified an object, operation or fixture. Seven described expected or static behavior as observed. [Counts by condition](results/results-failures.csv), [paired category transitions](results/failure_transitions.csv), [answer IDs, source paths and recorded line references](results/failure_sources.csv) and [category definitions](provisional/RQ3_codebook.md). |
+
+## Evidence and CSV fields
+
+Start with [judgments](results/judgments.csv). Each row gives the answer and item IDs, item kind, reference label, answer stance, derived outcome, overlap label, case-local proposition IDs and repository-relative assessment path. Follow the assessment for answer-line references and the [proposition index](results/propositions.csv) for source paths. A supported true proposition or a contradicted false proposition earns one match. Two Railbench items with indeterminate references remain in the denominator and were omitted in every applicable answer. The authors describe ten additional conditional items outside the focal set. The public focal references supply 20 written expectations, 24 code items and 19 other items.
+
+[Answer measures](results/answer_measures.csv) records exact fractions per distinct answer and the archived ordinal fidelity score. Overall agreement uses all focal items. Written expectation agreement (historical M5) uses written test expectations. Code agreement (M6) uses static facts and relationships. Checkbox has no written expectation denominator. Whole-answer fidelity (M7) uses a 0–2 scale. Citation coverage divides located ranges by selected ranges. Source positions repeat measurements for identical answers. Repetitions count toward complete pairs, while judgments and failure types count once per distinct answer.
+
+In contrast files, `first` and `second` give direction, `pairs` counts complete repetitions and `change_pp` fields use percentage points. Missing C2 has no contrast row. In Table 7, `eligible` counts cases with both measures available, `metric_improved` is the denominator and `both_improved` is the numerator. A dash denotes zero denominator. Table 8 suffixes 0, 1 and 2 identify rating levels. The outcome and overlap tables pool items. D, P and I mean directly supplied, partially supplied and additional inference required. An asterisk combines groups. Failure transition columns partition eligible cases by category presence in both answers, the first alone, the second alone or neither. Severity comes from the archived fidelity score.
+
+[Contrast sensitivity](results/contrast_sensitivity.csv) reports leave-one-case-out agreement changes, alternative citation interval rules and containment after excluding the historical host-change rounds. The Turnex exclusion concerns guarded calls (EMSE-03-01). Removing it leaves one additional match under text. The separate non-production expectation (EMSE-03-03) matched in all four conditions. [Shared-case means](../../data/shared-evidence-measures.csv) compare the same five cases. Two calibration cases lie outside the 96-slot schedule.
+
+## Design and archive crosswalk
+
+| Paper element | Available evidence |
+|---|---|
+| Table 1, `tab:related-work` | Literature synthesis in the paper. No study-generated table input is archived. |
+| Table 2, `tab:case-design` | [Case inventory, revisions, scope and preparation](../../data/repository-packages.csv). |
+| Table 3, `tab:experimental-conditions` | [Run index](../../docs/coauthor-review/02_Evidence_Packages/Run_Index.csv) identifies baseline material and attachments by condition. |
+| Table 4, `tab:evaluation-metrics` | [Archived criteria](../../docs/coauthor-review/03_Evaluation_References/Evaluation_Criteria.json) and [data dictionary](../../DATA.md). |
+| Figure 1, `fig:experimental-workflow` | The cited ExperimentOverflow.png is absent. A [historical workflow diagram](../../figures/main/study-execution-route.pdf) documents execution. |
+| Figure 2, `fig:daemon-table-image` | [Public DAEMON panel source](../../figures/main/daemon-table-image.tex) and [archived stimuli](../../docs/coauthor-review/05_Supplementary_Evidence). |
+| Figure 3, `fig:repository-contrast-profile` | [Figure source](../../figures/main/repository-contrast-profile.tex), [archived case data](../../data/repository-contrasts.csv) and revised Table 5 share the case-level contrast calculation. |
+
+Historical data/table-3.csv describes C2 preparation. Historical Tables 4–5 support revised Table 5 and citation counts, Table 6 summarizes joint changes and Table 7 summarizes item changes. Revised Tables 6–10 use the finer units above. The [historical review ZIP](../../docs/coauthor-review/EMSE_Artefatos_do_Estudo.zip) contains the review materials. Obtain the repository to run the revised analysis.
+
+## Provenance and release questions
+
+The authors report independent assessment and reconciliation. The public archive supplies Reviewer A and final materials. Independent pre-reconciliation ratings, original qualitative notes and a reproducible inter-rater agreement estimate are unavailable here. The [failure assignments](provisional/failure_codes.csv), [overlap assignments](provisional/overlap_codes.csv) and reconstructed codebook are retrospective, AI-assisted and pending author verification. AI audit material cannot establish an independent human review.
+
+The [selection summary](../../figures/supplement/case-selection.tex) gives aggregate screening counts. Candidate-level decisions, the stopping criterion and original calibration records require author confirmation. The [capacity summary](../../data/context-budgets.csv) documents request fit. The field-by-field visual qualification on two hosts and the reported median C2 increment of 3,506 input tokens lack corresponding raw probe and paired tokenizer receipts here. The host sensitivity uses the exclusions specified in the historical reproduction code. The dates of reference approval and original coding procedures also require author records.
+
+Before release, verify the provisional annotations, resolve evidence gaps, check final table numbering against the labels, confirm manuscript author order separately from dataset credit and pin the actual released revision in the citation.

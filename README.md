@@ -6,13 +6,13 @@ Bento Rafael Siqueira, Vanusa Rodrigues de Oliveira, Samira Santos da Silva, Die
 
 Federal University of Lavras, Brazil
 
-This package recalculates the numerical results of a study of AI-assisted answers about existing tests. It covers eight repository cases, four conditions and three rounds. The two calibration cases were kept separate. The [citation metadata](CITATION.cff) identify the authors of this revision. For a stable citation, include the commit you used.
+This package recalculates the numerical results of a study of AI-assisted answers about existing tests. It covers eight repository cases, four conditions and three rounds. The two calibration cases were kept separate. The [citation metadata](CITATION.cff) identify the authors of this revision. The current manuscript analyses are available from this branch.
 
 ## Research-question analyses for the revised paper
 
-The [Section 4 analysis guide](analysis/emse-2026/README.md) links each research question to its inputs, calculation and downloadable CSV. RQ1 covers paired agreement and citation changes. RQ2 examines whether these improvements coincide with fidelity and how much information the supplied material contains. RQ3 compares reasoning failure categories across conditions.
+The [Section 4 analysis guide](analysis/emse-2026/README.md) links each research question to its inputs, calculation and downloadable CSV. RQ1 covers paired agreement and citation changes. RQ2 examines whether these improvements coincide with fidelity and how much information the supplied material contains. RQ3 compares categories of mistakes in test interpretation across conditions.
 
-From the repository root, run `python3 -B analysis/emse-2026/analyse.py --verify` to recalculate revised Tables 5–10 offline. The author list above preserves dataset credit. Consult the final manuscript for its author order.
+From the repository root, run `python3 -B analysis/emse-2026/analyse.py --verify` to verify Tables 5–10 and the 16 Turnex sensitivity scenarios offline. The author list above preserves dataset credit. Consult the final manuscript for its author order.
 
 ## Check the historical results
 

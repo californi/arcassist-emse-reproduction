@@ -1,3 +1,3 @@
 scope,gains,direct_gains,inference_items,C0_inference_matches,C1-T_inference_matches
-all,18,17,13,0,1
-without_Railbench,13,13,7,0,0
+all,18,16,16,0,1
+without_Railbench,13,12,7,0,0

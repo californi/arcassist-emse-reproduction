@@ -1,6 +1,6 @@
-# RQ3 coding guide for mistakes in test interpretation
+# RQ3 coding guide for test explanations
 
-This retrospective guide reconstructs the categories from the recorded fidelity reasons and the analysis mapping. The reported counts retain the original category assignments. The archived assessments separately record the fidelity ratings used in the analysis.
+This retrospective draft reconstructs the categories from the recorded fidelity reasons and the analysis mapping. It is for author verification before release. It does not reproduce the original coding notes or independent ratings.
 
 ## Unit and counting rule
 

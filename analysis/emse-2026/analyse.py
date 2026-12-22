@@ -1,4 +1,4 @@
-﻿"""Rebuild the manuscript results from archived assessments and reviewed annotations."""
+﻿"""Rebuild Section 4 from archived assessments and provisional ID-keyed annotations."""
 import argparse
 import csv
 import hashlib
@@ -7,7 +7,6 @@ import re
 import sys
 from collections import Counter, defaultdict
 from fractions import Fraction
-from itertools import product
 from pathlib import Path
 from statistics import mean
 from tempfile import TemporaryDirectory
@@ -201,27 +200,7 @@ def build(out):
     save("contrast_sensitivity","first second metric analysis change_pp",sensitivity)
     guarded = [i for i in items if items[i]["case_key"] == "03" and i != "EMSE-03-01"]
     require(sum((states[i,"C1-T"]=="match") - (states[i,"C0"]=="match") for i in guarded)==1, "Guarded seeder sensitivity")
-    nonproduction_item = "EMSE-03-03"
-    require(all(states[nonproduction_item, c] == "match" for c in CONDITIONS),
-            "Non-production judgments")
-    turnex = "CASE03"
-    turnex_items = sum(item["case_key"] == turnex[4:] for item in items.values())
-    baseline_vs_table = paired["C0 / C1-T"]
-    turnex_change = baseline_vs_table["cases"][REPOSITORIES[turnex]]["reference_matches"]
-    mean_change = mean(case["reference_matches"] for case in baseline_vs_table["cases"].values()
-                       if case is not None)
-    turnex_sensitivity = []
-    # One distinct answer per condition supplies the judgment for all its complete rounds.
-    # Each eligible case contributes equally to the overall contrast.
-    for scenario in product((0, 1), repeat=len(CONDITIONS)):
-        baseline_match, table_match = scenario[:2]
-        turnex_delta = 100 * Fraction(table_match - baseline_match, turnex_items)
-        turnex_sensitivity.append([
-            nonproduction_item, *scenario, float(turnex_change + turnex_delta),
-            float(mean_change + turnex_delta / baseline_vs_table["repositories"]),
-        ])
-    save("turnex_sensitivity", "item C0 C1-T C1-V C2 turnex_change_pp mean_change_pp",
-         turnex_sensitivity)
+    require(all(states["EMSE-03-03",c]=="match" for c in CONDITIONS), "Non-production judgments")
     uncertain = [i for i in items if items[i]["final_author_label_English"] == "indeterminate"]
     require(len(uncertain)==2 and all(items[i]["case_key"]=="13" and state=="omitted"
             for (i,c),state in states.items() if i in uncertain), "Indeterminate items")

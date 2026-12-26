@@ -6,6 +6,9 @@ authors:
   - family-names: Siqueira
     given-names: Bento Rafael
     affiliation: Federal University of Lavras
+  - family-names: do Vale
+    given-names: Gustavo Andrade
+    affiliation: Federal University of Lavras
   - family-names: de Oliveira
     given-names: Vanusa Rodrigues
     affiliation: Federal University of Lavras
@@ -14,12 +17,6 @@ authors:
     affiliation: Federal University of Lavras
   - family-names: Saqui
     given-names: Diego
-    affiliation: Federal University of Lavras
-  - family-names: do Vale
-    given-names: Gustavo Andrade
-    affiliation: Federal University of Lavras
-  - family-names: Costa
-    given-names: Heitor Augustus Xavier
     affiliation: Federal University of Lavras
 repository-code: "https://github.com/californi/arcassist-emse-reproduction"
 url: "https://github.com/californi/arcassist-emse-reproduction"

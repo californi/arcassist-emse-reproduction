@@ -1,0 +1,87 @@
+% Visual notation derived from phase maps used in empirical software engineering.
+\definecolor{emseInk}{HTML}{252738}
+\definecolor{emseViolet}{HTML}{544D77}
+\definecolor{emseRim}{HTML}{9F9BB9}
+\definecolor{emseLavender}{HTML}{EEECF5}
+\definecolor{emseLilac}{HTML}{DFDDEF}
+\definecolor{emseSilver}{HTML}{F3F3F7}
+\definecolor{emseTeal}{HTML}{276967}
+\definecolor{emseTealLight}{HTML}{E5F1EF}
+\definecolor{emseAmber}{HTML}{8A581F}
+\definecolor{emseAmberLight}{HTML}{FFF1DE}
+
+\newcommand{\emsefigurefont}{\sffamily}
+\tikzset{
+  emse figure/.style={x=1mm,y=1mm,font=\emsefigurefont\small,text=emseInk,
+    line cap=round,line join=round},
+  emse flow/.style={-{Latex[length=2.15mm,width=1.55mm]},draw=emseInk,line width=.75pt},
+  emse dotted flow/.style={emse flow,dashed,draw=emseViolet},
+  emse divider/.style={draw=emseRim,line width=.46pt},
+  emse label/.style={align=center,inner sep=0pt},
+  emse small/.style={font=\emsefigurefont\footnotesize,align=center,inner sep=0pt},
+  emse left/.style={anchor=west,align=left,inner sep=0pt},
+}
+
+\newcommand{\emseicon}[2]{%
+  \begin{scope}[shift={(#2)},draw=emseViolet,line width=.72pt]
+    \csname emseicon#1\endcsname
+  \end{scope}%
+}
+
+\newcommand{\emseicondocument}{%
+  \draw[fill=white] (-3.3,-4.3)--(-3.3,4.3)--(1,4.3)--(3.3,2)--(3.3,-4.3)--cycle;
+  \draw (1,4.3)--(1,2)--(3.3,2) (-2,0.65)--(2,0.65)
+    (-2,-0.85)--(2,-0.85) (-2,-2.35)--(0.8,-2.35);
+}
+\newcommand{\emseiconpackage}{%
+  \path[fill=black!9,rounded corners=.45mm]
+    (-4.5,-3.2)--(-4.5,2.8)--(-1.2,2.8)--(.2,1.6)--(4.5,1.6)--(4.5,-3.2)--cycle;
+  \draw[draw=black!63,rounded corners=.45mm] (-4.5,-3.2)--(-4.5,2.8)--(-1.2,2.8)
+    --(.2,1.6)--(4.5,1.6)--(4.5,-3.2)--cycle;
+  \draw[draw=black!63] (-3,-.2)--(2.8,-.2) (-3,-1.6)--(1.2,-1.6);
+}
+\newcommand{\emseiconlens}{%
+  \draw[fill=white] (-0.8,0.7) circle[radius=2.65mm];
+  \draw[line width=1.3pt] (1.15,-1.22)--(3.55,-3.65);
+  \draw (-2,0.55)--(-0.9,-0.46)--(0.5,1.1);
+}
+\newcommand{\emseiconchecklist}{%
+  \draw[rounded corners=.55mm,fill=white] (-3.5,-4.4) rectangle (3.5,4.4);
+  \draw[rounded corners=.42mm,fill=emseLavender] (-1.5,3.5) rectangle (1.5,5.05);
+  \draw (-2.4,1.67)--(-1.65,0.95)--(-.7,2.05) (0,1.1)--(2.2,1.1)
+    (-2.4,-.5)--(-1.65,-1.22)--(-.7,-.12) (0,-1.05)--(2.2,-1.05)
+    (-2.4,-2.4)--(-.8,-2.4) (0,-3.0)--(2.2,-3.0);
+}
+\newcommand{\emseiconfilter}{%
+  \draw[fill=white] (-4.3,3.8)--(4.3,3.8)--(1.25,-.35)--(1.25,-3.2)
+    --(-1.25,-4.15)--(-1.25,-.35)--cycle;
+  \draw (-2.8,2.45)--(2.8,2.45);
+}
+\newcommand{\emseicondatabase}{%
+  \path[fill=white] (-4,2.65) rectangle (4,-2.65);
+  \draw (-4,2.65)--(-4,-2.8) arc[start angle=180,end angle=360,x radius=4mm,y radius=1.45mm]
+    --(4,2.65);
+  \draw[fill=white] (0,2.65) ellipse[x radius=4mm,y radius=1.45mm];
+  \draw (-4,-.05) arc[start angle=180,end angle=360,x radius=4mm,y radius=1.45mm];
+}
+\newcommand{\emseiconwindow}{%
+  \draw[rounded corners=.55mm,fill=white] (-4.75,-3.65) rectangle (4.75,3.65);
+  \draw (-4.75,1.78)--(4.75,1.78) (-3.8,2.7)--(-3.1,2.7)
+    (-2.55,2.7)--(-1.85,2.7);
+  \draw[emse flow] (-2.35,-1.0)--(2.6,-1.0);
+}
+\newcommand{\emseiconlog}{%
+  \draw[rounded corners=.55mm,fill=white] (-3.5,-4.4) rectangle (3.5,4.4);
+  \draw (0,2.6)--(0,-2.6) (-1.8,1.8)--(1.8,1.8)
+    (-1.8,-.25)--(1.8,-.25) (-1.8,-2.3)--(1.8,-2.3);
+  \foreach \y in {1.8,-.25,-2.3}
+    \fill[emseViolet] (0,\y) circle[radius=.52mm];
+}
+\newcommand{\emseiconreviewer}{%
+  \draw[fill=white] (0,3) circle[radius=2.4mm];
+  \draw[fill=white,rounded corners=.8mm] (-5.1,-4.4)
+    .. controls (-4.9,-.75) and (-2.8,.05) .. (0,.05)
+    .. controls (2.8,.05) and (4.9,-.75) .. (5.1,-4.4)--cycle;
+  \draw[fill=emseLilac,rounded corners=.45mm] (-3.2,-4.8) rectangle (3.2,-1.8);
+  \fill[emseViolet] (0,-3.3) circle[radius=.28mm];
+}

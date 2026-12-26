@@ -1,6 +1,6 @@
 # EMSE study artifacts
 
-The [revised analysis guide](../../analysis/emse-2026/README.md) maps RQ1–RQ3 to calculations and result files.
+The [analysis guide](../../analysis/emse-2026/README.md) maps RQ1–RQ3 to calculations and result files. Download the [complete repository ZIP](https://github.com/californi/arcassist-emse-reproduction/archive/refs/heads/main.zip) to run the scripts. The review ZIP on the portal contains the evidence and the judgment interface.
 
 [Open the case and condition index](01_Original_Answers/INDEX.md) to trace a result from the test question and sources through the request, answer and assessment. Open `index.html` to use the review portal. The [portal guide](Portal_de_Julgamento/README.md) explains browser storage, JSON backups and local SQLite.
 

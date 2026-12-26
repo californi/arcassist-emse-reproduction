@@ -1,0 +1,14 @@
+\raggedright\small
+{\sffamily\textbf{{(a) C1-T. One row of the HTML table}}\par}
+\smallskip
+\begin{tabularx}{\linewidth}{@{}p{2.1cm}Y@{}}\toprule
+{Field in P02} & {Selected content} \\\midrule
+{Proposition} & {\texttt{create} requests \texttt{signInAnonymously().await()} when \texttt{auth.currentUser} is null. It then contains a return of \texttt{DatabaseInner()}.} \\
+{Guard} & {\texttt{if (auth.currentUser == null)}} \\
+{Source location} & {\texttt{Database.kt}, lines 131--139} \\
+{Qualification} & {The constructor return is outside the guard. Requesting and awaiting do not document actual success.} \\\bottomrule
+\end{tabularx}\par\medskip
+{\sffamily\textbf{{(b) C1-V. The corresponding detail image sent to the model}}\par}
+\smallskip
+{\setlength{\fboxsep}{1mm}\color{black!45}%
+\fbox{\includegraphics[width=\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax]{figures/daemon-p02-original.png}}}\par

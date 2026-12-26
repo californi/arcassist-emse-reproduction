@@ -2,7 +2,7 @@
 
 **An Empirical Study of LLM-Generated Test Explanations**
 
-Bento Rafael Siqueira, Vanusa Rodrigues de Oliveira, Samira Santos da Silva, Diego Saqui, Gustavo Andrade do Vale and Heitor Augustus Xavier Costa
+Bento Rafael Siqueira, Gustavo Andrade do Vale, Vanusa Rodrigues de Oliveira, Samira Santos da Silva and Diego Saqui
 
 Federal University of Lavras, Brazil
 
@@ -12,11 +12,16 @@ This package recalculates the numerical results of a study of AI-assisted answer
 
 The [Section 4 analysis guide](analysis/emse-2026/README.md) links each research question to its inputs, calculation and downloadable CSV. RQ1 covers paired agreement and citation changes. RQ2 examines whether these improvements coincide with fidelity and how much information the supplied material contains. RQ3 compares categories of mistakes in test interpretation across conditions.
 
-From the repository root, run `python3 -B analysis/emse-2026/analyse.py --verify` to verify Tables 5–10 and the 16 Turnex sensitivity scenarios offline. The author list above preserves dataset credit. Consult the final manuscript for its author order.
+Download the [complete repository ZIP](https://github.com/californi/arcassist-emse-reproduction/archive/refs/heads/main.zip), extract it, and run these commands from the directory that contains verify.py. Both checks use Python 3.10 or later and work offline.
+
+    python3 -B analysis/emse-2026/analyse.py --verify
+    python3 -I -B verify.py
+
+The first command recalculates the values for Tables 5–10, the data for Figure 3 and the sensitivity analyses, including the 16 Turnex scenarios. The second checks the schedule and the historical aggregate results. The [manuscript figure files](analysis/emse-2026/manuscript-figures) match the current article.
 
 ## Check the historical results
 
-Download the repository at the commit cited by the article or clone it and check out that commit. From the directory containing `positions.csv`, run the following command with Python 3.10 or later. No model, network connection, TeX installation or third-party Python package is required for the numerical checks.
+The earlier numerical release is linked below. The verifier also runs on the current main branch. From the directory containing `positions.csv`, run the following command with Python 3.10 or later. No model, network connection, TeX installation or third-party Python package is required for the numerical checks.
 
     python3 -I -B verify.py
 

@@ -1,0 +1,19 @@
+candidate,pull_request,base_revision,recorded_license,pathway,decision,additional_context_recovered,scope_note
+CASE01,https://github.com/USACE/cwms-data-api/pull/2025,cd9ca9b084d4a35496df1d8041adc8d1ff119305,MIT,pending,pending,0,No focal startup test with assertions in the evidence collected.
+CASE02,https://github.com/girishsaraf/xpense-trackr/pull/2,6b4f2214e24f39c371df2dd48c7400e7a45293b2,MIT,pending,pending,0,No focal submission test in the evidence collected.
+CASE03,https://github.com/one-centavo/turnex/pull/116,a0bf99ffa0b443788901eba0bb7f8c2a2648e874,AGPL-3.0,main_check,included,0,Setup calls and database assertions.
+CASE04,https://github.com/apache/shiro/pull/2951,71f814a94c43b061eed628ada1e3daa9bc118884,Apache-2.0,calibration,calibration,0,Logout assertions and the expected timeout exception.
+CASE05,https://github.com/CMPUT301F26DAEMON/DAEMON-EXPEDITE/pull/122,f18aec3b58fb928b93faa8b14e0397073d123f5a,AGPL-3.0,main_check,included,0,Sign-in guard and the two user-state checks.
+CASE06,https://github.com/canonical/checkbox/pull/3011,1cfe46c3cc08292275c3818bba3da5901e6454b9,GPL-3.0,main_check,included,0,Time synchronisation and restart logic in the test harness.
+CASE07,https://github.com/Adhennetworks/precite/pull/5,313a7a62950f146c95cd2822fe7e80a43f1decc2,MIT,pending,pending,0,No focal test for the captured routes and storage code.
+CASE08,https://github.com/RasmusRynell/ax-devil/pull/342,caf740c30fe545ab5cff6f198d9bbaf110c4d3b2,MIT,main_check,excluded,0,Implementation bodies for the tested behaviour were missing from the captured sources.
+CASE09,https://github.com/Wiirizon/Smash4-WiiU-Hidden-CSS/pull/13,41809bc8d7920d4fe71ebe70ec53df58f29da047,MIT,pending,pending,0,No checker for the matrix described in the available sources.
+CASE10,https://github.com/kosmateus/fmcad/pull/20,6902f39fdc249626d5ed3312e1b5a66a1f093296,MIT,pending,pending,0,Documentation without the focal implementation and test.
+CASE11,https://github.com/astra-toolbox/astra-toolbox/pull/634,d715fa80f27b990ec35b65030707c36eadfb6292,GPL-3.0,pending,pending,0,Missing implementation and regression tests for the selected question.
+CASE12,https://github.com/vitalikpi/vibeplace/pull/6,d1bc5af66846db95747d83dac444c93feadb39ce,MIT,calibration,calibration,1,Recovered workflow.js at BASE to compare the first folder in the test and implementation.
+CASE13,https://github.com/Nicolaikurz/railbench/pull/12,ba26139c2f51082c1ee326b8c446fb421c036f34,GPL-3.0,main_check,included,0,Alignment scenarios and their local calls.
+CASE14,https://github.com/aiven/aiven-operator/pull/1338,6ee6de878b6e4bc621dbc94595b458580f6d3444,Apache-2.0,main_check,included,0,Service configuration and returned email list.
+CASE15,https://github.com/CMPUT301F26gamers/gamers-games/pull/114,a5220ef5732eaa25267d46ab3194cb1b72ac76a3,Apache-2.0,main_check,included,0,Callback and visibility assertions within the available UI sources.
+CASE16,https://github.com/nomad-coe/nomad-schema-plugin-simulation-workflow/pull/59,b2b5473b1ac8c1760a797b2a39666027c6b0e695,Apache-2.0,main_check,included,1,Recovered general.py at BASE to trace the tested normalisation method.
+CASE17,https://github.com/sambee-app/sambee/pull/473,725ac17bcd5d57a4cf70128dfbaaae32d85eddbe,MIT,main_check,included,0,Flush behaviour after a failed database write.
+CASE18,https://github.com/usbtypec1/manashelper/pull/63,106fc9525599689bcb6590732edc955c1bb2c854,MIT,main_check,excluded,0,"Missing authentication, server and fixture implementation context for the replay test."

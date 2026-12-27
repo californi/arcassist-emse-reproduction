@@ -1,11 +1,12 @@
 # Reproduce the revised EMSE research questions
 
-From the repository root, run with Python 3.10 or later. The first command writes the CSVs under `analysis/emse-2026/results/`. The second calculates them in an empty temporary directory and compares every row and column. Use `--output DIRECTORY` to generate a separate copy. The third command checks the historical inputs, tables and figure calculations.
+From the repository root, run with Python 3.10 or later. The first command writes the CSVs under `analysis/emse-2026/results/`. The second calculates them in an empty temporary directory and compares every row and column. Use `--output DIRECTORY` to generate a separate copy. The third command checks the historical inputs, tables and figure calculations. The fourth verifies the [study records](provenance/README.md) against the published evidence.
 
 ```sh
 python3 -B analysis/emse-2026/analyse.py
 python3 -B analysis/emse-2026/analyse.py --verify
 python3 -I -B verify.py
+python3 -I -B analysis/emse-2026/provenance/verify.py
 ```
 
 ## Section 4 results
@@ -43,10 +44,10 @@ In contrast files, `first` and `second` give direction, `pairs` counts complete 
 
 Historical data/table-3.csv describes C2 preparation. Historical Tables 4–5 support revised Table 5 and citation counts, Table 6 summarizes joint changes and Table 7 summarizes item changes. Revised Tables 6–10 use the finer units above. The [historical review ZIP](../../docs/coauthor-review/EMSE_Artefatos_do_Estudo.zip) contains the review materials. Obtain the repository to run the revised analysis.
 
-## Provenance and release questions
+## Study records and interpretation
 
-The authors report independent assessment and reconciliation. The public archive supplies Reviewer A and final materials. Independent pre-reconciliation ratings, original qualitative notes and a reproducible inter-rater agreement estimate are unavailable here. The [RQ3 categories](provisional/failure_codes.csv) and [RQ2 overlap labels](provisional/overlap_codes.csv) are retrospective and AI-assisted. The reviewed overlap map assigns RB11, RB15, RB17, and EMSE-16-06 to directly supplied information and adds P05 to the evidence for EMSE-16-06. The reported RQ3 counts retain the original category assignments. AI audit material cannot establish an independent human review.
+The [selection records](provenance/README.md) trace 60 search results to 18 candidates, two calibration cases and eight main cases. The guide distinguishes individual decisions from batch counts. It links the [24 calibration calls](provenance/calibration.csv), [capacity probes](provenance/capacity-probes.csv) and [visual checks](provenance/visual-checks.csv) to the procedure in Section 3. The [main token ledger](provenance/main-tokens.csv) supports the median C2 increment in Section 5.3. The host sensitivity uses the exclusions specified in the historical reproduction code.
 
-The [selection summary](../../figures/supplement/case-selection.tex) gives aggregate screening counts. Candidate-level decisions, the stopping criterion and original calibration records require author confirmation. The [capacity summary](../../data/context-budgets.csv) documents request fit. The field-by-field visual qualification on two hosts and the reported median C2 increment of 3,506 input tokens lack corresponding raw probe and paired tokenizer receipts here. The host sensitivity uses the exclusions specified in the historical reproduction code. The dates of reference approval and original coding procedures also require author records.
+The authors report two independent assessments followed by reconciliation. The archived first assessment and the reconciled decisions agree. For Turnex, the [evidence and sensitivity guide](provenance/README.md#4-turnex-reconciliation-and-sensitivity) distinguishes the four final matches from a stricter interpretation. Neither the alternative codes nor the four reported disagreements supply a second set of independent ratings for calculating agreement before reconciliation.
 
-The two analyses use the archived evidence and assessment records described above. The historical verifier remains available for the earlier numerical release.
+The [RQ3 categories](provisional/failure_codes.csv) and [RQ2 overlap labels](provisional/overlap_codes.csv) are retrospective and AI-assisted. The reviewed overlap map assigns RB11, RB15, RB17, and EMSE-16-06 to directly supplied information and adds P05 to the evidence for EMSE-16-06. The reported RQ3 counts retain the original category assignments. AI audit material cannot establish an independent human review.

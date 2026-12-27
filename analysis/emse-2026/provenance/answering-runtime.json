@@ -1,0 +1,38 @@
+{
+  "backend": "CPU",
+  "model": {
+    "projector": "mmproj-F16.gguf",
+    "publisher": "Qwen/Qwen3.5-4B",
+    "publisher_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "repo": "unsloth/Qwen3.5-4B-GGUF",
+    "revision": "e87f176479d0855a907a41277aca2f8ee7a09523",
+    "weights": "Qwen3.5-4B-Q6_K.gguf"
+  },
+  "parallel_slots_per_host": 1,
+  "physical_threads": 4,
+  "settings": {
+    "batch_size": 128,
+    "diagnostic_grammar": false,
+    "max_output_tokens": 8192,
+    "native_image_token_range": [
+      0,
+      1792
+    ],
+    "physical_batch_size": 64,
+    "positions": 98304,
+    "requested_seeds": [
+      17,
+      29,
+      43
+    ],
+    "temperature": 0,
+    "thinking": false,
+    "top_p": 1
+  },
+  "shared_file_digests": {
+    "model_sha256": "fdedd781c9ce676ab66b018ca247ff78e8a33c98098a822c1e2d5075e7718f66",
+    "projector_sha256": "cd88edcf8d031894960bb0c9c5b9b7e1fea6ebee02b9f7ce925a00d12891f864",
+    "runtime_sha256": "3c6d0e58c94d799fdbd29dc54da7f7ec6ad99ffb0b6d5fdc6699fd2a37f4ed53",
+    "template_sha256": "7f0e529032c25183bcd66c7f238da2d377f43be754a94e2725a58c4e16d2ed67"
+  }
+}

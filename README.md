@@ -12,12 +12,15 @@ This package recalculates the numerical results of a study of AI-assisted answer
 
 The [Section 4 analysis guide](analysis/emse-2026/README.md) links each research question to its inputs, calculation and downloadable CSV. RQ1 covers paired agreement and citation changes. RQ2 examines whether these improvements coincide with fidelity and how much information the supplied material contains. RQ3 compares categories of mistakes in test interpretation across conditions.
 
-Download the [complete repository ZIP](https://github.com/californi/arcassist-emse-reproduction/archive/refs/heads/main.zip), extract it, and run these commands from the directory that contains verify.py. Both checks use Python 3.10 or later and work offline.
+Download the [complete repository ZIP](https://github.com/californi/arcassist-emse-reproduction/archive/refs/heads/main.zip), extract it, and run these commands from the directory that contains verify.py. All three checks use Python 3.10 or later and work offline.
 
     python3 -B analysis/emse-2026/analyse.py --verify
     python3 -I -B verify.py
+    python3 -I -B analysis/emse-2026/provenance/verify.py
 
-The first command recalculates the values for Tables 5–10, the data for Figure 3 and the sensitivity analyses, including the 16 Turnex scenarios. The second checks the schedule and the historical aggregate results. The [manuscript figure files](analysis/emse-2026/manuscript-figures) match the current article.
+The first command recalculates the values for Tables 5–10, the data for Figure 3 and the sensitivity analyses, including the 16 Turnex scenarios. The second checks the schedule and the historical aggregate results. The third checks the [selection, calibration and token records](analysis/emse-2026/provenance/README.md), including the field transcription checks, the 3,506-token median increment for C2 and the distinction between reconciled Turnex judgments and sensitivity assumptions.
+
+The [manuscript figure files](analysis/emse-2026/manuscript-figures) match the current article.
 
 ## Check the historical results
 

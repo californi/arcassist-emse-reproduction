@@ -1,12 +1,13 @@
 # Reproduce the revised EMSE research questions
 
-From the repository root, run with Python 3.10 or later. The first command writes the CSVs under `analysis/emse-2026/results/`. The second calculates them in an empty temporary directory and compares every row and column. Use `--output DIRECTORY` to generate a separate copy. The third command checks the historical inputs, tables and figure calculations. The fourth verifies the [study records](provenance/README.md) against the published evidence.
+From the repository root, run with Python 3.10 or later. The first command writes the CSVs under `analysis/emse-2026/results/`. The second calculates them in an empty temporary directory and compares every row and column. Use `--output DIRECTORY` to generate a separate copy. The third command checks the historical inputs, tables and figure calculations. The fourth verifies the [study records](provenance/README.md) against the published evidence. The last command runs the additional checks for the supplementary appendix.
 
 ```sh
 python3 -B analysis/emse-2026/analyse.py
 python3 -B analysis/emse-2026/analyse.py --verify
 python3 -I -B verify.py
 python3 -I -B analysis/emse-2026/provenance/verify.py
+python3 -I -B analysis/emse-2026/review_checks.py
 ```
 
 ## Section 4 results
@@ -19,6 +20,27 @@ python3 -I -B analysis/emse-2026/provenance/verify.py
 | RQ2. How does fidelity vary with citation precision? Table 8, `tab:results-fidelity` | Group each distinct answer by its best citation. Seven of nine answers with an exact citation had a central reasoning error (fidelity 0). [Traceability and fidelity distributions](results/results-fidelity.csv). |
 | RQ2. How much information did the evidence supply? Table 9, `tab:results-overlap` | Group focal items by how much information was supplied. Directly supplied items accounted for 17 of 18 gains with text, or 13 of 13 after removing Railbench. [Group counts](results/results-overlap.csv) and [Railbench sensitivity](results/overlap_sensitivity.csv). |
 | RQ3. Which categories in the preliminary empirical taxonomy occur across conditions? Table 10, `tab:results-failures` | Count each category once per distinct answer. Nine answers misidentified an object, operation or fixture. Seven described expected or static behavior as observed. [Counts by condition](results/results-failures.csv), [paired category transitions](results/failure_transitions.csv), [answer IDs, source paths and recorded line references](results/failure_sources.csv) and [category definitions](provisional/RQ3_codebook.md). |
+
+## Trace a category in Appendix Q
+
+Open the [RQ3 evidence spreadsheet](RQ3-evidence.csv) as UTF-8 CSV. Import the **answer_lines** column as text to keep line ranges intact. Each row represents one category in one distinct answer. A single answer can receive several categories. The 40 rows therefore refer to 29 answers across nine categories.
+
+1. Filter **answer** by case and condition. For example, CASE03-C0 is the baseline answer for Turnex. Look up its **code** in the [coding guide](provisional/RQ3_codebook.md).
+2. Open **answer_url** at **answer_lines**. The short heading in **claim_paraphrase** summarises the claim. The **original_wording_without_markdown** field preserves the quoted words. A slash surrounded by spaces separates two excerpts.
+3. Follow **source_urls** to the code or tests at the recorded revision. A vertical bar separates links. Compare the claim with the source before reading **assessment_note**. This column explains the recorded category retrospectively. A neighbouring category mentioned in the note contributes to the count only if it has its own row.
+4. To check Table 10, count rows by **code** and condition. Compare the totals with [results-failures.csv](results/results-failures.csv). The line references in [failure_sources.csv](results/failure_sources.csv) concern whole-answer fidelity. The spreadsheet identifies the specific passage for each category.
+
+The [review script](review_checks.py) uses the local archive to check assignments, totals by condition, quoted words, answer links and the 43 source intervals against the recorded revisions and files. It runs offline. The notes reconstruct the rationale for the existing assignments. They provide no additional independent ratings.
+
+## Additional calculations in the supplement
+
+| Appendix | What to look for in the output of the review script |
+|---|---|
+| F | Of the items unmatched at baseline, the text condition gained 17 of 37 directly supplied items and 1 of 13 requiring additional inference. Excluding seven conditional hypotheses changes the mean gain from 26.14 to 30.55 percentage points. |
+| G | The 16 Turnex scenarios form four groups according to the C0 and C1-T scores. The mean gain stays positive in each group. The alternative scores are assumptions for sensitivity analysis. |
+| P | Each of the five accepted descriptions is counted once. Among 24 relationships, 9, 5 and 10 respectively have zero, one and two references with paths and line bounds. These counts measure the availability of source locations. |
+
+The script also reports descriptive checks on written expectations, baseline omissions and reference metadata. All calculations use the recorded decisions. Repeating model inference, reclassifying the answers or estimating raw agreement between independent evaluators is outside the scope of these checks.
 
 ## Evidence and CSV fields
 

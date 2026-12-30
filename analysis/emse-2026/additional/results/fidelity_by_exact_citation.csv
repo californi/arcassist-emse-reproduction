@@ -1,0 +1,7 @@
+scenario,exact_citations,answers,fidelity_0,fidelity_1,fidelity_2
+recorded,none,20,16,4,0
+recorded,at_least_one,9,7,2,0
+recorded,all,29,23,6,0
+hypothetical_Turnex_C1-T_1,none,20,16,4,0
+hypothetical_Turnex_C1-T_1,at_least_one,9,6,3,0
+hypothetical_Turnex_C1-T_1,all,29,22,7,0

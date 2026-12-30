@@ -1,0 +1,3 @@
+scenario,overall_agreement_gains,increases,ties,declines,increase_cases,tie_cases,decline_cases
+recorded,7,2,4,1,CASE05|CASE14,CASE06|CASE13|CASE16|CASE17,CASE03
+hypothetical_Turnex_C1-T_1,7,2,5,0,CASE05|CASE14,CASE03|CASE06|CASE13|CASE16|CASE17,

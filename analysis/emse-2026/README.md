@@ -1,14 +1,18 @@
 # Reproduce the revised EMSE research questions
 
-From the repository root, run with Python 3.10 or later. The first command writes the CSVs under `analysis/emse-2026/results/`. The second calculates them in an empty temporary directory and compares every row and column. Use `--output DIRECTORY` to generate a separate copy. The third command checks the historical inputs, tables and figure calculations. The fourth verifies the [study records](provenance/README.md) against the published evidence. The last command runs the additional checks for the supplementary appendix.
+Run these five offline checks from the repository root with Python 3.10 or later.
 
 ```sh
-python3 -B analysis/emse-2026/analyse.py
 python3 -B analysis/emse-2026/analyse.py --verify
 python3 -I -B verify.py
 python3 -I -B analysis/emse-2026/provenance/verify.py
 python3 -I -B analysis/emse-2026/review_checks.py
+python3 -I -B analysis/emse-2026/additional/run.py
 ```
+
+The first command recalculates the main results in a temporary directory and compares every row and column. The second checks the historical inputs, tables and figure calculations. The third verifies the [study records](provenance/README.md) against the published evidence. The fourth checks the supplementary appendix and RQ3 evidence. The fifth verifies [seven additional tables](additional/README.md) covering citation syntax and interval rules, agreement by information supplied, fidelity and alternative category counts.
+
+To regenerate the main CSVs under `analysis/emse-2026/results/`, run `python3 -B analysis/emse-2026/analyse.py`. Append `--output DIRECTORY` to generate a separate copy instead. The [additional analysis guide](additional/README.md) explains how to export the seven additional CSVs separately.
 
 ## Section 4 results
 

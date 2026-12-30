@@ -1,0 +1,421 @@
+syntax,answer,record,path,first,last,spans,containment,overlap,exact
+archived,CASE03-C0,P01,database/seeders/DatabaseSeeder.php,21,23,[],0,0,0
+archived,CASE03-C0,P02,database/seeders/DatabaseSeeder.php,34,39,[],0,0,0
+archived,CASE03-C0,P03,tests/Feature/Seeders/DatabaseSeedersTest.php,70,75,[],0,0,0
+archived,CASE03-C0,P04,tests/Feature/Seeders/DatabaseSeedersTest.php,77,86,[],0,0,0
+plus_lists,CASE03-C0,P01,database/seeders/DatabaseSeeder.php,21,23,[],0,0,0
+plus_lists,CASE03-C0,P02,database/seeders/DatabaseSeeder.php,34,39,[],0,0,0
+plus_lists,CASE03-C0,P03,tests/Feature/Seeders/DatabaseSeedersTest.php,70,75,[],0,0,0
+plus_lists,CASE03-C0,P04,tests/Feature/Seeders/DatabaseSeedersTest.php,77,86,[],0,0,0
+plus_lists_reverse,CASE03-C0,P01,database/seeders/DatabaseSeeder.php,21,23,[],0,0,0
+plus_lists_reverse,CASE03-C0,P02,database/seeders/DatabaseSeeder.php,34,39,[],0,0,0
+plus_lists_reverse,CASE03-C0,P03,tests/Feature/Seeders/DatabaseSeedersTest.php,70,75,[],0,0,0
+plus_lists_reverse,CASE03-C0,P04,tests/Feature/Seeders/DatabaseSeedersTest.php,77,86,[],0,0,0
+archived,CASE05-C0,P01,code/app/src/main/java/com/example/daemon_expedite/backend/Database.kt,1050,1055,"[[105, 112], [365, 365]]",0,0,0
+archived,CASE05-C0,P02,code/app/src/main/java/com/example/daemon_expedite/backend/Database.kt,131,139,"[[105, 112], [365, 365]]",0,0,0
+archived,CASE05-C0,P03,code/app/src/androidTest/java/com/example/daemon_expedite/backend_tests/DatabaseTests.kt,18,25,"[[16, 26]]",0,1,0
+archived,CASE05-C0,P04,code/app/src/androidTest/java/com/example/daemon_expedite/backend_tests/DatabaseTests.kt,25,29,"[[16, 26]]",0,1,0
+plus_lists,CASE05-C0,P01,code/app/src/main/java/com/example/daemon_expedite/backend/Database.kt,1050,1055,"[[105, 112], [365, 365]]",0,0,0
+plus_lists,CASE05-C0,P02,code/app/src/main/java/com/example/daemon_expedite/backend/Database.kt,131,139,"[[105, 112], [365, 365]]",0,0,0
+plus_lists,CASE05-C0,P03,code/app/src/androidTest/java/com/example/daemon_expedite/backend_tests/DatabaseTests.kt,18,25,"[[16, 26]]",0,1,0
+plus_lists,CASE05-C0,P04,code/app/src/androidTest/java/com/example/daemon_expedite/backend_tests/DatabaseTests.kt,25,29,"[[16, 26]]",0,1,0
+plus_lists_reverse,CASE05-C0,P01,code/app/src/main/java/com/example/daemon_expedite/backend/Database.kt,1050,1055,"[[105, 112], [138, 138], [365, 365], [536, 536]]",0,0,0
+plus_lists_reverse,CASE05-C0,P02,code/app/src/main/java/com/example/daemon_expedite/backend/Database.kt,131,139,"[[105, 112], [138, 138], [365, 365], [536, 536]]",1,1,0
+plus_lists_reverse,CASE05-C0,P03,code/app/src/androidTest/java/com/example/daemon_expedite/backend_tests/DatabaseTests.kt,18,25,"[[16, 26], [30, 44]]",0,1,0
+plus_lists_reverse,CASE05-C0,P04,code/app/src/androidTest/java/com/example/daemon_expedite/backend_tests/DatabaseTests.kt,25,29,"[[16, 26], [30, 44]]",0,1,0
+archived,CASE06-C0,P01,providers/base/bin/network_ntp_test.py,107,119,[],0,0,0
+archived,CASE06-C0,P02,providers/base/bin/network_ntp_test.py,196,204,[],0,0,0
+archived,CASE06-C0,P03,providers/base/bin/network_ntp_test.py,212,224,[],0,0,0
+archived,CASE06-C0,P04,providers/base/bin/network_ntp_test.py,86,94,[],0,0,0
+plus_lists,CASE06-C0,P01,providers/base/bin/network_ntp_test.py,107,119,[],0,0,0
+plus_lists,CASE06-C0,P02,providers/base/bin/network_ntp_test.py,196,204,[],0,0,0
+plus_lists,CASE06-C0,P03,providers/base/bin/network_ntp_test.py,212,224,[],0,0,0
+plus_lists,CASE06-C0,P04,providers/base/bin/network_ntp_test.py,86,94,[],0,0,0
+plus_lists_reverse,CASE06-C0,P01,providers/base/bin/network_ntp_test.py,107,119,[],0,0,0
+plus_lists_reverse,CASE06-C0,P02,providers/base/bin/network_ntp_test.py,196,204,[],0,0,0
+plus_lists_reverse,CASE06-C0,P03,providers/base/bin/network_ntp_test.py,212,224,[],0,0,0
+plus_lists_reverse,CASE06-C0,P04,providers/base/bin/network_ntp_test.py,86,94,[],0,0,0
+archived,CASE13-C0,P01,src/core/snapping.ts,13,33,"[[21, 32], [47, 135], [72, 72], [79, 79]]",1,1,0
+archived,CASE13-C0,P02,tests/snapping.test.ts,28,36,"[[379, 415]]",0,0,0
+archived,CASE13-C0,P03,src/core/snapping.ts,75,103,"[[21, 32], [47, 135], [72, 72], [79, 79]]",1,1,0
+archived,CASE13-C0,P04,src/core/snapping.ts,105,128,"[[21, 32], [47, 135], [72, 72], [79, 79]]",0,1,0
+archived,CASE13-C0,P05,tests/snapping.test.ts,524,545,"[[379, 415]]",0,0,0
+archived,CASE13-C0,P06,tests/snapping.test.ts,547,577,"[[379, 415]]",0,0,0
+archived,CASE13-C0,P07,tests/snapping.test.ts,692,720,"[[379, 415]]",0,0,0
+archived,CASE13-C0,P08,src/main.ts,835,845,"[[126, 126]]",0,0,0
+plus_lists,CASE13-C0,P01,src/core/snapping.ts,13,33,"[[21, 32], [47, 135], [72, 72], [79, 79]]",1,1,0
+plus_lists,CASE13-C0,P02,tests/snapping.test.ts,28,36,"[[379, 415]]",0,0,0
+plus_lists,CASE13-C0,P03,src/core/snapping.ts,75,103,"[[21, 32], [47, 135], [72, 72], [79, 79]]",1,1,0
+plus_lists,CASE13-C0,P04,src/core/snapping.ts,105,128,"[[21, 32], [47, 135], [72, 72], [79, 79]]",0,1,0
+plus_lists,CASE13-C0,P05,tests/snapping.test.ts,524,545,"[[379, 415]]",0,0,0
+plus_lists,CASE13-C0,P06,tests/snapping.test.ts,547,577,"[[379, 415]]",0,0,0
+plus_lists,CASE13-C0,P07,tests/snapping.test.ts,692,720,"[[379, 415]]",0,0,0
+plus_lists,CASE13-C0,P08,src/main.ts,835,845,"[[126, 126]]",0,0,0
+plus_lists_reverse,CASE13-C0,P01,src/core/snapping.ts,13,33,"[[21, 32], [47, 135], [65, 65], [72, 72], [79, 79]]",1,1,0
+plus_lists_reverse,CASE13-C0,P02,tests/snapping.test.ts,28,36,"[[379, 415]]",0,0,0
+plus_lists_reverse,CASE13-C0,P03,src/core/snapping.ts,75,103,"[[21, 32], [47, 135], [65, 65], [72, 72], [79, 79]]",1,1,0
+plus_lists_reverse,CASE13-C0,P04,src/core/snapping.ts,105,128,"[[21, 32], [47, 135], [65, 65], [72, 72], [79, 79]]",0,1,0
+plus_lists_reverse,CASE13-C0,P05,tests/snapping.test.ts,524,545,"[[379, 415]]",0,0,0
+plus_lists_reverse,CASE13-C0,P06,tests/snapping.test.ts,547,577,"[[379, 415]]",0,0,0
+plus_lists_reverse,CASE13-C0,P07,tests/snapping.test.ts,692,720,"[[379, 415]]",0,0,0
+plus_lists_reverse,CASE13-C0,P08,src/main.ts,835,845,"[[126, 126]]",0,0,0
+archived,CASE14-C0,P01,tests/service_opts_test.go,16,39,"[[30, 60]]",0,1,0
+archived,CASE14-C0,P02,tests/service_opts_test.go,50,69,"[[30, 60]]",0,1,0
+archived,CASE14-C0,P03,tests/service_opts_test.go,71,79,"[[30, 60]]",0,0,0
+archived,CASE14-C0,P04,tests/service_opts_test.go,81,85,"[[30, 60]]",0,0,0
+plus_lists,CASE14-C0,P01,tests/service_opts_test.go,16,39,"[[30, 60]]",0,1,0
+plus_lists,CASE14-C0,P02,tests/service_opts_test.go,50,69,"[[30, 60]]",0,1,0
+plus_lists,CASE14-C0,P03,tests/service_opts_test.go,71,79,"[[30, 60]]",0,0,0
+plus_lists,CASE14-C0,P04,tests/service_opts_test.go,81,85,"[[30, 60]]",0,0,0
+plus_lists_reverse,CASE14-C0,P01,tests/service_opts_test.go,16,39,"[[30, 60]]",0,1,0
+plus_lists_reverse,CASE14-C0,P02,tests/service_opts_test.go,50,69,"[[30, 60]]",0,1,0
+plus_lists_reverse,CASE14-C0,P03,tests/service_opts_test.go,71,79,"[[30, 60]]",0,0,0
+plus_lists_reverse,CASE14-C0,P04,tests/service_opts_test.go,81,85,"[[30, 60]]",0,0,0
+archived,CASE15-C0,P01,code/app/src/main/java/com/example/campsiteapp/Policy_GuidelinesScreen.kt,25,32,"[[20, 20], [36, 48]]",0,0,0
+archived,CASE15-C0,P02,code/app/src/main/java/com/example/campsiteapp/Policy_GuidelinesScreen.kt,63,78,"[[20, 20], [36, 48]]",0,0,0
+archived,CASE15-C0,P03,code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt,19,41,"[[33, 33], [50, 50], [54, 54]]",1,1,0
+archived,CASE15-C0,P04,code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt,43,50,"[[33, 33], [50, 50], [54, 54]]",1,1,0
+plus_lists,CASE15-C0,P01,code/app/src/main/java/com/example/campsiteapp/Policy_GuidelinesScreen.kt,25,32,"[[20, 20], [36, 48]]",0,0,0
+plus_lists,CASE15-C0,P02,code/app/src/main/java/com/example/campsiteapp/Policy_GuidelinesScreen.kt,63,78,"[[20, 20], [36, 48]]",0,0,0
+plus_lists,CASE15-C0,P03,code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt,19,41,"[[33, 33], [50, 50], [54, 54]]",1,1,0
+plus_lists,CASE15-C0,P04,code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt,43,50,"[[33, 33], [50, 50], [54, 54]]",1,1,0
+plus_lists_reverse,CASE15-C0,P01,code/app/src/main/java/com/example/campsiteapp/Policy_GuidelinesScreen.kt,25,32,"[[20, 20], [36, 48]]",0,0,0
+plus_lists_reverse,CASE15-C0,P02,code/app/src/main/java/com/example/campsiteapp/Policy_GuidelinesScreen.kt,63,78,"[[20, 20], [36, 48]]",0,0,0
+plus_lists_reverse,CASE15-C0,P03,code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt,19,41,"[[33, 33], [50, 50], [54, 54]]",1,1,0
+plus_lists_reverse,CASE15-C0,P04,code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt,43,50,"[[33, 33], [50, 50], [54, 54]]",1,1,0
+archived,CASE16-C0,P01,simulationworkflowschema/general.py,128,143,"[[260, 280], [265, 266]]",0,0,0
+archived,CASE16-C0,P02,simulationworkflowschema/general.py,145,174,"[[260, 280], [265, 266]]",0,0,0
+archived,CASE16-C0,P03,simulationworkflowschema/general.py,176,205,"[[260, 280], [265, 266]]",0,0,0
+archived,CASE16-C0,P04,simulationworkflowschema/general.py,205,241,"[[260, 280], [265, 266]]",0,0,0
+archived,CASE16-C0,P05,tests/test_simulationworkflowschema.py,759,796,"[[135, 136], [335, 336], [360, 410], [395, 398]]",0,0,0
+archived,CASE16-C0,P06,tests/test_simulationworkflowschema.py,798,820,"[[135, 136], [335, 336], [360, 410], [395, 398]]",0,0,0
+plus_lists,CASE16-C0,P01,simulationworkflowschema/general.py,128,143,"[[260, 280], [265, 266]]",0,0,0
+plus_lists,CASE16-C0,P02,simulationworkflowschema/general.py,145,174,"[[260, 280], [265, 266]]",0,0,0
+plus_lists,CASE16-C0,P03,simulationworkflowschema/general.py,176,205,"[[260, 280], [265, 266]]",0,0,0
+plus_lists,CASE16-C0,P04,simulationworkflowschema/general.py,205,241,"[[260, 280], [265, 266]]",0,0,0
+plus_lists,CASE16-C0,P05,tests/test_simulationworkflowschema.py,759,796,"[[135, 136], [335, 336], [360, 410], [395, 398]]",0,0,0
+plus_lists,CASE16-C0,P06,tests/test_simulationworkflowschema.py,798,820,"[[135, 136], [335, 336], [360, 410], [395, 398]]",0,0,0
+plus_lists_reverse,CASE16-C0,P01,simulationworkflowschema/general.py,128,143,"[[260, 280], [265, 266]]",0,0,0
+plus_lists_reverse,CASE16-C0,P02,simulationworkflowschema/general.py,145,174,"[[260, 280], [265, 266]]",0,0,0
+plus_lists_reverse,CASE16-C0,P03,simulationworkflowschema/general.py,176,205,"[[260, 280], [265, 266]]",0,0,0
+plus_lists_reverse,CASE16-C0,P04,simulationworkflowschema/general.py,205,241,"[[260, 280], [265, 266]]",0,0,0
+plus_lists_reverse,CASE16-C0,P05,tests/test_simulationworkflowschema.py,759,796,"[[78, 82], [135, 136], [335, 336], [360, 410], [395, 398]]",0,0,0
+plus_lists_reverse,CASE16-C0,P06,tests/test_simulationworkflowschema.py,798,820,"[[78, 82], [135, 136], [335, 336], [360, 410], [395, 398]]",0,0,0
+archived,CASE17-C0,P01,companion/src-tauri/src/server/directory_manager.rs,1483,1508,[],0,0,0
+archived,CASE17-C0,P02,companion/src-tauri/src/server/directory_manager.rs,1509,1526,[],0,0,0
+archived,CASE17-C0,P03,companion/src-tauri/src/server/directory_manager.rs,1528,1547,[],0,0,0
+archived,CASE17-C0,P04,companion/src-tauri/src/server/directory_manager.rs,3959,3985,[],0,0,0
+archived,CASE17-C0,P05,companion/src-tauri/src/server/directory_manager.rs,3985,3997,[],0,0,0
+plus_lists,CASE17-C0,P01,companion/src-tauri/src/server/directory_manager.rs,1483,1508,[],0,0,0
+plus_lists,CASE17-C0,P02,companion/src-tauri/src/server/directory_manager.rs,1509,1526,[],0,0,0
+plus_lists,CASE17-C0,P03,companion/src-tauri/src/server/directory_manager.rs,1528,1547,[],0,0,0
+plus_lists,CASE17-C0,P04,companion/src-tauri/src/server/directory_manager.rs,3959,3985,[],0,0,0
+plus_lists,CASE17-C0,P05,companion/src-tauri/src/server/directory_manager.rs,3985,3997,[],0,0,0
+plus_lists_reverse,CASE17-C0,P01,companion/src-tauri/src/server/directory_manager.rs,1483,1508,[],0,0,0
+plus_lists_reverse,CASE17-C0,P02,companion/src-tauri/src/server/directory_manager.rs,1509,1526,[],0,0,0
+plus_lists_reverse,CASE17-C0,P03,companion/src-tauri/src/server/directory_manager.rs,1528,1547,[],0,0,0
+plus_lists_reverse,CASE17-C0,P04,companion/src-tauri/src/server/directory_manager.rs,3959,3985,[],0,0,0
+plus_lists_reverse,CASE17-C0,P05,companion/src-tauri/src/server/directory_manager.rs,3985,3997,[],0,0,0
+archived,CASE03-C1-T,P01,database/seeders/DatabaseSeeder.php,21,23,"[[21, 23], [34, 39]]",1,1,1
+archived,CASE03-C1-T,P02,database/seeders/DatabaseSeeder.php,34,39,"[[21, 23], [34, 39]]",1,1,1
+archived,CASE03-C1-T,P03,tests/Feature/Seeders/DatabaseSeedersTest.php,70,75,"[[70, 75], [77, 86]]",1,1,1
+archived,CASE03-C1-T,P04,tests/Feature/Seeders/DatabaseSeedersTest.php,77,86,"[[70, 75], [77, 86]]",1,1,1
+plus_lists,CASE03-C1-T,P01,database/seeders/DatabaseSeeder.php,21,23,"[[21, 23], [34, 39]]",1,1,1
+plus_lists,CASE03-C1-T,P02,database/seeders/DatabaseSeeder.php,34,39,"[[21, 23], [34, 39]]",1,1,1
+plus_lists,CASE03-C1-T,P03,tests/Feature/Seeders/DatabaseSeedersTest.php,70,75,"[[70, 75], [77, 86]]",1,1,1
+plus_lists,CASE03-C1-T,P04,tests/Feature/Seeders/DatabaseSeedersTest.php,77,86,"[[70, 75], [77, 86]]",1,1,1
+plus_lists_reverse,CASE03-C1-T,P01,database/seeders/DatabaseSeeder.php,21,23,"[[21, 23], [34, 39]]",1,1,1
+plus_lists_reverse,CASE03-C1-T,P02,database/seeders/DatabaseSeeder.php,34,39,"[[21, 23], [34, 39]]",1,1,1
+plus_lists_reverse,CASE03-C1-T,P03,tests/Feature/Seeders/DatabaseSeedersTest.php,70,75,"[[70, 75], [77, 86]]",1,1,1
+plus_lists_reverse,CASE03-C1-T,P04,tests/Feature/Seeders/DatabaseSeedersTest.php,77,86,"[[70, 75], [77, 86]]",1,1,1
+archived,CASE05-C1-T,P01,code/app/src/main/java/com/example/daemon_expedite/backend/Database.kt,1050,1055,"[[131, 139], [133, 135]]",0,0,0
+archived,CASE05-C1-T,P02,code/app/src/main/java/com/example/daemon_expedite/backend/Database.kt,131,139,"[[131, 139], [133, 135]]",1,1,1
+archived,CASE05-C1-T,P03,code/app/src/androidTest/java/com/example/daemon_expedite/backend_tests/DatabaseTests.kt,18,25,"[[20, 21], [20, 27], [26, 27]]",1,1,0
+archived,CASE05-C1-T,P04,code/app/src/androidTest/java/com/example/daemon_expedite/backend_tests/DatabaseTests.kt,25,29,"[[20, 21], [20, 27], [26, 27]]",1,1,0
+plus_lists,CASE05-C1-T,P01,code/app/src/main/java/com/example/daemon_expedite/backend/Database.kt,1050,1055,"[[131, 139], [133, 135]]",0,0,0
+plus_lists,CASE05-C1-T,P02,code/app/src/main/java/com/example/daemon_expedite/backend/Database.kt,131,139,"[[131, 139], [133, 135]]",1,1,1
+plus_lists,CASE05-C1-T,P03,code/app/src/androidTest/java/com/example/daemon_expedite/backend_tests/DatabaseTests.kt,18,25,"[[20, 21], [20, 27], [26, 27]]",1,1,0
+plus_lists,CASE05-C1-T,P04,code/app/src/androidTest/java/com/example/daemon_expedite/backend_tests/DatabaseTests.kt,25,29,"[[20, 21], [20, 27], [26, 27]]",1,1,0
+plus_lists_reverse,CASE05-C1-T,P01,code/app/src/main/java/com/example/daemon_expedite/backend/Database.kt,1050,1055,"[[131, 139], [133, 135]]",0,0,0
+plus_lists_reverse,CASE05-C1-T,P02,code/app/src/main/java/com/example/daemon_expedite/backend/Database.kt,131,139,"[[131, 139], [133, 135]]",1,1,1
+plus_lists_reverse,CASE05-C1-T,P03,code/app/src/androidTest/java/com/example/daemon_expedite/backend_tests/DatabaseTests.kt,18,25,"[[19, 19], [20, 21], [20, 27], [26, 27]]",1,1,0
+plus_lists_reverse,CASE05-C1-T,P04,code/app/src/androidTest/java/com/example/daemon_expedite/backend_tests/DatabaseTests.kt,25,29,"[[19, 19], [20, 21], [20, 27], [26, 27]]",1,1,0
+archived,CASE06-C1-T,P01,providers/base/bin/network_ntp_test.py,107,119,[],0,0,0
+archived,CASE06-C1-T,P02,providers/base/bin/network_ntp_test.py,196,204,[],0,0,0
+archived,CASE06-C1-T,P03,providers/base/bin/network_ntp_test.py,212,224,[],0,0,0
+archived,CASE06-C1-T,P04,providers/base/bin/network_ntp_test.py,86,94,[],0,0,0
+plus_lists,CASE06-C1-T,P01,providers/base/bin/network_ntp_test.py,107,119,[],0,0,0
+plus_lists,CASE06-C1-T,P02,providers/base/bin/network_ntp_test.py,196,204,[],0,0,0
+plus_lists,CASE06-C1-T,P03,providers/base/bin/network_ntp_test.py,212,224,[],0,0,0
+plus_lists,CASE06-C1-T,P04,providers/base/bin/network_ntp_test.py,86,94,[],0,0,0
+plus_lists_reverse,CASE06-C1-T,P01,providers/base/bin/network_ntp_test.py,107,119,[],0,0,0
+plus_lists_reverse,CASE06-C1-T,P02,providers/base/bin/network_ntp_test.py,196,204,[],0,0,0
+plus_lists_reverse,CASE06-C1-T,P03,providers/base/bin/network_ntp_test.py,212,224,[],0,0,0
+plus_lists_reverse,CASE06-C1-T,P04,providers/base/bin/network_ntp_test.py,86,94,[],0,0,0
+archived,CASE13-C1-T,P01,src/core/snapping.ts,13,33,"[[13, 33], [80, 80]]",1,1,1
+archived,CASE13-C1-T,P02,tests/snapping.test.ts,28,36,[],0,0,0
+archived,CASE13-C1-T,P03,src/core/snapping.ts,75,103,"[[13, 33], [80, 80]]",1,1,0
+archived,CASE13-C1-T,P04,src/core/snapping.ts,105,128,"[[13, 33], [80, 80]]",0,0,0
+archived,CASE13-C1-T,P05,tests/snapping.test.ts,524,545,[],0,0,0
+archived,CASE13-C1-T,P06,tests/snapping.test.ts,547,577,[],0,0,0
+archived,CASE13-C1-T,P07,tests/snapping.test.ts,692,720,[],0,0,0
+archived,CASE13-C1-T,P08,src/main.ts,835,845,"[[837, 842]]",1,1,0
+plus_lists,CASE13-C1-T,P01,src/core/snapping.ts,13,33,"[[13, 33], [75, 103], [80, 80]]",1,1,1
+plus_lists,CASE13-C1-T,P02,tests/snapping.test.ts,28,36,[],0,0,0
+plus_lists,CASE13-C1-T,P03,src/core/snapping.ts,75,103,"[[13, 33], [75, 103], [80, 80]]",1,1,1
+plus_lists,CASE13-C1-T,P04,src/core/snapping.ts,105,128,"[[13, 33], [75, 103], [80, 80]]",0,0,0
+plus_lists,CASE13-C1-T,P05,tests/snapping.test.ts,524,545,[],0,0,0
+plus_lists,CASE13-C1-T,P06,tests/snapping.test.ts,547,577,[],0,0,0
+plus_lists,CASE13-C1-T,P07,tests/snapping.test.ts,692,720,[],0,0,0
+plus_lists,CASE13-C1-T,P08,src/main.ts,835,845,"[[837, 842]]",1,1,0
+plus_lists_reverse,CASE13-C1-T,P01,src/core/snapping.ts,13,33,"[[13, 33], [75, 103], [79, 79], [80, 80]]",1,1,1
+plus_lists_reverse,CASE13-C1-T,P02,tests/snapping.test.ts,28,36,[],0,0,0
+plus_lists_reverse,CASE13-C1-T,P03,src/core/snapping.ts,75,103,"[[13, 33], [75, 103], [79, 79], [80, 80]]",1,1,1
+plus_lists_reverse,CASE13-C1-T,P04,src/core/snapping.ts,105,128,"[[13, 33], [75, 103], [79, 79], [80, 80]]",0,0,0
+plus_lists_reverse,CASE13-C1-T,P05,tests/snapping.test.ts,524,545,[],0,0,0
+plus_lists_reverse,CASE13-C1-T,P06,tests/snapping.test.ts,547,577,[],0,0,0
+plus_lists_reverse,CASE13-C1-T,P07,tests/snapping.test.ts,692,720,[],0,0,0
+plus_lists_reverse,CASE13-C1-T,P08,src/main.ts,835,845,"[[837, 842]]",1,1,0
+archived,CASE14-C1-T,P01,tests/service_opts_test.go,16,39,[],0,0,0
+archived,CASE14-C1-T,P02,tests/service_opts_test.go,50,69,[],0,0,0
+archived,CASE14-C1-T,P03,tests/service_opts_test.go,71,79,[],0,0,0
+archived,CASE14-C1-T,P04,tests/service_opts_test.go,81,85,[],0,0,0
+plus_lists,CASE14-C1-T,P01,tests/service_opts_test.go,16,39,[],0,0,0
+plus_lists,CASE14-C1-T,P02,tests/service_opts_test.go,50,69,[],0,0,0
+plus_lists,CASE14-C1-T,P03,tests/service_opts_test.go,71,79,[],0,0,0
+plus_lists,CASE14-C1-T,P04,tests/service_opts_test.go,81,85,[],0,0,0
+plus_lists_reverse,CASE14-C1-T,P01,tests/service_opts_test.go,16,39,[],0,0,0
+plus_lists_reverse,CASE14-C1-T,P02,tests/service_opts_test.go,50,69,[],0,0,0
+plus_lists_reverse,CASE14-C1-T,P03,tests/service_opts_test.go,71,79,[],0,0,0
+plus_lists_reverse,CASE14-C1-T,P04,tests/service_opts_test.go,81,85,[],0,0,0
+archived,CASE15-C1-T,P01,code/app/src/main/java/com/example/campsiteapp/Policy_GuidelinesScreen.kt,25,32,"[[25, 32], [28, 29], [63, 78]]",1,1,1
+archived,CASE15-C1-T,P02,code/app/src/main/java/com/example/campsiteapp/Policy_GuidelinesScreen.kt,63,78,"[[25, 32], [28, 29], [63, 78]]",1,1,1
+archived,CASE15-C1-T,P03,code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt,19,41,"[[36, 41], [43, 50]]",1,1,0
+archived,CASE15-C1-T,P04,code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt,43,50,"[[36, 41], [43, 50]]",1,1,1
+plus_lists,CASE15-C1-T,P01,code/app/src/main/java/com/example/campsiteapp/Policy_GuidelinesScreen.kt,25,32,"[[25, 32], [28, 29], [63, 78]]",1,1,1
+plus_lists,CASE15-C1-T,P02,code/app/src/main/java/com/example/campsiteapp/Policy_GuidelinesScreen.kt,63,78,"[[25, 32], [28, 29], [63, 78]]",1,1,1
+plus_lists,CASE15-C1-T,P03,code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt,19,41,"[[36, 41], [43, 50]]",1,1,0
+plus_lists,CASE15-C1-T,P04,code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt,43,50,"[[36, 41], [43, 50]]",1,1,1
+plus_lists_reverse,CASE15-C1-T,P01,code/app/src/main/java/com/example/campsiteapp/Policy_GuidelinesScreen.kt,25,32,"[[25, 32], [28, 29], [28, 42], [63, 78]]",1,1,1
+plus_lists_reverse,CASE15-C1-T,P02,code/app/src/main/java/com/example/campsiteapp/Policy_GuidelinesScreen.kt,63,78,"[[25, 32], [28, 29], [28, 42], [63, 78]]",1,1,1
+plus_lists_reverse,CASE15-C1-T,P03,code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt,19,41,"[[36, 41], [43, 50]]",1,1,0
+plus_lists_reverse,CASE15-C1-T,P04,code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt,43,50,"[[36, 41], [43, 50]]",1,1,1
+archived,CASE16-C1-T,P01,simulationworkflowschema/general.py,128,143,"[[176, 176], [176, 241], [183, 186], [193, 198]]",0,0,0
+archived,CASE16-C1-T,P02,simulationworkflowschema/general.py,145,174,"[[176, 176], [176, 241], [183, 186], [193, 198]]",0,0,0
+archived,CASE16-C1-T,P03,simulationworkflowschema/general.py,176,205,"[[176, 176], [176, 241], [183, 186], [193, 198]]",1,1,0
+archived,CASE16-C1-T,P04,simulationworkflowschema/general.py,205,241,"[[176, 176], [176, 241], [183, 186], [193, 198]]",0,1,0
+archived,CASE16-C1-T,P05,tests/test_simulationworkflowschema.py,759,796,"[[782, 796], [798, 807], [809, 820]]",1,1,0
+archived,CASE16-C1-T,P06,tests/test_simulationworkflowschema.py,798,820,"[[782, 796], [798, 807], [809, 820]]",1,1,0
+plus_lists,CASE16-C1-T,P01,simulationworkflowschema/general.py,128,143,"[[176, 176], [176, 241], [183, 186], [193, 198]]",0,0,0
+plus_lists,CASE16-C1-T,P02,simulationworkflowschema/general.py,145,174,"[[176, 176], [176, 241], [183, 186], [193, 198]]",0,0,0
+plus_lists,CASE16-C1-T,P03,simulationworkflowschema/general.py,176,205,"[[176, 176], [176, 241], [183, 186], [193, 198]]",1,1,0
+plus_lists,CASE16-C1-T,P04,simulationworkflowschema/general.py,205,241,"[[176, 176], [176, 241], [183, 186], [193, 198]]",0,1,0
+plus_lists,CASE16-C1-T,P05,tests/test_simulationworkflowschema.py,759,796,"[[782, 796], [798, 807], [809, 820]]",1,1,0
+plus_lists,CASE16-C1-T,P06,tests/test_simulationworkflowschema.py,798,820,"[[782, 796], [798, 807], [809, 820]]",1,1,0
+plus_lists_reverse,CASE16-C1-T,P01,simulationworkflowschema/general.py,128,143,"[[176, 176], [176, 241], [183, 186], [193, 198]]",0,0,0
+plus_lists_reverse,CASE16-C1-T,P02,simulationworkflowschema/general.py,145,174,"[[176, 176], [176, 241], [183, 186], [193, 198]]",0,0,0
+plus_lists_reverse,CASE16-C1-T,P03,simulationworkflowschema/general.py,176,205,"[[176, 176], [176, 241], [183, 186], [193, 198]]",1,1,0
+plus_lists_reverse,CASE16-C1-T,P04,simulationworkflowschema/general.py,205,241,"[[176, 176], [176, 241], [183, 186], [193, 198]]",0,1,0
+plus_lists_reverse,CASE16-C1-T,P05,tests/test_simulationworkflowschema.py,759,796,"[[782, 796], [798, 807], [809, 820]]",1,1,0
+plus_lists_reverse,CASE16-C1-T,P06,tests/test_simulationworkflowschema.py,798,820,"[[782, 796], [798, 807], [809, 820]]",1,1,0
+archived,CASE17-C1-T,P01,companion/src-tauri/src/server/directory_manager.rs,1483,1508,"[[1483, 1547]]",0,1,0
+archived,CASE17-C1-T,P02,companion/src-tauri/src/server/directory_manager.rs,1509,1526,"[[1483, 1547]]",0,1,0
+archived,CASE17-C1-T,P03,companion/src-tauri/src/server/directory_manager.rs,1528,1547,"[[1483, 1547]]",0,1,0
+archived,CASE17-C1-T,P04,companion/src-tauri/src/server/directory_manager.rs,3959,3985,"[[1483, 1547]]",0,0,0
+archived,CASE17-C1-T,P05,companion/src-tauri/src/server/directory_manager.rs,3985,3997,"[[1483, 1547]]",0,0,0
+plus_lists,CASE17-C1-T,P01,companion/src-tauri/src/server/directory_manager.rs,1483,1508,"[[1483, 1547]]",0,1,0
+plus_lists,CASE17-C1-T,P02,companion/src-tauri/src/server/directory_manager.rs,1509,1526,"[[1483, 1547]]",0,1,0
+plus_lists,CASE17-C1-T,P03,companion/src-tauri/src/server/directory_manager.rs,1528,1547,"[[1483, 1547]]",0,1,0
+plus_lists,CASE17-C1-T,P04,companion/src-tauri/src/server/directory_manager.rs,3959,3985,"[[1483, 1547]]",0,0,0
+plus_lists,CASE17-C1-T,P05,companion/src-tauri/src/server/directory_manager.rs,3985,3997,"[[1483, 1547]]",0,0,0
+plus_lists_reverse,CASE17-C1-T,P01,companion/src-tauri/src/server/directory_manager.rs,1483,1508,"[[1483, 1547]]",0,1,0
+plus_lists_reverse,CASE17-C1-T,P02,companion/src-tauri/src/server/directory_manager.rs,1509,1526,"[[1483, 1547]]",0,1,0
+plus_lists_reverse,CASE17-C1-T,P03,companion/src-tauri/src/server/directory_manager.rs,1528,1547,"[[1483, 1547]]",0,1,0
+plus_lists_reverse,CASE17-C1-T,P04,companion/src-tauri/src/server/directory_manager.rs,3959,3985,"[[1483, 1547]]",0,0,0
+plus_lists_reverse,CASE17-C1-T,P05,companion/src-tauri/src/server/directory_manager.rs,3985,3997,"[[1483, 1547]]",0,0,0
+archived,CASE03-C1-V,P01,database/seeders/DatabaseSeeder.php,21,23,"[[27, 38], [33, 38]]",0,0,0
+archived,CASE03-C1-V,P02,database/seeders/DatabaseSeeder.php,34,39,"[[27, 38], [33, 38]]",0,1,0
+archived,CASE03-C1-V,P03,tests/Feature/Seeders/DatabaseSeedersTest.php,70,75,"[[70, 86]]",0,1,0
+archived,CASE03-C1-V,P04,tests/Feature/Seeders/DatabaseSeedersTest.php,77,86,"[[70, 86]]",0,1,0
+plus_lists,CASE03-C1-V,P01,database/seeders/DatabaseSeeder.php,21,23,"[[27, 38], [33, 38]]",0,0,0
+plus_lists,CASE03-C1-V,P02,database/seeders/DatabaseSeeder.php,34,39,"[[27, 38], [33, 38]]",0,1,0
+plus_lists,CASE03-C1-V,P03,tests/Feature/Seeders/DatabaseSeedersTest.php,70,75,"[[70, 86]]",0,1,0
+plus_lists,CASE03-C1-V,P04,tests/Feature/Seeders/DatabaseSeedersTest.php,77,86,"[[70, 86]]",0,1,0
+plus_lists_reverse,CASE03-C1-V,P01,database/seeders/DatabaseSeeder.php,21,23,"[[27, 38], [33, 38]]",0,0,0
+plus_lists_reverse,CASE03-C1-V,P02,database/seeders/DatabaseSeeder.php,34,39,"[[27, 38], [33, 38]]",0,1,0
+plus_lists_reverse,CASE03-C1-V,P03,tests/Feature/Seeders/DatabaseSeedersTest.php,70,75,"[[70, 86]]",0,1,0
+plus_lists_reverse,CASE03-C1-V,P04,tests/Feature/Seeders/DatabaseSeedersTest.php,77,86,"[[70, 86]]",0,1,0
+archived,CASE05-C1-V,P01,code/app/src/main/java/com/example/daemon_expedite/backend/Database.kt,1050,1055,"[[131, 139]]",0,0,0
+archived,CASE05-C1-V,P02,code/app/src/main/java/com/example/daemon_expedite/backend/Database.kt,131,139,"[[131, 139]]",1,1,1
+archived,CASE05-C1-V,P03,code/app/src/androidTest/java/com/example/daemon_expedite/backend_tests/DatabaseTests.kt,18,25,"[[18, 25]]",1,1,1
+archived,CASE05-C1-V,P04,code/app/src/androidTest/java/com/example/daemon_expedite/backend_tests/DatabaseTests.kt,25,29,"[[18, 25]]",0,1,0
+plus_lists,CASE05-C1-V,P01,code/app/src/main/java/com/example/daemon_expedite/backend/Database.kt,1050,1055,"[[131, 139]]",0,0,0
+plus_lists,CASE05-C1-V,P02,code/app/src/main/java/com/example/daemon_expedite/backend/Database.kt,131,139,"[[131, 139]]",1,1,1
+plus_lists,CASE05-C1-V,P03,code/app/src/androidTest/java/com/example/daemon_expedite/backend_tests/DatabaseTests.kt,18,25,"[[18, 25]]",1,1,1
+plus_lists,CASE05-C1-V,P04,code/app/src/androidTest/java/com/example/daemon_expedite/backend_tests/DatabaseTests.kt,25,29,"[[18, 25]]",0,1,0
+plus_lists_reverse,CASE05-C1-V,P01,code/app/src/main/java/com/example/daemon_expedite/backend/Database.kt,1050,1055,"[[131, 139]]",0,0,0
+plus_lists_reverse,CASE05-C1-V,P02,code/app/src/main/java/com/example/daemon_expedite/backend/Database.kt,131,139,"[[131, 139]]",1,1,1
+plus_lists_reverse,CASE05-C1-V,P03,code/app/src/androidTest/java/com/example/daemon_expedite/backend_tests/DatabaseTests.kt,18,25,"[[18, 25]]",1,1,1
+plus_lists_reverse,CASE05-C1-V,P04,code/app/src/androidTest/java/com/example/daemon_expedite/backend_tests/DatabaseTests.kt,25,29,"[[18, 25]]",0,1,0
+archived,CASE06-C1-V,P01,providers/base/bin/network_ntp_test.py,107,119,"[[86, 94], [107, 119], [196, 204], [206, 208], [212, 224], [220, 224]]",1,1,1
+archived,CASE06-C1-V,P02,providers/base/bin/network_ntp_test.py,196,204,"[[86, 94], [107, 119], [196, 204], [206, 208], [212, 224], [220, 224]]",1,1,1
+archived,CASE06-C1-V,P03,providers/base/bin/network_ntp_test.py,212,224,"[[86, 94], [107, 119], [196, 204], [206, 208], [212, 224], [220, 224]]",1,1,1
+archived,CASE06-C1-V,P04,providers/base/bin/network_ntp_test.py,86,94,"[[86, 94], [107, 119], [196, 204], [206, 208], [212, 224], [220, 224]]",1,1,1
+plus_lists,CASE06-C1-V,P01,providers/base/bin/network_ntp_test.py,107,119,"[[86, 94], [107, 119], [196, 204], [206, 208], [212, 224], [220, 224]]",1,1,1
+plus_lists,CASE06-C1-V,P02,providers/base/bin/network_ntp_test.py,196,204,"[[86, 94], [107, 119], [196, 204], [206, 208], [212, 224], [220, 224]]",1,1,1
+plus_lists,CASE06-C1-V,P03,providers/base/bin/network_ntp_test.py,212,224,"[[86, 94], [107, 119], [196, 204], [206, 208], [212, 224], [220, 224]]",1,1,1
+plus_lists,CASE06-C1-V,P04,providers/base/bin/network_ntp_test.py,86,94,"[[86, 94], [107, 119], [196, 204], [206, 208], [212, 224], [220, 224]]",1,1,1
+plus_lists_reverse,CASE06-C1-V,P01,providers/base/bin/network_ntp_test.py,107,119,"[[86, 94], [107, 119], [196, 204], [206, 208], [212, 224], [220, 224]]",1,1,1
+plus_lists_reverse,CASE06-C1-V,P02,providers/base/bin/network_ntp_test.py,196,204,"[[86, 94], [107, 119], [196, 204], [206, 208], [212, 224], [220, 224]]",1,1,1
+plus_lists_reverse,CASE06-C1-V,P03,providers/base/bin/network_ntp_test.py,212,224,"[[86, 94], [107, 119], [196, 204], [206, 208], [212, 224], [220, 224]]",1,1,1
+plus_lists_reverse,CASE06-C1-V,P04,providers/base/bin/network_ntp_test.py,86,94,"[[86, 94], [107, 119], [196, 204], [206, 208], [212, 224], [220, 224]]",1,1,1
+archived,CASE13-C1-V,P01,src/core/snapping.ts,13,33,"[[23, 23], [54, 54], [79, 80]]",1,1,0
+archived,CASE13-C1-V,P02,tests/snapping.test.ts,28,36,[],0,0,0
+archived,CASE13-C1-V,P03,src/core/snapping.ts,75,103,"[[23, 23], [54, 54], [79, 80]]",1,1,0
+archived,CASE13-C1-V,P04,src/core/snapping.ts,105,128,"[[23, 23], [54, 54], [79, 80]]",0,0,0
+archived,CASE13-C1-V,P05,tests/snapping.test.ts,524,545,[],0,0,0
+archived,CASE13-C1-V,P06,tests/snapping.test.ts,547,577,[],0,0,0
+archived,CASE13-C1-V,P07,tests/snapping.test.ts,692,720,[],0,0,0
+archived,CASE13-C1-V,P08,src/main.ts,835,845,[],0,0,0
+plus_lists,CASE13-C1-V,P01,src/core/snapping.ts,13,33,"[[23, 23], [54, 54], [79, 80], [84, 85]]",1,1,0
+plus_lists,CASE13-C1-V,P02,tests/snapping.test.ts,28,36,[],0,0,0
+plus_lists,CASE13-C1-V,P03,src/core/snapping.ts,75,103,"[[23, 23], [54, 54], [79, 80], [84, 85]]",1,1,0
+plus_lists,CASE13-C1-V,P04,src/core/snapping.ts,105,128,"[[23, 23], [54, 54], [79, 80], [84, 85]]",0,0,0
+plus_lists,CASE13-C1-V,P05,tests/snapping.test.ts,524,545,[],0,0,0
+plus_lists,CASE13-C1-V,P06,tests/snapping.test.ts,547,577,[],0,0,0
+plus_lists,CASE13-C1-V,P07,tests/snapping.test.ts,692,720,[],0,0,0
+plus_lists,CASE13-C1-V,P08,src/main.ts,835,845,[],0,0,0
+plus_lists_reverse,CASE13-C1-V,P01,src/core/snapping.ts,13,33,"[[23, 23], [54, 54], [79, 80], [84, 85]]",1,1,0
+plus_lists_reverse,CASE13-C1-V,P02,tests/snapping.test.ts,28,36,[],0,0,0
+plus_lists_reverse,CASE13-C1-V,P03,src/core/snapping.ts,75,103,"[[23, 23], [54, 54], [79, 80], [84, 85]]",1,1,0
+plus_lists_reverse,CASE13-C1-V,P04,src/core/snapping.ts,105,128,"[[23, 23], [54, 54], [79, 80], [84, 85]]",0,0,0
+plus_lists_reverse,CASE13-C1-V,P05,tests/snapping.test.ts,524,545,[],0,0,0
+plus_lists_reverse,CASE13-C1-V,P06,tests/snapping.test.ts,547,577,[],0,0,0
+plus_lists_reverse,CASE13-C1-V,P07,tests/snapping.test.ts,692,720,[],0,0,0
+plus_lists_reverse,CASE13-C1-V,P08,src/main.ts,835,845,[],0,0,0
+archived,CASE14-C1-V,P01,tests/service_opts_test.go,16,39,"[[13, 30]]",0,1,0
+archived,CASE14-C1-V,P02,tests/service_opts_test.go,50,69,"[[13, 30]]",0,0,0
+archived,CASE14-C1-V,P03,tests/service_opts_test.go,71,79,"[[13, 30]]",0,0,0
+archived,CASE14-C1-V,P04,tests/service_opts_test.go,81,85,"[[13, 30]]",0,0,0
+plus_lists,CASE14-C1-V,P01,tests/service_opts_test.go,16,39,"[[13, 30]]",0,1,0
+plus_lists,CASE14-C1-V,P02,tests/service_opts_test.go,50,69,"[[13, 30]]",0,0,0
+plus_lists,CASE14-C1-V,P03,tests/service_opts_test.go,71,79,"[[13, 30]]",0,0,0
+plus_lists,CASE14-C1-V,P04,tests/service_opts_test.go,81,85,"[[13, 30]]",0,0,0
+plus_lists_reverse,CASE14-C1-V,P01,tests/service_opts_test.go,16,39,"[[13, 30]]",0,1,0
+plus_lists_reverse,CASE14-C1-V,P02,tests/service_opts_test.go,50,69,"[[13, 30]]",0,0,0
+plus_lists_reverse,CASE14-C1-V,P03,tests/service_opts_test.go,71,79,"[[13, 30]]",0,0,0
+plus_lists_reverse,CASE14-C1-V,P04,tests/service_opts_test.go,81,85,"[[13, 30]]",0,0,0
+archived,CASE15-C1-V,P01,code/app/src/main/java/com/example/campsiteapp/Policy_GuidelinesScreen.kt,25,32,"[[63, 78], [64, 72]]",0,0,0
+archived,CASE15-C1-V,P02,code/app/src/main/java/com/example/campsiteapp/Policy_GuidelinesScreen.kt,63,78,"[[63, 78], [64, 72]]",1,1,1
+archived,CASE15-C1-V,P03,code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt,19,41,"[[37, 50]]",0,1,0
+archived,CASE15-C1-V,P04,code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt,43,50,"[[37, 50]]",0,1,0
+plus_lists,CASE15-C1-V,P01,code/app/src/main/java/com/example/campsiteapp/Policy_GuidelinesScreen.kt,25,32,"[[63, 78], [64, 72]]",0,0,0
+plus_lists,CASE15-C1-V,P02,code/app/src/main/java/com/example/campsiteapp/Policy_GuidelinesScreen.kt,63,78,"[[63, 78], [64, 72]]",1,1,1
+plus_lists,CASE15-C1-V,P03,code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt,19,41,"[[37, 50]]",0,1,0
+plus_lists,CASE15-C1-V,P04,code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt,43,50,"[[37, 50]]",0,1,0
+plus_lists_reverse,CASE15-C1-V,P01,code/app/src/main/java/com/example/campsiteapp/Policy_GuidelinesScreen.kt,25,32,"[[63, 78], [64, 72]]",0,0,0
+plus_lists_reverse,CASE15-C1-V,P02,code/app/src/main/java/com/example/campsiteapp/Policy_GuidelinesScreen.kt,63,78,"[[63, 78], [64, 72]]",1,1,1
+plus_lists_reverse,CASE15-C1-V,P03,code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt,19,41,"[[37, 39], [37, 50]]",1,1,0
+plus_lists_reverse,CASE15-C1-V,P04,code/app/src/androidTest/java/com/example/campsiteapp/PolicyAndGuidelinesScreenTest.kt,43,50,"[[37, 39], [37, 50]]",0,1,0
+archived,CASE16-C1-V,P01,simulationworkflowschema/general.py,128,143,"[[128, 241]]",0,1,0
+archived,CASE16-C1-V,P02,simulationworkflowschema/general.py,145,174,"[[128, 241]]",0,1,0
+archived,CASE16-C1-V,P03,simulationworkflowschema/general.py,176,205,"[[128, 241]]",0,1,0
+archived,CASE16-C1-V,P04,simulationworkflowschema/general.py,205,241,"[[128, 241]]",0,1,0
+archived,CASE16-C1-V,P05,tests/test_simulationworkflowschema.py,759,796,"[[759, 819]]",0,1,0
+archived,CASE16-C1-V,P06,tests/test_simulationworkflowschema.py,798,820,"[[759, 819]]",0,1,0
+plus_lists,CASE16-C1-V,P01,simulationworkflowschema/general.py,128,143,"[[128, 241]]",0,1,0
+plus_lists,CASE16-C1-V,P02,simulationworkflowschema/general.py,145,174,"[[128, 241]]",0,1,0
+plus_lists,CASE16-C1-V,P03,simulationworkflowschema/general.py,176,205,"[[128, 241]]",0,1,0
+plus_lists,CASE16-C1-V,P04,simulationworkflowschema/general.py,205,241,"[[128, 241]]",0,1,0
+plus_lists,CASE16-C1-V,P05,tests/test_simulationworkflowschema.py,759,796,"[[759, 819]]",0,1,0
+plus_lists,CASE16-C1-V,P06,tests/test_simulationworkflowschema.py,798,820,"[[759, 819]]",0,1,0
+plus_lists_reverse,CASE16-C1-V,P01,simulationworkflowschema/general.py,128,143,"[[128, 241]]",0,1,0
+plus_lists_reverse,CASE16-C1-V,P02,simulationworkflowschema/general.py,145,174,"[[128, 241]]",0,1,0
+plus_lists_reverse,CASE16-C1-V,P03,simulationworkflowschema/general.py,176,205,"[[128, 241]]",0,1,0
+plus_lists_reverse,CASE16-C1-V,P04,simulationworkflowschema/general.py,205,241,"[[128, 241]]",0,1,0
+plus_lists_reverse,CASE16-C1-V,P05,tests/test_simulationworkflowschema.py,759,796,"[[759, 819]]",0,1,0
+plus_lists_reverse,CASE16-C1-V,P06,tests/test_simulationworkflowschema.py,798,820,"[[759, 819]]",0,1,0
+archived,CASE17-C1-V,P01,companion/src-tauri/src/server/directory_manager.rs,1483,1508,"[[1483, 1508], [1483, 1522], [1500, 1518], [1501, 1522], [1520, 1520], [3965, 3997]]",1,1,1
+archived,CASE17-C1-V,P02,companion/src-tauri/src/server/directory_manager.rs,1509,1526,"[[1483, 1508], [1483, 1522], [1500, 1518], [1501, 1522], [1520, 1520], [3965, 3997]]",1,1,0
+archived,CASE17-C1-V,P03,companion/src-tauri/src/server/directory_manager.rs,1528,1547,"[[1483, 1508], [1483, 1522], [1500, 1518], [1501, 1522], [1520, 1520], [3965, 3997]]",0,0,0
+archived,CASE17-C1-V,P04,companion/src-tauri/src/server/directory_manager.rs,3959,3985,"[[1483, 1508], [1483, 1522], [1500, 1518], [1501, 1522], [1520, 1520], [3965, 3997]]",0,1,0
+archived,CASE17-C1-V,P05,companion/src-tauri/src/server/directory_manager.rs,3985,3997,"[[1483, 1508], [1483, 1522], [1500, 1518], [1501, 1522], [1520, 1520], [3965, 3997]]",0,1,0
+plus_lists,CASE17-C1-V,P01,companion/src-tauri/src/server/directory_manager.rs,1483,1508,"[[1483, 1508], [1483, 1522], [1500, 1518], [1501, 1522], [1520, 1520], [3965, 3997]]",1,1,1
+plus_lists,CASE17-C1-V,P02,companion/src-tauri/src/server/directory_manager.rs,1509,1526,"[[1483, 1508], [1483, 1522], [1500, 1518], [1501, 1522], [1520, 1520], [3965, 3997]]",1,1,0
+plus_lists,CASE17-C1-V,P03,companion/src-tauri/src/server/directory_manager.rs,1528,1547,"[[1483, 1508], [1483, 1522], [1500, 1518], [1501, 1522], [1520, 1520], [3965, 3997]]",0,0,0
+plus_lists,CASE17-C1-V,P04,companion/src-tauri/src/server/directory_manager.rs,3959,3985,"[[1483, 1508], [1483, 1522], [1500, 1518], [1501, 1522], [1520, 1520], [3965, 3997]]",0,1,0
+plus_lists,CASE17-C1-V,P05,companion/src-tauri/src/server/directory_manager.rs,3985,3997,"[[1483, 1508], [1483, 1522], [1500, 1518], [1501, 1522], [1520, 1520], [3965, 3997]]",0,1,0
+plus_lists_reverse,CASE17-C1-V,P01,companion/src-tauri/src/server/directory_manager.rs,1483,1508,"[[1483, 1508], [1483, 1522], [1500, 1518], [1501, 1522], [1520, 1520], [3965, 3997]]",1,1,1
+plus_lists_reverse,CASE17-C1-V,P02,companion/src-tauri/src/server/directory_manager.rs,1509,1526,"[[1483, 1508], [1483, 1522], [1500, 1518], [1501, 1522], [1520, 1520], [3965, 3997]]",1,1,0
+plus_lists_reverse,CASE17-C1-V,P03,companion/src-tauri/src/server/directory_manager.rs,1528,1547,"[[1483, 1508], [1483, 1522], [1500, 1518], [1501, 1522], [1520, 1520], [3965, 3997]]",0,0,0
+plus_lists_reverse,CASE17-C1-V,P04,companion/src-tauri/src/server/directory_manager.rs,3959,3985,"[[1483, 1508], [1483, 1522], [1500, 1518], [1501, 1522], [1520, 1520], [3965, 3997]]",0,1,0
+plus_lists_reverse,CASE17-C1-V,P05,companion/src-tauri/src/server/directory_manager.rs,3985,3997,"[[1483, 1508], [1483, 1522], [1500, 1518], [1501, 1522], [1520, 1520], [3965, 3997]]",0,1,0
+archived,CASE03-C2,P01,database/seeders/DatabaseSeeder.php,21,23,"[[26, 30]]",0,0,0
+archived,CASE03-C2,P02,database/seeders/DatabaseSeeder.php,34,39,"[[26, 30]]",0,0,0
+archived,CASE03-C2,P03,tests/Feature/Seeders/DatabaseSeedersTest.php,70,75,[],0,0,0
+archived,CASE03-C2,P04,tests/Feature/Seeders/DatabaseSeedersTest.php,77,86,[],0,0,0
+plus_lists,CASE03-C2,P01,database/seeders/DatabaseSeeder.php,21,23,"[[26, 30]]",0,0,0
+plus_lists,CASE03-C2,P02,database/seeders/DatabaseSeeder.php,34,39,"[[26, 30]]",0,0,0
+plus_lists,CASE03-C2,P03,tests/Feature/Seeders/DatabaseSeedersTest.php,70,75,[],0,0,0
+plus_lists,CASE03-C2,P04,tests/Feature/Seeders/DatabaseSeedersTest.php,77,86,[],0,0,0
+plus_lists_reverse,CASE03-C2,P01,database/seeders/DatabaseSeeder.php,21,23,"[[26, 30]]",0,0,0
+plus_lists_reverse,CASE03-C2,P02,database/seeders/DatabaseSeeder.php,34,39,"[[26, 30]]",0,0,0
+plus_lists_reverse,CASE03-C2,P03,tests/Feature/Seeders/DatabaseSeedersTest.php,70,75,[],0,0,0
+plus_lists_reverse,CASE03-C2,P04,tests/Feature/Seeders/DatabaseSeedersTest.php,77,86,[],0,0,0
+archived,CASE06-C2,P01,providers/base/bin/network_ntp_test.py,107,119,[],0,0,0
+archived,CASE06-C2,P02,providers/base/bin/network_ntp_test.py,196,204,[],0,0,0
+archived,CASE06-C2,P03,providers/base/bin/network_ntp_test.py,212,224,[],0,0,0
+archived,CASE06-C2,P04,providers/base/bin/network_ntp_test.py,86,94,[],0,0,0
+plus_lists,CASE06-C2,P01,providers/base/bin/network_ntp_test.py,107,119,[],0,0,0
+plus_lists,CASE06-C2,P02,providers/base/bin/network_ntp_test.py,196,204,[],0,0,0
+plus_lists,CASE06-C2,P03,providers/base/bin/network_ntp_test.py,212,224,[],0,0,0
+plus_lists,CASE06-C2,P04,providers/base/bin/network_ntp_test.py,86,94,[],0,0,0
+plus_lists_reverse,CASE06-C2,P01,providers/base/bin/network_ntp_test.py,107,119,"[[43, 55]]",0,0,0
+plus_lists_reverse,CASE06-C2,P02,providers/base/bin/network_ntp_test.py,196,204,"[[43, 55]]",0,0,0
+plus_lists_reverse,CASE06-C2,P03,providers/base/bin/network_ntp_test.py,212,224,"[[43, 55]]",0,0,0
+plus_lists_reverse,CASE06-C2,P04,providers/base/bin/network_ntp_test.py,86,94,"[[43, 55]]",0,0,0
+archived,CASE14-C2,P01,tests/service_opts_test.go,16,39,"[[16, 38]]",1,1,0
+archived,CASE14-C2,P02,tests/service_opts_test.go,50,69,"[[16, 38]]",0,0,0
+archived,CASE14-C2,P03,tests/service_opts_test.go,71,79,"[[16, 38]]",0,0,0
+archived,CASE14-C2,P04,tests/service_opts_test.go,81,85,"[[16, 38]]",0,0,0
+plus_lists,CASE14-C2,P01,tests/service_opts_test.go,16,39,"[[16, 38]]",1,1,0
+plus_lists,CASE14-C2,P02,tests/service_opts_test.go,50,69,"[[16, 38]]",0,0,0
+plus_lists,CASE14-C2,P03,tests/service_opts_test.go,71,79,"[[16, 38]]",0,0,0
+plus_lists,CASE14-C2,P04,tests/service_opts_test.go,81,85,"[[16, 38]]",0,0,0
+plus_lists_reverse,CASE14-C2,P01,tests/service_opts_test.go,16,39,"[[16, 38]]",1,1,0
+plus_lists_reverse,CASE14-C2,P02,tests/service_opts_test.go,50,69,"[[16, 38]]",0,0,0
+plus_lists_reverse,CASE14-C2,P03,tests/service_opts_test.go,71,79,"[[16, 38]]",0,0,0
+plus_lists_reverse,CASE14-C2,P04,tests/service_opts_test.go,81,85,"[[16, 38]]",0,0,0
+archived,CASE16-C2,P01,simulationworkflowschema/general.py,128,143,"[[188, 220], [200, 205], [213, 218]]",0,0,0
+archived,CASE16-C2,P02,simulationworkflowschema/general.py,145,174,"[[188, 220], [200, 205], [213, 218]]",0,0,0
+archived,CASE16-C2,P03,simulationworkflowschema/general.py,176,205,"[[188, 220], [200, 205], [213, 218]]",1,1,0
+archived,CASE16-C2,P04,simulationworkflowschema/general.py,205,241,"[[188, 220], [200, 205], [213, 218]]",1,1,0
+archived,CASE16-C2,P05,tests/test_simulationworkflowschema.py,759,796,"[[782, 782]]",1,1,0
+archived,CASE16-C2,P06,tests/test_simulationworkflowschema.py,798,820,"[[782, 782]]",0,0,0
+plus_lists,CASE16-C2,P01,simulationworkflowschema/general.py,128,143,"[[188, 220], [200, 205], [213, 218]]",0,0,0
+plus_lists,CASE16-C2,P02,simulationworkflowschema/general.py,145,174,"[[188, 220], [200, 205], [213, 218]]",0,0,0
+plus_lists,CASE16-C2,P03,simulationworkflowschema/general.py,176,205,"[[188, 220], [200, 205], [213, 218]]",1,1,0
+plus_lists,CASE16-C2,P04,simulationworkflowschema/general.py,205,241,"[[188, 220], [200, 205], [213, 218]]",1,1,0
+plus_lists,CASE16-C2,P05,tests/test_simulationworkflowschema.py,759,796,"[[782, 782]]",1,1,0
+plus_lists,CASE16-C2,P06,tests/test_simulationworkflowschema.py,798,820,"[[782, 782]]",0,0,0
+plus_lists_reverse,CASE16-C2,P01,simulationworkflowschema/general.py,128,143,"[[188, 220], [200, 205], [213, 218]]",0,0,0
+plus_lists_reverse,CASE16-C2,P02,simulationworkflowschema/general.py,145,174,"[[188, 220], [200, 205], [213, 218]]",0,0,0
+plus_lists_reverse,CASE16-C2,P03,simulationworkflowschema/general.py,176,205,"[[188, 220], [200, 205], [213, 218]]",1,1,0
+plus_lists_reverse,CASE16-C2,P04,simulationworkflowschema/general.py,205,241,"[[188, 220], [200, 205], [213, 218]]",1,1,0
+plus_lists_reverse,CASE16-C2,P05,tests/test_simulationworkflowschema.py,759,796,"[[782, 782]]",1,1,0
+plus_lists_reverse,CASE16-C2,P06,tests/test_simulationworkflowschema.py,798,820,"[[782, 782]]",0,0,0
+archived,CASE17-C2,P01,companion/src-tauri/src/server/directory_manager.rs,1483,1508,"[[1483, 1508], [3981, 3997]]",1,1,1
+archived,CASE17-C2,P02,companion/src-tauri/src/server/directory_manager.rs,1509,1526,"[[1483, 1508], [3981, 3997]]",0,0,0
+archived,CASE17-C2,P03,companion/src-tauri/src/server/directory_manager.rs,1528,1547,"[[1483, 1508], [3981, 3997]]",0,0,0
+archived,CASE17-C2,P04,companion/src-tauri/src/server/directory_manager.rs,3959,3985,"[[1483, 1508], [3981, 3997]]",0,1,0
+archived,CASE17-C2,P05,companion/src-tauri/src/server/directory_manager.rs,3985,3997,"[[1483, 1508], [3981, 3997]]",0,1,0
+plus_lists,CASE17-C2,P01,companion/src-tauri/src/server/directory_manager.rs,1483,1508,"[[1483, 1508], [1513, 1523], [3981, 3997]]",1,1,1
+plus_lists,CASE17-C2,P02,companion/src-tauri/src/server/directory_manager.rs,1509,1526,"[[1483, 1508], [1513, 1523], [3981, 3997]]",1,1,0
+plus_lists,CASE17-C2,P03,companion/src-tauri/src/server/directory_manager.rs,1528,1547,"[[1483, 1508], [1513, 1523], [3981, 3997]]",0,0,0
+plus_lists,CASE17-C2,P04,companion/src-tauri/src/server/directory_manager.rs,3959,3985,"[[1483, 1508], [1513, 1523], [3981, 3997]]",0,1,0
+plus_lists,CASE17-C2,P05,companion/src-tauri/src/server/directory_manager.rs,3985,3997,"[[1483, 1508], [1513, 1523], [3981, 3997]]",0,1,0
+plus_lists_reverse,CASE17-C2,P01,companion/src-tauri/src/server/directory_manager.rs,1483,1508,"[[1483, 1508], [1513, 1523], [3981, 3997]]",1,1,1
+plus_lists_reverse,CASE17-C2,P02,companion/src-tauri/src/server/directory_manager.rs,1509,1526,"[[1483, 1508], [1513, 1523], [3981, 3997]]",1,1,0
+plus_lists_reverse,CASE17-C2,P03,companion/src-tauri/src/server/directory_manager.rs,1528,1547,"[[1483, 1508], [1513, 1523], [3981, 3997]]",0,0,0
+plus_lists_reverse,CASE17-C2,P04,companion/src-tauri/src/server/directory_manager.rs,3959,3985,"[[1483, 1508], [1513, 1523], [3981, 3997]]",0,1,0
+plus_lists_reverse,CASE17-C2,P05,companion/src-tauri/src/server/directory_manager.rs,3985,3997,"[[1483, 1508], [1513, 1523], [3981, 3997]]",0,1,0
